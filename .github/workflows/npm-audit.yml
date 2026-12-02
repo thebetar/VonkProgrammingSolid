@@ -26,13 +26,32 @@ jobs:
       - name: Audit dependencies
         run: node .github/scripts/audit-dependencies.mjs "$RUNNER_TEMP/audit-findings.json"
 
-      - name: Notify Telegram and send to Cursor
+      - name: Notify Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: node .github/scripts/notify-audit-telegram.mjs "$RUNNER_TEMP/audit-findings.json"
+
+      # Keeps the run red while stored findings exist. Runs after Telegram was notified.
+      - name: Fail when findings were stored
         run: |
-          status=0
-          node .github/scripts/notify-audit-telegram.mjs "$RUNNER_TEMP/audit-findings.json" || status=$?
-          node .github/scripts/send-audit-to-cursor.mjs "$RUNNER_TEMP/audit-findings.json" || status=$?
-          exit "$status"
+          node -e '
+            const fs = require("node:fs");
+            const path = process.argv[1];
+            let findings;
+            try {
+              findings = JSON.parse(fs.readFileSync(path, "utf8")).findings;
+            } catch (error) {
+              console.log("::error::Could not read audit findings from " + path + ": " + error.message);
+              process.exit(1);
+            }
+            if (!Array.isArray(findings)) {
+              console.log("::error::" + path + " has no findings array.");
+              process.exit(1);
+            }
+            if (findings.length > 0) {
+              console.log("::error::" + findings.length + " stored audit finding(s). Telegram was notified.");
+              process.exit(1);
+            }
+            console.log("No stored audit findings.");
+          ' "$RUNNER_TEMP/audit-findings.json"
