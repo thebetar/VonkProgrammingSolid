@@ -122,7 +122,7 @@ export const projects = [
 				With the VonkServer project I attempted to write my own simple web server using only C. I succeeded in this fairly quickly so I decided to find a good use case for it which became running it as the central hub for my home automation system. The web server runs on my raspberry pi while the sensors are read by an ESP32 which sends the data every 20 minutes to the web server.
 			`,
 		thumbnail: '/assets/images/projects/vonkserver-home-automation.webp',
-		githubUrl: 'https://github.com/thebetar/Vonkserver',
+		liveUrl: '/blogs/iot-hobby',
 		language: 'c',
 	},
 	{
