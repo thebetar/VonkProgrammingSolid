@@ -220,9 +220,44 @@ h6 {
 	color: #ffffff !important;
 }
 
-[data-theme='dark'] .background-glow {
-	background: radial-gradient(circle, rgb(27 27 27) 0%, rgb(17 17 17) 30%, rgb(17 17 17) 100%);
-	background-size: cover;
+/* ========== background glow ========== */
+/* a faint glow from the centre of the screen in the heading colours, fixed so it stays put while scrolling;
+   the eased stops let it fade out without visible rings */
+body::before {
+	--glow-cyan: 0.07;
+	--glow-purple: 0.045;
+
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(
+			ellipse 50% 45% at 50% 45%,
+			rgb(51 210 255 / var(--glow-cyan)) 0%,
+			rgb(51 210 255 / calc(var(--glow-cyan) * 0.85)) 15%,
+			rgb(51 210 255 / calc(var(--glow-cyan) * 0.6)) 30%,
+			rgb(51 210 255 / calc(var(--glow-cyan) * 0.35)) 45%,
+			rgb(51 210 255 / calc(var(--glow-cyan) * 0.15)) 60%,
+			rgb(51 210 255 / calc(var(--glow-cyan) * 0.04)) 75%,
+			rgb(51 210 255 / 0) 90%
+		),
+		radial-gradient(
+			ellipse 80% 70% at 50% 45%,
+			rgb(152 69 232 / var(--glow-purple)) 0%,
+			rgb(152 69 232 / calc(var(--glow-purple) * 0.85)) 15%,
+			rgb(152 69 232 / calc(var(--glow-purple) * 0.6)) 30%,
+			rgb(152 69 232 / calc(var(--glow-purple) * 0.35)) 45%,
+			rgb(152 69 232 / calc(var(--glow-purple) * 0.15)) 60%,
+			rgb(152 69 232 / calc(var(--glow-purple) * 0.04)) 75%,
+			rgb(152 69 232 / 0) 90%
+		);
+}
+
+[data-theme='dark'] body::before {
+	--glow-cyan: 0.065;
+	--glow-purple: 0.06;
 }
 
 /* ========== resume page ========== */
@@ -274,10 +309,8 @@ h6 {
 		display: none !important;
 	}
 
-	.background-glow,
-	.background-glow::before,
-	.background-glow::after {
-		background: none !important;
+	body::before {
+		display: none !important;
 	}
 
 	/* Hide FAB button */
