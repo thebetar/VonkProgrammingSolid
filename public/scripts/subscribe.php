@@ -18,7 +18,9 @@
             if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 $accessToken = $_GET['access_token'] ?? '';
 
-                if ($accessToken != $ACCESS_TOKEN) {
+                // Refuse when no token is configured, otherwise an empty token would match
+                if (empty($ACCESS_TOKEN) || !is_string($accessToken) || !hash_equals($ACCESS_TOKEN, $accessToken)) {
+                    http_response_code(401);
                     echo json_encode([
                         'status' => 'error',
                         'message' => 'Invalid access token'

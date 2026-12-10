@@ -23,7 +23,8 @@ services:
             DB_NAME: test_db
             DB_USERNAME: admin
             DB_PASSWORD: admin
-            ACCESS_TOKEN: e58129e991b9fea196fd601fa6ec9c6eec7a81e3
+            # Set ACCESS_TOKEN in a local .env file (gitignored) to read the subscriber list
+            ACCESS_TOKEN: ${ACCESS_TOKEN:-}
         volumes:
             - ./dist:/var/www/html
         ports:
