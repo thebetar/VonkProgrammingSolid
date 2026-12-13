@@ -20,18 +20,13 @@ export default function Homepage() {
 				url: `${info.baseUrl}/`,
 				name: 'VonkProgramming',
 				description: 'CV and blog of Lars Vonk, Senior Full-Stack Engineer.',
-				potentialAction: {
-					'@type': 'SearchAction',
-					target: `${info.baseUrl}/blogs?q={search_term_string}`,
-					'query-input': 'required name=search_term_string',
-				},
 			},
 			{
 				'@type': 'Person',
 				'@id': `${info.baseUrl}/#person`,
 				name: info.name,
 				url: info.baseUrl,
-				image: `${info.baseUrl}/assets/images/profile-picture.webp`,
+				image: `${info.baseUrl}/assets/images/lars-vonk-800.webp`,
 				jobTitle: `Senior ${info.jobDescription1}`,
 				worksFor: {
 					'@type': 'Organization',

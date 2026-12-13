@@ -182,6 +182,7 @@ export const skills = [
 		years: 3,
 		level: 5,
 		logo: '/assets/svg/skills/sqlite.svg',
+		link: 'https://www.sqlite.org/',
 		featured: false,
 		type: SkillType.DATABASE,
 		cv: true,
