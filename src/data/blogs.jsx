@@ -2,6 +2,26 @@ import { BlogTags } from "@/data/blog-tags";
 
 export const blogs = [
   {
+    id: 39,
+    title: "A Christmas show on an Arduino Uno 🎄",
+    description: `
+			This year I turned last year's blinking Christmas tree into a complete Christmas show on an Arduino Uno. Six LEDs blink along with the music, three beepers play four Christmas songs in three voices and a small screen shows Christmas wishes in English, Polish and Dutch. In this blog I explain how it works, from playing three notes at once on a board that can only play one, to lights that follow the tune and fitting it all in 2 KB of memory.
+		`,
+    keywords: [
+      "arduino",
+      "christmas",
+      "microcontrollers",
+      "iot",
+      "hobby",
+      "music",
+      "electronics",
+    ],
+    tags: [BlogTags.Development, BlogTags.Lifestyle],
+    date: "2026-12-13",
+    link: "/blogs/christmas-show-2026",
+    image: "/assets/images/blogs/christmas-show/christmas-show.webp",
+  },
+  {
     id: 38,
     title: "Supercharging your AI using MCP tools 🔌",
     description: `
