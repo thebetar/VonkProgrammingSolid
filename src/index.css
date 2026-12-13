@@ -3,8 +3,8 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ========== colours ========== */
-/* the cyan accent and the purple/cyan/pink name gradient are the site's own colours (also used in the project
-   thumbnails); the dark theme is the deep navy of those thumbnails instead of flat black */
+/* the cyan accent is the site's own colour (also used in the project thumbnails); brand-pink and brand-blue are the
+   logo's colours, used for the name in the hero; the dark theme is the deep navy of the thumbnails */
 :root {
 	--paper: #ffffff;
 	--surface: #f5f6f8;
@@ -14,6 +14,8 @@
 	--line: #e1e4eb;
 	--accent: #0e7490;
 	--accent-text: #155e75;
+	--brand-pink: #ef2b63;
+	--brand-blue: #193b7f;
 	--code: #111a2e;
 	color-scheme: light;
 }
@@ -27,6 +29,9 @@
 	--line: #243050;
 	--accent: #0e7490;
 	--accent-text: #22d3ee;
+	--brand-pink: #ef2b63;
+	/* the logo navy disappears on the dark background, so dark mode uses a lighter tint of the same blue */
+	--brand-blue: #7ba0ea;
 	--code: #060a14;
 	color-scheme: dark;
 }
@@ -41,6 +46,8 @@
 	--color-line: var(--line);
 	--color-accent: var(--accent);
 	--color-accent-text: var(--accent-text);
+	--color-brand-pink: var(--brand-pink);
+	--color-brand-blue: var(--brand-blue);
 }
 
 @theme {
@@ -107,20 +114,6 @@
 }
 
 /* ========== hero ========== */
-/* the name in the site's purple, cyan and pink, without the old animation; light mode uses deeper tones of the
-   same colours so the large text keeps at least 3:1 contrast on white */
-.hero-name {
-	background: linear-gradient(90deg, #7c3aed 0%, #0891b2 55%, #db2777 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-	color: transparent;
-}
-
-[data-theme='dark'] .hero-name {
-	background-image: linear-gradient(90deg, #a463f2 0%, #33d2ff 55%, #e0679a 100%);
-}
-
 /* the cookie banner's rainbow, kept but without the looping animation */
 .rainbow-text {
 	background: linear-gradient(90deg, #ff0080, #ff8c00, #e6c000, #00c46a, #0080ff, #8000ff);

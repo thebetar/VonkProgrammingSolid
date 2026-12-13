@@ -59,8 +59,9 @@
 - Colours are semantic tokens defined in `src/index.css` (Tailwind 4 has no `tailwind.config.js`). They switch with the theme by themselves, so they need no `dark:` variant:
   - `paper` (page background, modals), `surface` (cards, inputs), `line` (borders and dividers)
   - `ink` (body text), `muted` (secondary text), `heading` (h1/h2)
-  - `accent` (cyan, the only accent: primary buttons, active states) and `accent-text` (accent text and links, contrast-safe in both themes)
-- The hero name uses the site's purple/cyan/pink gradient (`.hero-name`), static, with deeper tones in light mode for contrast. No glows or looping animations.
+  - `accent` (cyan, the accent for buttons and active states) and `accent-text` (accent text and links, contrast-safe in both themes)
+  - `brand-pink` and `brand-blue` (the logo's colours, for the name in the hero)
+- `brand-pink` and `brand-blue` are the logo's colours (#ef2b63 and #193b7f; a lighter blue in dark mode for contrast), used for the first and last name in the hero. No gradient text on headings, no glows, no looping animations.
 - Never hardcode `zinc-*`/`cyan-*` colours for UI; use the tokens. Use `dark:` only for the rare case that is not a colour token (e.g. swapping the logo image).
 - Typography is the system sans stack only; headings are `font-bold tracking-tight`. Do not add web fonts without approval.
 - Shared class lists live in `src/components/general/buttons.js` (`primaryButton`, `secondaryButton`) and `fields.js` (`fieldClass`, `labelClass`); reuse them instead of restyling buttons and inputs.
