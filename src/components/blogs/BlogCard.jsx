@@ -21,11 +21,11 @@ export default function BlogCard({ blog, views = () => undefined, headingLevel =
 			</div>
 
 			<div class="mt-2">
-				<Dynamic component={headingLevel} class="font-slab font-semibold text-[1.5rem] leading-tight text-ink">
+				<Dynamic component={headingLevel} class="font-bold tracking-tight text-[1.5rem] leading-tight text-ink">
 					<a
 						href={blog.link}
 						aria-label={blog.title}
-						class="hover:text-spark-text transition-colors after:absolute after:inset-0"
+						class="hover:text-accent-text transition-colors after:absolute after:inset-0"
 					>
 						{blog.title}
 					</a>

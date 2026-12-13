@@ -13,18 +13,18 @@ export default function ExperienceCard({ small = false, item, headingLevel = 'h3
 		<li class="relative pl-8 md:pl-10 pb-12 last:pb-0">
 			<span
 				aria-hidden="true"
-				class={`absolute left-0 top-2.5 size-[11px] rounded-full border-2 border-spark ${current ? 'bg-spark' : 'bg-paper'}`}
+				class={`absolute left-0 top-2.5 size-[11px] rounded-full border-2 border-accent ${current ? 'bg-accent' : 'bg-paper'}`}
 			/>
 
 			<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-				<Dynamic component={headingLevel} class="font-slab font-semibold text-2xl text-ink">
+				<Dynamic component={headingLevel} class="font-bold tracking-tight text-2xl text-ink">
 					{item.name}
 				</Dynamic>
 				<p class="text-sm text-muted tabular-nums">
 					{item.startDate} – {item.endDate}
 				</p>
 			</div>
-			<p class="mt-1 text-sm text-muted">{item.location}</p>
+			<p class="mt-1 text-sm text-accent-text">{item.location}</p>
 
 			{item.skills && (
 				<div class="mt-3">
@@ -43,7 +43,7 @@ export default function ExperienceCard({ small = false, item, headingLevel = 'h3
 			{item.link && (
 				<a
 					href={item.link}
-					class="inline-block mt-3 text-sm text-ink underline underline-offset-4 decoration-line hover:decoration-spark"
+					class="inline-block mt-3 text-sm text-ink underline underline-offset-4 decoration-line hover:decoration-accent"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={`${hostname(item.link)}, website of ${item.name}`}

@@ -19,13 +19,13 @@ export default function ProjectCard({
 			</div>
 
 			<div class="mt-4 flex items-start justify-between gap-3">
-				<Dynamic component={headingLevel} class="font-slab font-semibold text-[1.375rem] leading-tight text-ink">
+				<Dynamic component={headingLevel} class="font-bold tracking-tight text-[1.375rem] leading-tight text-ink">
 					<a
 						href={githubUrl || liveUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={title}
-						class="group-hover:text-spark-text transition-colors after:absolute after:inset-0"
+						class="group-hover:text-accent-text transition-colors after:absolute after:inset-0"
 					>
 						{title}
 					</a>

@@ -23,7 +23,7 @@ export default function Navbar() {
 				<a
 					href="/contact"
 					aria-label="Contact"
-					class="hidden md:inline-flex ml-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-spark hover:brightness-110 transition"
+					class="hidden md:inline-flex ml-2 px-4 py-2 rounded-md text-sm font-semibold text-white bg-accent hover:brightness-110 transition"
 				>
 					Contact
 				</a>

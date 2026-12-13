@@ -8,8 +8,9 @@ export default function NotFoundPage() {
 			<SEO title="404 Not Found" description="The page you are looking for does not exist." path="/404" noindex />
 
 			<PageHeader
-				title="Page not found"
-				intro="The page you are looking for does not exist. Go back to the home page or use the menu to find what you need."
+				title="Not found"
+				intro="The page you are looking for does not exist."
+				backLabel="Go back to the home page"
 			/>
 		</div>
 	);

@@ -4,7 +4,7 @@ import { MoonSvg, SunSvg } from '@/components/Icons';
 import { iconButtonClass } from '@/components/general/IconLink';
 
 // Matches --paper in index.css, so the browser chrome blends with the page
-const themeColors = { light: '#f7f8fb', dark: '#0b1120' };
+const themeColors = { light: '#ffffff', dark: '#0b1120' };
 
 function initialTheme() {
 	const stored = localStorage.getItem('theme');
