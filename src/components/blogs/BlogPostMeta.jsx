@@ -25,7 +25,9 @@ export default function BlogPostMeta({ date, viewCount, commentCount, handleShar
 			<button class={buttonClass} onClick={scrollToComments} aria-label={`${commentLabel()}, go to the comments`}>
 				<Emoji>🗨️</Emoji> {commentLabel()}
 			</button>
-			<Divider />
+			<span aria-hidden="true" class="hidden sm:inline">
+				|
+			</span>
 			<button id="share-icon" class={buttonClass} onClick={handleShare} aria-label="Share this blog">
 				<ShareSvg width={14} height={14} />
 				Share
