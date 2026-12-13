@@ -8,11 +8,8 @@ export default function Hero() {
 	return (
 		<section id="hero" class="grid md:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-10 pt-8 md:pt-16">
 			<div class="max-w-[46rem]">
-				<h1 class="font-slab font-semibold text-heading leading-[0.95] text-[clamp(3.5rem,10vw,6.75rem)]">
+				<h1 class="hero-name font-slab font-semibold text-heading leading-[0.95] text-[clamp(3.5rem,10vw,6.75rem)]">
 					{name}
-					<span class="md:hidden text-spark" aria-hidden="true">
-						{'}'}
-					</span>
 				</h1>
 				<p class="mt-5 text-xl md:text-2xl text-ink">
 					{jobDescription1} at {jobDescription2}

@@ -36,14 +36,16 @@ export default function ResumePage() {
 					<button
 						class={toggleClass(language() === 'en')}
 						onClick={() => setLanguage('en')}
-						aria-label="Switch to English"
+						aria-label="English, switch to English"
+						aria-pressed={language() === 'en'}
 					>
 						English
 					</button>
 					<button
 						class={toggleClass(language() === 'nl')}
 						onClick={() => setLanguage('nl')}
-						aria-label="Switch to Dutch"
+						aria-label="Nederlands, switch to Dutch"
+						aria-pressed={language() === 'nl'}
 					>
 						Nederlands
 					</button>
@@ -53,14 +55,16 @@ export default function ResumePage() {
 					<button
 						class={toggleClass(mode() === 'compact')}
 						onClick={() => setMode('compact')}
-						aria-label="Switch to compact resume"
+						aria-label={`${t().compact}, switch to the compact resume`}
+						aria-pressed={mode() === 'compact'}
 					>
 						{t().compact}
 					</button>
 					<button
 						class={toggleClass(mode() === 'extended')}
 						onClick={() => setMode('extended')}
-						aria-label="Switch to extended resume"
+						aria-label={`${t().extended}, switch to the extended resume`}
+						aria-pressed={mode() === 'extended'}
 					>
 						{t().extended}
 					</button>

@@ -1,11 +1,12 @@
 import { For } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 
 import SkillChips from '@/components/experience/SkillChips';
 
 const hostname = url => new URL(url).hostname.replace(/^www\./, '');
 
 // One stop on the timeline; the dot is filled for the role I'm in now
-export default function ExperienceCard({ small = false, item }) {
+export default function ExperienceCard({ small = false, item, headingLevel = 'h3' }) {
 	const current = item.endDate === 'Now';
 
 	return (
@@ -16,7 +17,9 @@ export default function ExperienceCard({ small = false, item }) {
 			/>
 
 			<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-				<h3 class="font-slab font-semibold text-2xl text-ink">{item.name}</h3>
+				<Dynamic component={headingLevel} class="font-slab font-semibold text-2xl text-ink">
+					{item.name}
+				</Dynamic>
 				<p class="text-sm text-muted tabular-nums">
 					{item.startDate} – {item.endDate}
 				</p>
@@ -43,7 +46,7 @@ export default function ExperienceCard({ small = false, item }) {
 					class="inline-block mt-3 text-sm text-ink underline underline-offset-4 decoration-line hover:decoration-spark"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label={`Go to the website of ${item.name}`}
+					aria-label={`${hostname(item.link)}, website of ${item.name}`}
 				>
 					{hostname(item.link)}
 				</a>

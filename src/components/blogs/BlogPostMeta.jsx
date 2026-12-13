@@ -9,6 +9,8 @@ function scrollToComments() {
 }
 
 export default function BlogPostMeta({ date, viewCount, commentCount, handleShare }) {
+	const commentLabel = () => `${commentCount()} ${commentCount() === 1 ? 'comment' : 'comments'}`;
+
 	return (
 		<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted tabular-nums">
 			<span class={itemClass}>
@@ -19,9 +21,9 @@ export default function BlogPostMeta({ date, viewCount, commentCount, handleShar
 				<EyeSvg width={15} height={15} />
 				{viewCount()} {viewCount() === 1 ? 'view' : 'views'}
 			</span>
-			<button class={buttonClass} onClick={scrollToComments} aria-label="Go to the comments">
+			<button class={buttonClass} onClick={scrollToComments} aria-label={`${commentLabel()}, go to the comments`}>
 				<CommentSvg width={15} height={15} />
-				{commentCount()} {commentCount() === 1 ? 'comment' : 'comments'}
+				{commentLabel()}
 			</button>
 			<button id="share-icon" class={buttonClass} onClick={handleShare} aria-label="Share this blog">
 				<ShareSvg width={15} height={15} />

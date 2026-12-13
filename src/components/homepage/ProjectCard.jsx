@@ -1,6 +1,17 @@
+import { Dynamic } from 'solid-js/web';
+
 import ProjectLinks from '@/components/homepage/ProjectLinks';
 
-export default function ProjectCard({ language, githubUrl, liveUrl, thumbnail, title, description, small = false }) {
+export default function ProjectCard({
+	language,
+	githubUrl,
+	liveUrl,
+	thumbnail,
+	title,
+	description,
+	small = false,
+	headingLevel = 'h3',
+}) {
 	return (
 		<article class="group relative flex flex-col">
 			<div class="aspect-square overflow-hidden rounded-xl border border-line bg-surface">
@@ -8,7 +19,7 @@ export default function ProjectCard({ language, githubUrl, liveUrl, thumbnail, t
 			</div>
 
 			<div class="mt-4 flex items-start justify-between gap-3">
-				<h3 class="font-slab font-semibold text-[1.375rem] leading-tight text-ink">
+				<Dynamic component={headingLevel} class="font-slab font-semibold text-[1.375rem] leading-tight text-ink">
 					<a
 						href={githubUrl || liveUrl}
 						target="_blank"
@@ -18,7 +29,7 @@ export default function ProjectCard({ language, githubUrl, liveUrl, thumbnail, t
 					>
 						{title}
 					</a>
-				</h3>
+				</Dynamic>
 				{language && (
 					<img
 						src={`/assets/svg/skills/${language.toLowerCase()}.svg`}

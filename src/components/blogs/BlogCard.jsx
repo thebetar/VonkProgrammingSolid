@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 
 import { formatDate } from '@/utils/format-date';
 import TagList from '@/components/blogs/TagList';
@@ -6,7 +7,7 @@ import { EyeSvg } from '@/components/Icons';
 
 const formatViews = count => `${count.toLocaleString('en-US')} ${count === 1 ? 'view' : 'views'}`;
 
-export default function BlogCard({ blog, views = () => undefined }) {
+export default function BlogCard({ blog, views = () => undefined, headingLevel = 'h3' }) {
 	return (
 		<article class="relative py-7 first:pt-0 border-b border-line last:border-b-0">
 			<div class="text-sm text-muted tabular-nums flex flex-wrap gap-x-5 gap-y-1">
@@ -20,7 +21,7 @@ export default function BlogCard({ blog, views = () => undefined }) {
 			</div>
 
 			<div class="mt-2">
-				<h3 class="font-slab font-semibold text-[1.5rem] leading-tight text-ink">
+				<Dynamic component={headingLevel} class="font-slab font-semibold text-[1.5rem] leading-tight text-ink">
 					<a
 						href={blog.link}
 						aria-label={blog.title}
@@ -28,7 +29,7 @@ export default function BlogCard({ blog, views = () => undefined }) {
 					>
 						{blog.title}
 					</a>
-				</h3>
+				</Dynamic>
 				<p class="mt-2 text-muted leading-relaxed line-clamp-3">{blog.description}</p>
 				<div class="mt-3">
 					<TagList tags={blog.tags} />

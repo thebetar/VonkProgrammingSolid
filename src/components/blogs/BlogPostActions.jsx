@@ -11,7 +11,12 @@ export default function BlogPostActions({ handleShare, handleComment }) {
 		<div class="max-w-[44rem] mx-auto mt-14 pt-8 border-t border-line">
 			<p class="font-slab font-semibold text-heading text-2xl">Thanks for reading</p>
 			<div class="mt-5 flex flex-wrap gap-3">
-				<button id="subscribe-popup-button" class={secondaryButton} onClick={openSubscribe} aria-label="Subscribe">
+				<button
+					id="subscribe-popup-button"
+					class={secondaryButton}
+					onClick={openSubscribe}
+					aria-label="Subscribe to new posts"
+				>
 					<MailSvg width={16} height={16} />
 					Subscribe to new posts
 				</button>
