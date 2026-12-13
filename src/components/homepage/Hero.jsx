@@ -5,6 +5,9 @@ import { CodeSvg, LightBulbSvg } from '@/components/Icons';
 
 const { name, jobDescription1, jobDescription2, about } = info;
 
+// First name in the logo's magenta, last name in its blue
+const [firstName, ...lastNames] = name.split(' ');
+
 export default function Hero() {
 	return (
 		<section
@@ -13,8 +16,8 @@ export default function Hero() {
 		>
 			<div class="max-w-[46rem]">
 				<p class="text-lg text-muted">Hey, I’m</p>
-				<h1 class="hero-name w-fit mt-1 pb-1 font-extrabold tracking-tight leading-[1.05] text-[clamp(3.25rem,8vw,5.75rem)]">
-					{name}
+				<h1 class="mt-1 pb-1 font-extrabold tracking-tight leading-[1.05] text-[clamp(3.25rem,8vw,5.75rem)]">
+					<span class="text-brand-pink">{firstName}</span> <span class="text-brand-blue">{lastNames.join(' ')}</span>
 				</h1>
 				<p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xl text-ink">
 					<span class="inline-flex items-center gap-2">
