@@ -254,6 +254,17 @@ export const content = () => (
       <p>The same wish in English, Polish and Dutch</p>
     </blockquote>
 
+    <h2 id="whats-next">What&apos;s next: a 3D printed case</h2>
+    <p>
+      Right now the show is still a breadboard full of wires, which is fine
+      on my desk but not something you put under the Christmas tree. So the
+      next step is a case to put it all in, which I still want to 3D print.
+      And the 3D model for that case was made by Claude as well. Just like
+      with the wiring diagram, I described what I needed and the agent
+      created the model, so even the part of the project that I would
+      normally need a CAD program for was taken care of.
+    </p>
+
     <h2 id="anyone-can-do-this">Anyone can do this now</h2>
     <p>
       I have been a developer for years, but I think the biggest change is
