@@ -98,37 +98,11 @@ export const content = () => (
       What I enjoyed most was that I could ask questions about everything.
       When I followed a tutorial in the past, I just picked the resistor that
       the tutorial recommended. It worked, so I never really knew why it had
-      to be that one. Now I could simply ask how a resistor is chosen exactly
-      and get an explanation for my own circuit.
-    </p>
-
-    <p>
-      <img
-        src="/assets/images/blogs/christmas-show/resistor.webp"
-        alt="A pin of 5 V, a 220 ohm resistor and a red LED of about 2 V: 3 V is left for the resistor, which gives about 14 mA, below the 20 mA a pin of the Uno should give"
-        width="1600"
-        height="720"
-        loading="lazy"
-        decoding="async"
-      />
-    </p>
-    <blockquote>
-      <p>Choosing the resistor for an LED</p>
-    </blockquote>
-    <p>
-      It turns out to be quite simple. A pin of the Uno gives 5 volts, and a
-      red LED uses about 2 volts of that, so 3 volts is left for the
-      resistor. With{" "}
-      <a href="https://en.wikipedia.org/wiki/Ohm%27s_law" target="_blank">
-        Ohm&apos;s law
-      </a>{" "}
-      (current = voltage ÷ resistance) a 220 ohm resistor lets about 14
-      milliamps through. That makes the LED nice and bright while staying
-      below the 20 milliamps a pin of the Uno should give. The same goes for
-      all the other small things I would normally just copy, like why the
-      button needs no resistor at all. Every answer was about my own project,
-      which makes it a lot easier to remember than an explanation in a
-      tutorial.
+      to be that one. This time I simply asked the agent how a resistor is
+      chosen exactly, and got an explanation for my own circuit. The same
+      went for all the other small things I would normally just copy. Every
+      answer was about my own project, which makes it a lot easier to
+      remember than an explanation in a tutorial.
     </p>
 
     <h2 id="conclusion">Conclusion</h2>
