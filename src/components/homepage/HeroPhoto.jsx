@@ -8,7 +8,7 @@ export default function HeroPhoto() {
 			height="1000"
 			alt="Portrait of Lars Vonk"
 			fetchpriority="high"
-			class="order-first md:order-last w-36 md:w-full aspect-[4/5] object-cover rounded-xl bg-[#808080]"
+			class="order-first md:order-last w-36 md:w-full aspect-[4/5] object-cover rounded-xl bg-[#24447f]"
 		/>
 	);
 }
