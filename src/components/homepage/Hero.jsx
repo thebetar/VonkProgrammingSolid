@@ -29,7 +29,7 @@ export default function Hero() {
 						{jobDescription2}
 					</span>
 				</p>
-				<div class="mt-7 max-w-[64ch] text-muted leading-relaxed">{about}</div>
+				<div class="mt-7 max-w-[62ch] text-muted leading-relaxed flex flex-col gap-4">{about}</div>
 				<HeroActions />
 			</div>
 
