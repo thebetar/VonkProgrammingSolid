@@ -42,6 +42,12 @@ ServerSignature Off
             RewriteCond %{DOCUMENT_ROOT}/blog-pages/$1.html -f
             RewriteRule ^blogs/([a-z0-9-]+)/?$ /blog-pages/$1.html [L]
 
+            # The other pages get the same treatment, so the raw HTML of /projects carries
+            # /projects as its canonical URL instead of the homepage's (Google wants the
+            # canonical before and after JavaScript to match)
+            RewriteCond %{DOCUMENT_ROOT}/route-pages/$1.html -f
+            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume)/?$ /route-pages/$1.html [L]
+
             # 2. SERVE BROTLI (Priority)
             # Check if browser accepts br AND if the .br file exists on disk
             RewriteCond "%{HTTP:Accept-encoding}" "br"

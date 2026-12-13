@@ -19,7 +19,7 @@ function cleanText(text) {
 function buildJsonLd(blog) {
 	const description = cleanText(blog.description);
 	const url = `${info.baseUrl}${blog.link}`;
-	const image = `${info.baseUrl}${blog.image || '/assets/images/logo.webp'}`;
+	const image = `${info.baseUrl}${blog.image || '/assets/images/social-card.jpg'}`;
 
 	return {
 		'@context': 'https://schema.org',
@@ -52,7 +52,7 @@ export default function BlogPage() {
 					title={blog.title}
 					description={cleanText(blog.description)}
 					path={blog.link}
-					image={blog.image || '/assets/images/logo.webp'}
+					image={blog.image || '/assets/images/social-card.jpg'}
 					type="article"
 					keywords={blog.keywords}
 					jsonLd={buildJsonLd(blog)}
@@ -62,12 +62,7 @@ export default function BlogPage() {
 			{blog ? (
 				<BlogPost {...blog} />
 			) : (
-				<PageHeader
-					title="Post not found"
-					intro="This blog post does not exist or has moved. Find it in the list of all posts."
-					backHref="/blogs"
-					backLabel="All posts"
-				/>
+				<PageHeader title="Blog not found" backHref="/blogs" backLabel="See all blogs" backEmoji="📚" />
 			)}
 		</div>
 	);
