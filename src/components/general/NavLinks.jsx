@@ -23,7 +23,7 @@ export default function NavLinks() {
 							'relative px-2 py-2 text-[0.9375rem] transition-colors',
 							'after:absolute after:left-2 after:right-2 after:-bottom-0.5 after:h-0.5 after:rounded-full',
 							isActive(route.url)
-								? 'text-ink font-medium after:bg-spark'
+								? 'text-ink font-medium after:bg-accent'
 								: 'text-muted hover:text-ink after:bg-transparent',
 						].join(' ')}
 					>

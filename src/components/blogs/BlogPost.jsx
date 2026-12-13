@@ -67,8 +67,8 @@ export default function BlogPost({ id, title, date, tags, keywords, link }) {
 			</div>
 
 			<header class="max-w-[44rem] mx-auto pt-6 md:pt-12">
-				<BackLink href="/blogs" label="All posts" />
-				<h1 class="mt-5 font-slab font-semibold text-heading text-4xl md:text-5xl leading-[1.05]">{title}</h1>
+				<BackLink href="/blogs" label="See all blogs" emoji="📚" />
+				<h1 class="mt-5 font-bold tracking-tight text-heading text-4xl md:text-5xl leading-[1.1]">{title}</h1>
 				<BlogPostMeta
 					date={date}
 					viewCount={viewCount}

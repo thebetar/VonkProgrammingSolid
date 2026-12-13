@@ -24,7 +24,7 @@ export default function PageNavigation() {
 							class={[
 								'flex-1 flex flex-col items-center gap-1 pt-2 pb-1.5',
 								'text-[10px] leading-none transition-colors',
-								isActive(route.url) ? 'text-spark-text font-semibold' : 'text-muted hover:text-ink',
+								isActive(route.url) ? 'text-accent-text font-semibold' : 'text-muted hover:text-ink',
 							].join(' ')}
 						>
 							<span class="flex *:size-6">{route.icon}</span>

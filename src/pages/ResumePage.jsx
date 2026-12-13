@@ -16,7 +16,7 @@ export default function ResumePage() {
 
 	const toggleClass = active =>
 		[
-			'flex-1 py-2 text-sm font-semibold rounded-full transition-colors cursor-pointer',
+			'flex-1 py-2 text-sm font-semibold rounded-md transition-colors cursor-pointer',
 			active ? 'bg-heading text-paper' : 'text-muted hover:text-ink',
 		].join(' ');
 
@@ -32,7 +32,7 @@ export default function ResumePage() {
 			<PageHeader title={t().title} intro="Select a language and version, then download the resume as PDF." />
 
 			<div class="flex flex-col gap-4 items-start">
-				<div class="flex gap-1 p-1 w-full max-w-md rounded-full bg-ink/5 border border-line">
+				<div class="flex gap-1 p-1 w-full max-w-md rounded-lg bg-ink/5 border border-line">
 					<button
 						class={toggleClass(language() === 'en')}
 						onClick={() => setLanguage('en')}
@@ -51,7 +51,7 @@ export default function ResumePage() {
 					</button>
 				</div>
 
-				<div class="flex gap-1 p-1 w-full max-w-md rounded-full bg-ink/5 border border-line">
+				<div class="flex gap-1 p-1 w-full max-w-md rounded-lg bg-ink/5 border border-line">
 					<button
 						class={toggleClass(mode() === 'compact')}
 						onClick={() => setMode('compact')}

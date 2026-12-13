@@ -56,12 +56,13 @@
 - Conditional classes via ternary inside the array: `condition ? 'class' : ''`.
 - Mobile-first responsive design with `md:`, `lg:` prefixes.
 - Dark mode with `dark:` prefix (resolved via `data-theme` attribute).
-- Colours come from the logo (navy `#193b7f`, pink brace `#ef2b63`) and are semantic tokens defined in `src/index.css` (Tailwind 4 has no `tailwind.config.js`). They switch with the theme by themselves, so they need no `dark:` variant:
-  - `paper` (page background), `surface` (cards, inputs, modals), `line` (borders and dividers)
-  - `ink` (body text), `muted` (secondary text), `heading` (h1/h2, navy in light mode)
-  - `spark` (the only accent: primary buttons, active states) and `spark-text` (accent text and links, contrast-safe in both themes)
+- Colours are semantic tokens defined in `src/index.css` (Tailwind 4 has no `tailwind.config.js`). They switch with the theme by themselves, so they need no `dark:` variant:
+  - `paper` (page background, modals), `surface` (cards, inputs), `line` (borders and dividers)
+  - `ink` (body text), `muted` (secondary text), `heading` (h1/h2)
+  - `accent` (cyan, the only accent: primary buttons, active states) and `accent-text` (accent text and links, contrast-safe in both themes)
+- The hero name uses the site's purple/cyan/pink gradient (`.hero-name`), static, with deeper tones in light mode for contrast. No glows or looping animations.
 - Never hardcode `zinc-*`/`cyan-*` colours for UI; use the tokens. Use `dark:` only for the rare case that is not a colour token (e.g. swapping the logo image).
-- Typography: body is the system sans (`font-sans`), headings use Zilla Slab (`font-slab`, self-hosted in `public/assets/fonts`, weights 300 and 600 only).
+- Typography is the system sans stack only; headings are `font-bold tracking-tight`. Do not add web fonts without approval.
 - Shared class lists live in `src/components/general/buttons.js` (`primaryButton`, `secondaryButton`) and `fields.js` (`fieldClass`, `labelClass`); reuse them instead of restyling buttons and inputs.
 - Dynamically built class names (e.g. `bg-${color}-500`) must be listed in an `@source inline(...)` rule in `src/index.css`.
 

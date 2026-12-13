@@ -106,11 +106,11 @@ export default function ContactForm() {
 			</label>
 			<div class="flex flex-wrap items-center gap-4">
 				<button type="submit" disabled={loading()} class={primaryButton}>
-					{loading() ? 'Sending...' : 'Send message'}
+					{loading() ? 'Sending...' : 'Send Message'}
 				</button>
-				{status() === 'success' && <p class="text-sm text-green-700 dark:text-green-400">Message sent.</p>}
+				{status() === 'success' && <p class="text-sm text-green-700 dark:text-green-400">Message sent successfully!</p>}
 				{status() === 'error' && (
-					<p class="text-sm text-spark-text">The message could not be sent. Try again, or email me directly.</p>
+					<p class="text-sm text-red-700 dark:text-red-400">Something went wrong. Please try again.</p>
 				)}
 			</div>
 		</form>

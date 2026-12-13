@@ -2,7 +2,7 @@ import { info } from '@/data/info';
 import { primaryButton, secondaryButton } from '@/components/general/buttons';
 import { DocumentSvg, LinkedInSvg, MailSvg, ShareSvg } from '@/components/Icons';
 
-const textLink = 'inline-flex items-center gap-2 px-2 py-2 text-sm text-muted hover:text-ink transition-colors';
+const textLink = 'inline-flex items-center gap-2 px-1.5 py-2 text-sm text-muted hover:text-ink transition-colors';
 
 export default function HeroActions() {
 	return (
@@ -13,7 +13,7 @@ export default function HeroActions() {
 			</a>
 			<a href="/resume" class={secondaryButton} aria-label="View resume">
 				<DocumentSvg width={16} height={16} />
-				View resume
+				View Resume
 			</a>
 			<a
 				href={info.socialMedia.linkedin}

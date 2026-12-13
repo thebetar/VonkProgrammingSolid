@@ -1,29 +1,36 @@
 import { info } from '@/data/info';
+import HeroPhoto from '@/components/homepage/HeroPhoto';
 import HeroActions from '@/components/homepage/HeroActions';
+import { CodeSvg, LightBulbSvg } from '@/components/Icons';
 
 const { name, jobDescription1, jobDescription2, about } = info;
 
-// The oversized closing brace is the brace from the logo: it closes the introduction like a code block
 export default function Hero() {
 	return (
-		<section id="hero" class="grid md:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-10 pt-8 md:pt-16">
+		<section
+			id="hero"
+			class="grid md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_20rem] items-center gap-x-12 gap-y-8 pt-6 md:pt-14"
+		>
 			<div class="max-w-[46rem]">
-				<h1 class="hero-name font-slab font-semibold text-heading leading-[0.95] text-[clamp(3.5rem,10vw,6.75rem)]">
+				<p class="text-lg text-muted">Hey, I’m</p>
+				<h1 class="hero-name w-fit mt-1 pb-1 font-extrabold tracking-tight leading-[1.05] text-[clamp(3.25rem,8vw,5.75rem)]">
 					{name}
 				</h1>
-				<p class="mt-5 text-xl md:text-2xl text-ink">
-					{jobDescription1} at {jobDescription2}
+				<p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xl text-ink">
+					<span class="inline-flex items-center gap-2">
+						<CodeSvg width={22} height={22} />
+						{jobDescription1}
+					</span>
+					<span class="inline-flex items-center gap-2">
+						<LightBulbSvg width={22} height={22} />
+						{jobDescription2}
+					</span>
 				</p>
-				<div class="mt-8 max-w-[64ch] text-muted leading-relaxed">{about}</div>
+				<div class="mt-7 max-w-[64ch] text-muted leading-relaxed">{about}</div>
 				<HeroActions />
 			</div>
 
-			<div
-				aria-hidden="true"
-				class="hidden md:block font-slab font-light text-spark leading-none select-none text-[clamp(20rem,38vw,36rem)] -my-10 -mr-2"
-			>
-				{'}'}
-			</div>
+			<HeroPhoto />
 		</section>
 	);
 }

@@ -1,14 +1,10 @@
-import { ChevronLeftSvg } from '@/components/Icons';
-
-export default function BackLink({ href = '/', label = 'Home' }) {
+export default function BackLink({ href = '/', label = 'Go to homepage', emoji = '🏚️' }) {
 	return (
-		<a
-			href={href}
-			aria-label={`Back to ${label.toLowerCase()}`}
-			class="inline-flex items-center gap-1 -ml-1 text-sm text-muted hover:text-ink transition-colors"
-		>
-			<ChevronLeftSvg width={16} height={16} />
-			{label}
-		</a>
+		<p class="text-sm text-muted">
+			<a href={href} aria-label={label} class="underline underline-offset-4 hover:text-ink transition-colors">
+				{label}
+			</a>{' '}
+			<span aria-hidden="true">{emoji}</span>
+		</p>
 	);
 }

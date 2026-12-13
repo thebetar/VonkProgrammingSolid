@@ -3,10 +3,10 @@ import { For, Show } from 'solid-js';
 export default function CommentList({ comments }) {
 	return (
 		<div id="comments" class="max-w-[44rem] mx-auto mt-12 scroll-mt-8">
-			<h2 class="font-slab font-semibold text-heading text-2xl">Comments</h2>
+			<h2 class="font-bold tracking-tight text-heading text-2xl">Comments</h2>
 			<Show
 				when={comments().length > 0}
-				fallback={<p class="mt-3 text-muted">No comments yet. Leave the first one.</p>}
+				fallback={<p class="mt-3 text-muted italic">No comments yet. Be the first to comment!</p>}
 			>
 				<ul class="mt-4">
 					<For each={comments()}>

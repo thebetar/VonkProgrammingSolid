@@ -11,7 +11,7 @@ export default function Comment({ blogId, handleClose }) {
 
 	async function sendComment() {
 		if (!name() || !comment()) {
-			setCommentError('Fill in your name and a comment to post it.');
+			setCommentError('Please fill in both name and comment fields.');
 
 			setTimeout(() => {
 				setCommentError('');
@@ -37,7 +37,7 @@ export default function Comment({ blogId, handleClose }) {
 
 	return (
 		<div class="max-w-[44rem] mx-auto mt-14 pt-8 border-t border-line">
-			<h2 class="font-slab font-semibold text-heading text-2xl mb-6">Leave a comment</h2>
+			<h2 class="font-bold tracking-tight text-heading text-2xl mb-6">Leave a Comment</h2>
 
 			<div class="flex flex-col gap-4">
 				<label class={labelClass}>
@@ -64,11 +64,11 @@ export default function Comment({ blogId, handleClose }) {
 					/>
 				</label>
 
-				{commentError() && <p class="text-sm text-spark-text">{commentError()}</p>}
+				{commentError() && <p class="text-sm text-accent-text">{commentError()}</p>}
 
 				<div class="flex gap-3 pt-1">
 					<button class={primaryButton} onClick={sendComment}>
-						Post comment
+						Submit Comment
 					</button>
 					<button class={secondaryButton} onClick={handleClose}>
 						Cancel

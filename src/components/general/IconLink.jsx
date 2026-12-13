@@ -1,5 +1,5 @@
 export const iconButtonClass = [
-	'inline-flex items-center justify-center size-10 rounded-full',
+	'inline-flex items-center justify-center size-10 rounded-md',
 	'text-muted hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer',
 ].join(' ');
 

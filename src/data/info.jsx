@@ -11,7 +11,7 @@ export const info = {
 			with a passion for C++ and Go. I currently work as a senior full-stack engineer at Lab Digital. I am dedicated to
 			delivering high-quality software and continuously expanding my skills, a journey I often document in my{' '}
 			<a
-				class="text-spark-text underline underline-offset-4 decoration-1 hover:decoration-2"
+				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 				href="/blogs"
 				aria-label="View my blogs"
 			>
@@ -19,7 +19,7 @@ export const info = {
 			</a>
 			. You can review my professional work in the{' '}
 			<a
-				class="text-spark-text underline underline-offset-4 decoration-1 hover:decoration-2"
+				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 				href="/experience"
 				aria-label="View my experience"
 			>
@@ -32,7 +32,7 @@ export const info = {
 			Warsaw University of Technology. In my free time, I enjoy building C++ tools to understand how software is made
 			and developing IoT solutions to automate my home, I also share these projects on my{' '}
 			<a
-				class="text-spark-text underline underline-offset-4 decoration-1 hover:decoration-2"
+				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 				href="https://github.com/thebetar"
 				target="_blank"
 				aria-label="View my projects on Github"
@@ -41,7 +41,7 @@ export const info = {
 			</a>{' '}
 			or in the{' '}
 			<a
-				class="text-spark-text underline underline-offset-4 decoration-1 hover:decoration-2"
+				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 				href="/projects"
 				aria-label="View my projects"
 			>

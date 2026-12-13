@@ -28,10 +28,7 @@ export default function ContactPage() {
 				}}
 			/>
 
-			<PageHeader
-				title="Contact"
-				intro="Questions about a blog post, a project or something else? Send me a message."
-			/>
+			<PageHeader title="Contact Me" />
 			<ContactCard />
 		</div>
 	);

@@ -5,7 +5,7 @@ import { secondaryButton } from '@/components/general/buttons';
 import { FacebookSvg, LinkedInSvg, LinkSvg } from '@/components/Icons';
 
 export default function Share({ handleClose }) {
-	const [copyLabel, setCopyLabel] = createSignal('Copy link');
+	const [copyLabel, setCopyLabel] = createSignal('Copy URL');
 
 	function shareLinkedin() {
 		const url = `https://www.linkedin.com/sharing/share-offsite/?url=${window.location.href}`;
@@ -19,12 +19,12 @@ export default function Share({ handleClose }) {
 
 	function shareUrl() {
 		navigator.clipboard.writeText(window.location.href);
-		setCopyLabel('Link copied');
+		setCopyLabel('URL copied');
 	}
 
 	return (
 		<Modal id="share-component" label="Share this blog" handleClose={handleClose}>
-			<h2 class="font-slab font-semibold text-heading text-2xl pr-8">Share this post</h2>
+			<h2 class="font-bold tracking-tight text-heading text-2xl pr-8">Share with your friends!</h2>
 			<p class="mt-2 text-muted">
 				Did you enjoy reading this blog? Share it with your friends, family, colleagues, your dog 🐶 or anyone else who
 				would be interested!

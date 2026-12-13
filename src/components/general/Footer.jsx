@@ -9,14 +9,14 @@ export default function Footer() {
 		<footer class="container w-full mt-24 md:mt-32 mb-8">
 			<div class="border-t border-line pt-10 flex md:flex-row flex-col md:items-end justify-between gap-8">
 				<div>
-					<h2 class="font-slab font-semibold text-3xl text-heading">Get in touch</h2>
+					<h2 class="font-bold tracking-tight text-3xl text-heading">Get in touch</h2>
 					<p class="mt-2 text-muted">
 						Email{' '}
-						<a href={info.socialMedia.email} class="text-spark-text underline underline-offset-4">
+						<a href={info.socialMedia.email} class="text-accent-text underline underline-offset-4">
 							{email}
 						</a>{' '}
 						or use the{' '}
-						<a href="/contact" class="text-spark-text underline underline-offset-4">
+						<a href="/contact" class="text-accent-text underline underline-offset-4">
 							contact form
 						</a>
 						.
