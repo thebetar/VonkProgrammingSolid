@@ -14,17 +14,18 @@ export const content = () => (
     </p>
 
     <p>
-      Last Christmas I built a small{" "}
-      <a href="https://github.com/thebetar/ArduinoChristmas" target="_blank">
-        Christmas tree
-      </a>{" "}
-      with blinking lights that played a random Christmas song every hour. It
-      was the project that got me into microcontrollers, which I wrote about in
-      my blog about{" "}
+      I have been playing around with microcontrollers for quite a while now
+      (I wrote about it in my blog about{" "}
       <a href="/blogs/iot-hobby" target="_self">
         IoT as a hobby
       </a>
-      . This year I wanted to take it a step further, so I built a complete
+      ), and every year around Christmas I take the time for a small
+      Christmas project with them. Last Christmas this was a{" "}
+      <a href="https://github.com/thebetar/ArduinoChristmas" target="_blank">
+        Christmas tree
+      </a>{" "}
+      with blinking lights that played a random Christmas song every hour.
+      This year I wanted to take it a step further, so I built a complete
       Christmas show on an Arduino Uno: six LEDs that blink along with the
       music, three beepers that play Christmas songs in three voices, a small
       screen with Christmas wishes in English, Polish and Dutch and a button to
