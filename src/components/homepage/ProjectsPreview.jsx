@@ -1,26 +1,15 @@
 import { For } from 'solid-js';
 
-import ProjectCard from './ProjectCard';
 import { projects } from '@/data/featured-projects';
+import ProjectCard from '@/components/homepage/ProjectCard';
+import HomeSection from '@/components/homepage/HomeSection';
 
 export default function ProjectsPreview() {
 	return (
-		<section id="projects">
-			<h2 class="mt-16 uppercase text-2xl font-semibold">Featured projects</h2>
-
-			<div class="w-full grid md:grid-cols-2 grid-cols-1 gap-4 my-8">
-				<For each={projects}>{project => <ProjectCard {...project} />}</For>
+		<HomeSection id="projects" title="Projects" link="/projects" linkLabel="All projects">
+			<div class="grid sm:grid-cols-2 gap-x-8 gap-y-12">
+				<For each={projects}>{project => <ProjectCard {...project} small={true} />}</For>
 			</div>
-
-			<div class="lg:col-span-3 col-span-2 text-center mt-4 md:text-base text-sm">
-				<a
-					class="dark:text-white text-zinc-900 underline hover:opacity-70 transition-opacity"
-					href="/projects"
-					aria-label={`See all projects`}
-				>
-					See all projects
-				</a>
-			</div>
-		</section>
+		</HomeSection>
 	);
 }

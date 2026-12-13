@@ -1,7 +1,7 @@
 import { createSignal, For, onMount } from 'solid-js';
 
 import { blogs } from '@/data/blog-previews';
-import PageHeader from '@/components/skills/PageHeader';
+import PageHeader from '@/components/general/PageHeader';
 import BlogCard from '@/components/blogs/BlogCard';
 
 export default function AllBlogs() {
@@ -26,19 +26,13 @@ export default function AllBlogs() {
 	onMount(fetchViewCounts);
 
 	return (
-		<section class="flex items-center justify-start flex-col dark:text-white">
-			<PageHeader>Blog</PageHeader>
+		<section>
+			<PageHeader
+				title="Blog"
+				intro="Tutorials and deep-dives on full-stack development, AI, networking, IoT, code quality and the craft of building software."
+			/>
 
-			<div class="flex justify-center md:mb-8 mb-2">
-				<div>
-					<a href="/" class="underline" aria-label="Go to homepage">
-						Go to homepage
-					</a>{' '}
-					🏚️
-				</div>
-			</div>
-
-			<div class="xl:w-[960px] md:w-[720px] w-full">
+			<div class="max-w-[52rem]">
 				<For each={blogs}>{blog => <BlogCard blog={blog} views={() => viewCounts()[blog.id]} />}</For>
 			</div>
 		</section>

@@ -54,10 +54,10 @@ export default function Homepage() {
 			/>
 			<Hero />
 			<BlogsPreview />
-			<SkillsPreview />
-			<ExperiencesPreview title="Experience" details={experience} />
-			<ExperiencesPreview title="Education" details={education} />
 			<ProjectsPreview />
+			<ExperiencesPreview title="Experience" details={experience} />
+			<SkillsPreview />
+			<ExperiencesPreview title="Education" details={education} />
 		</>
 	);
 

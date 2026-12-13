@@ -88,13 +88,7 @@ export const GitHubSvg = ({ width, height, color }) => (
 );
 
 export const NoteSvg = ({ width, height }) => (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		xmlns="http://www.w3.org/2000/svg"
-		width={width || '24'}
-		height={height || '24'}
-	>
+	<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width={width || '24'} height={height || '24'}>
 		<path
 			d="M19.8201 14H15.6001C15.04 14 14.76 14 14.5461 14.109C14.3579 14.2049 14.2049 14.3578 14.1091 14.546C14.0001 14.7599 14.0001 15.0399 14.0001 15.6V19.82M20 12.7269V7.2C20 6.0799 20 5.51984 19.782 5.09202C19.5903 4.71569 19.2843 4.40973 18.908 4.21799C18.4802 4 17.9201 4 16.8 4H7.2C6.0799 4 5.51984 4 5.09202 4.21799C4.71569 4.40973 4.40973 4.71569 4.21799 5.09202C4 5.51984 4 6.0799 4 7.2V16.8C4 17.9201 4 18.4802 4.21799 18.908C4.40973 19.2843 4.71569 19.5903 5.09202 19.782C5.51984 20 6.0799 20 7.2 20H12.9496C13.4578 20 13.7118 20 13.9498 19.9407C14.1608 19.8882 14.3618 19.8016 14.5449 19.6844C14.7515 19.5522 14.926 19.3675 15.2751 18.9983L19.1254 14.9252C19.4486 14.5833 19.6101 14.4124 19.7255 14.2156C19.8278 14.041 19.903 13.8519 19.9486 13.6548C20 13.4325 20 13.1973 20 12.7269Z"
 			stroke="currentColor"
@@ -106,13 +100,7 @@ export const NoteSvg = ({ width, height }) => (
 );
 
 export const LightBulbSvg = ({ width, height }) => (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		xmlns="http://www.w3.org/2000/svg"
-		width={width || '24'}
-		height={height || '24'}
-	>
+	<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width={width || '24'} height={height || '24'}>
 		<path
 			d="M10 16.584V18.9996C10 20.1042 10.8954 20.9996 12 20.9996C13.1046 20.9996 14 20.1042 14 18.9996L14 16.584M12 3V4M18.3643 5.63574L17.6572 6.34285M5.63574 5.63574L6.34285 6.34285M4 12H3M21 12H20M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"
 			stroke="currentColor"
@@ -206,4 +194,86 @@ export const DocumentSvg = ({ width, height, color }) => (
 		<line x1="16" y1="17" x2="8" y2="17" />
 		<polyline points="10 9 9 9 8 9" />
 	</svg>
+);
+
+// Feather-style stroke icon wrapper, so the icons below only list their shapes
+const StrokeIcon = ({ width, height, color, children }) => (
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		width={width || '18'}
+		height={height || '18'}
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke={color || 'currentColor'}
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		{children}
+	</svg>
+);
+
+export const SunSvg = props => (
+	<StrokeIcon {...props}>
+		<circle cx="12" cy="12" r="5" />
+		<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+	</StrokeIcon>
+);
+
+export const MoonSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+	</StrokeIcon>
+);
+
+export const LinkSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3" />
+		<path d="M8 12h8" />
+	</StrokeIcon>
+);
+
+export const CalendarSvg = props => (
+	<StrokeIcon {...props}>
+		<rect x="3" y="4" width="18" height="18" rx="2" />
+		<path d="M16 2v4M8 2v4M3 10h18" />
+	</StrokeIcon>
+);
+
+export const EyeSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+		<circle cx="12" cy="12" r="3" />
+	</StrokeIcon>
+);
+
+export const CommentSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+	</StrokeIcon>
+);
+
+export const ChevronLeftSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M15 18l-6-6 6-6" />
+	</StrokeIcon>
+);
+
+export const CloseSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M18 6L6 18M6 6l12 12" />
+	</StrokeIcon>
+);
+
+export const FacebookSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+	</StrokeIcon>
+);
+
+export const DownloadSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+	</StrokeIcon>
 );

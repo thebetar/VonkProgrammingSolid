@@ -1,5 +1,8 @@
 import { createSignal } from 'solid-js';
 
+import { fieldClass, labelClass } from '@/components/general/fields';
+import { primaryButton, secondaryButton } from '@/components/general/buttons';
+
 export default function Comment({ blogId, handleClose }) {
 	const [name, setName] = createSignal(localStorage.getItem('comment-name') || '');
 	const [comment, setComment] = createSignal('');
@@ -8,7 +11,7 @@ export default function Comment({ blogId, handleClose }) {
 
 	async function sendComment() {
 		if (!name() || !comment()) {
-			setCommentError('Please fill in both name and comment fields.');
+			setCommentError('Fill in your name and a comment to post it.');
 
 			setTimeout(() => {
 				setCommentError('');
@@ -16,7 +19,6 @@ export default function Comment({ blogId, handleClose }) {
 			return;
 		}
 
-		// Here you would typically send the comment to a server
 		await fetch('/scripts/blog.php', {
 			method: 'POST',
 			headers: {
@@ -34,54 +36,43 @@ export default function Comment({ blogId, handleClose }) {
 	}
 
 	return (
-		<div class="max-w-3xl mx-auto mb-10">
-			<div class="border-t border-zinc-200 dark:border-zinc-700 pt-8">
-				<h3 class="text-xl font-semibold text-zinc-900 dark:text-white mb-6">Leave a Comment</h3>
+		<div class="max-w-[44rem] mx-auto mt-14 pt-8 border-t border-line">
+			<h2 class="font-slab font-semibold text-heading text-2xl mb-6">Leave a comment</h2>
 
-				<div class="space-y-4">
-					<div>
-						<label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Name</label>
-						<input
-							type="text"
-							name="name"
-							placeholder="Your name"
-							class="w-full px-3 py-2 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
-							value={name()}
-							onInput={e => setName(e.target.value)}
-						/>
-					</div>
+			<div class="flex flex-col gap-4">
+				<label class={labelClass}>
+					Name
+					<input
+						type="text"
+						name="name"
+						placeholder="Your name"
+						class={fieldClass}
+						value={name()}
+						onInput={e => setName(e.target.value)}
+					/>
+				</label>
 
-					<div>
-						<label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
-							Comment
-						</label>
-						<textarea
-							name="comment"
-							placeholder="Share your thoughts..."
-							class="w-full px-3 py-2 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors resize-none"
-							rows="4"
-							value={comment()}
-							onInput={e => setComment(e.target.value)}
-						/>
-					</div>
+				<label class={labelClass}>
+					Comment
+					<textarea
+						name="comment"
+						placeholder="Share your thoughts..."
+						class={`${fieldClass} resize-none`}
+						rows="4"
+						value={comment()}
+						onInput={e => setComment(e.target.value)}
+					/>
+				</label>
 
-					{commentError() && <div class="text-red-600 dark:text-red-400 text-sm">{commentError()}</div>}
+				{commentError() && <p class="text-sm text-spark-text">{commentError()}</p>}
 
-					<div class="flex gap-3 pt-2">
-						<button
-							class="px-4 py-2 border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 font-medium rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
-							onClick={sendComment}
-						>
-							Submit Comment
-						</button>
-
-						<button
-							class="px-4 py-2 border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 font-medium rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
-							onClick={handleClose}
-						>
-							Cancel
-						</button>
-					</div>
+				<div class="flex gap-3 pt-1">
+					<button class={primaryButton} onClick={sendComment}>
+						Post comment
+					</button>
+					<button class={secondaryButton} onClick={handleClose}>
+						Cancel
+					</button>
 				</div>
 			</div>
 		</div>

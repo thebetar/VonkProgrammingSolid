@@ -233,7 +233,7 @@ export const content = () => (
 
     <button
       onClick={() => (window.location.href = "/contact")}
-      class="block mt-4 bg-cyan-700 hover:bg-cyan-800 dark:bg-cyan-700 dark:hover:bg-cyan-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-colors mx-auto w-fit cursor-pointer"
+      class="block mt-4 bg-spark hover:brightness-110 text-white text-sm font-semibold py-2.5 px-5 rounded-full transition mx-auto w-fit cursor-pointer"
     >
       Contact to get started
     </button>
