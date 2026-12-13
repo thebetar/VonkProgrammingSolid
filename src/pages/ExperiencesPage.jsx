@@ -5,7 +5,7 @@ import AllExperience from '@/components/experience/AllExperience';
 
 export default function ExperiencesPage() {
 	const template = (
-		<div class="md:mt-4 mt-6">
+		<div>
 			<SEO
 				title="Experience"
 				description="Nearly a decade of professional software engineering experience across web, AI, IoT, and data — full project history of Lars Vonk."
@@ -13,7 +13,7 @@ export default function ExperiencesPage() {
 				keywords={['experience', 'career', 'full-stack engineer']}
 			/>
 
-			<AllExperience title="Experiences" details={experience} />
+			<AllExperience title="Experience" details={experience} />
 		</div>
 	);
 

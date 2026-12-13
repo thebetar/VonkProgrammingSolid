@@ -5,6 +5,7 @@ import { blogs } from '@/data/blogs';
 import Layout from '@/layouts/Layout';
 import SEO from '@/components/general/SEO';
 import BlogPost from '@/components/blogs/BlogPost';
+import PageHeader from '@/components/general/PageHeader';
 
 function cleanText(text) {
 	return text
@@ -45,7 +46,7 @@ export default function BlogPage() {
 	const blog = blogs.find(b => b.link.replace('/blogs/', '') === blogId);
 
 	const template = (
-		<div class="md:mt-4 mt-6">
+		<div>
 			{blog && (
 				<SEO
 					title={blog.title}
@@ -58,19 +59,15 @@ export default function BlogPage() {
 				/>
 			)}
 
-			<div class="flex justify-center mb-8">
-				<div>
-					<a href="/blogs" class="underline">
-						See all blogs
-					</a>{' '}
-					📚
-				</div>
-			</div>
-
 			{blog ? (
 				<BlogPost {...blog} />
 			) : (
-				<div class="min-h-[calc(100vh-314px)] flex justify-center text-4xl py-4">Blog Not Found</div>
+				<PageHeader
+					title="Post not found"
+					intro="This blog post does not exist or has moved. Find it in the list of all posts."
+					backHref="/blogs"
+					backLabel="All posts"
+				/>
 			)}
 		</div>
 	);

@@ -1,23 +1,12 @@
-import { For } from 'solid-js';
-import ExperienceCard from '@/components/experience/ExperienceCard.jsx';
+import Timeline from '@/components/experience/Timeline';
+import HomeSection from '@/components/homepage/HomeSection';
 
 export default function ExperiencesPreview({ title, details }) {
-	return (
-		<section id={title.toLowerCase()} class="flex items-start justify-between flex-col sm:flex-row">
-			<h2 class="w-[15rem] mt-16 uppercase text-2xl font-semibold">{title}</h2>
+	const path = `/${title.toLowerCase()}`;
 
-			<div class="w-full">
-				<For each={details}>{item => <ExperienceCard small={true} item={item} />}</For>
-				<div class="lg:col-span-3 col-span-2 text-center mt-4 text-base">
-					<a
-						class="underline hover:opacity-70 transition-opacity"
-						href={`/${title.toLowerCase()}`}
-						aria-label={`View all my ${title.toLowerCase()}`}
-					>
-						View all my {title.toLowerCase()}
-					</a>
-				</div>
-			</div>
-		</section>
+	return (
+		<HomeSection id={title.toLowerCase()} title={title} link={path} linkLabel={`All ${title.toLowerCase()}`}>
+			<Timeline items={details} small={true} />
+		</HomeSection>
 	);
 }

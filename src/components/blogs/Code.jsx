@@ -65,12 +65,10 @@ export default function Code({ children }) {
 					'p-2',
 					'rounded-md',
 					'border',
-					'border-zinc-300',
-					'dark:border-zinc-700',
-					'bg-zinc-100',
-					'dark:bg-[#202020]',
-					'hover:bg-zinc-200',
-					'dark:hover:bg-zinc-900',
+					'border-white/15',
+					'bg-white/5',
+					'text-[#e8ecf5]',
+					'hover:bg-white/15',
 					'transition',
 					'opacity-100',
 					'md:opacity-0',
@@ -78,7 +76,7 @@ export default function Code({ children }) {
 					'focus:opacity-100',
 					'z-10',
 					'cursor-pointer',
-					copied() ? 'text-green-600' : '',
+					copied() ? 'text-green-400' : '',
 				].join(' ')}
 			>
 				{copied() ? <CheckSvg /> : <CopySvg />}

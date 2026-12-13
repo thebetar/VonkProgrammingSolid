@@ -2,12 +2,13 @@ import { info } from '@/data/info';
 import Layout from '@/layouts/Layout';
 import SEO from '@/components/general/SEO';
 import ContactCard from '@/components/contact/ContactCard';
+import PageHeader from '@/components/general/PageHeader';
 
 export default function ContactPage() {
 	const path = '/contact';
 
 	const template = (
-		<div class="flex flex-col items-center justify-center min-h-[calc(100vh-240px)] py-16 px-4 text-zinc-900 dark:text-white">
+		<div>
 			<SEO
 				title="Contact"
 				description="Get in touch with Lars Vonk about blogs, projects, or anything else."
@@ -27,6 +28,10 @@ export default function ContactPage() {
 				}}
 			/>
 
+			<PageHeader
+				title="Contact"
+				intro="Questions about a blog post, a project or something else? Send me a message."
+			/>
 			<ContactCard />
 		</div>
 	);

@@ -1,51 +1,53 @@
 import { For } from 'solid-js';
 
-import { skills } from '@/data/skills';
+import SkillChips from '@/components/experience/SkillChips';
 
-export default function ExperienceCard({ small, item }) {
+const hostname = url => new URL(url).hostname.replace(/^www\./, '');
+
+// One stop on the timeline; the dot is filled for the role I'm in now
+export default function ExperienceCard({ small = false, item }) {
+	const current = item.endDate === 'Now';
+
 	return (
-		<div class="md:my-16 my-8">
-			<div class="flex justify-between md:flex-row flex-col md:items-center mb-2">
-				<div class="flex gap-x-4 items-center md:justify-start justify-between">
-					<h3 class="text-xl font-semibold">{item.name}</h3>
-					<div class="flex gap-x-1">
-						<For each={item.skills}>
-							{skill => (
-								<div class="w-6 h-6 rounded-full bg-zinc-300 dark:bg-zinc-100 flex justify-center items-center">
-									<img
-										src={skills?.find(s => s.title === skill)?.logo}
-										alt={skill}
-										title={skill}
-										loading="lazy"
-										class="w-4 h-4"
-									/>
-								</div>
-							)}
-						</For>
-					</div>
-				</div>
-				<p class="text-sm">
-					{item.startDate} - {item.endDate}
+		<li class="relative pl-8 md:pl-10 pb-12 last:pb-0">
+			<span
+				aria-hidden="true"
+				class={`absolute left-0 top-2.5 size-[11px] rounded-full border-2 border-spark ${current ? 'bg-spark' : 'bg-paper'}`}
+			/>
+
+			<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+				<h3 class="font-slab font-semibold text-2xl text-ink">{item.name}</h3>
+				<p class="text-sm text-muted tabular-nums">
+					{item.startDate} – {item.endDate}
 				</p>
 			</div>
+			<p class="mt-1 text-sm text-muted">{item.location}</p>
 
-			<p class="text-sm mt-3 dark:text-cyan-400 text-cyan-800">{item.location}</p>
+			{item.skills && (
+				<div class="mt-3">
+					<SkillChips skills={item.skills} />
+				</div>
+			)}
 
-			<ul class="mt-3 mb-1" classList={{ 'md:text-sm': small }}>
-				<For each={item.description}>{item => <li>{item}</li>}</For>
-			</ul>
+			<div class="mt-4 max-w-[70ch] text-muted leading-relaxed flex flex-col gap-3">
+				{small ? (
+					<p class="line-clamp-3">{item.description[0]}</p>
+				) : (
+					<For each={item.description}>{line => <p>{line}</p>}</For>
+				)}
+			</div>
 
-			{item.link ? (
+			{item.link && (
 				<a
 					href={item.link}
-					class="text-sm underline mt-4"
+					class="inline-block mt-3 text-sm text-ink underline underline-offset-4 decoration-line hover:decoration-spark"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="Go to website"
+					aria-label={`Go to the website of ${item.name}`}
 				>
-					Go to website of {item.name}
+					{hostname(item.link)}
 				</a>
-			) : null}
-		</div>
+			)}
+		</li>
 	);
 }

@@ -1,50 +1,47 @@
 import { info } from '@/data/info';
+import IconLink from '@/components/general/IconLink';
 import { GitHubSvg, LinkedInSvg, MailSvg, StackOverflowSvg } from '@/components/Icons';
+
+const email = info.socialMedia.email.replace('mailto:', '');
 
 export default function Footer() {
 	return (
-		<footer class="container flex sm:flex-row flex-col justify-between items-center mt-16 mb-8 sm:mb-4 border-t border-zinc-200 dark:border-zinc-800">
-			<p class="text-right my-8">
-				Developed by <strong>VonkProgramming</strong>
-			</p>
-			<div class="grid grid-cols-4 gap-4">
-				<a
-					aria-label="Visit my Stack Overflow profile"
-					href={info.socialMedia.stackoverflow}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="footer-icons"
-				>
-					<StackOverflowSvg width={18} height={18} />
-				</a>
-				<a
-					aria-label="Visit my GitHub profile"
-					href={info.socialMedia.github}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="footer-icons"
-				>
-					<GitHubSvg width={18} height={18} />
-				</a>
-				<a
-					aria-label="Connect on LinkedIn"
-					href={info.socialMedia.linkedin}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="footer-icons"
-				>
-					<LinkedInSvg width={18} height={18} />
-				</a>
-				<a
-					aria-label="Send me an email"
-					href={info.socialMedia.email}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="footer-icons"
-				>
-					<MailSvg width={18} height={18} />
-				</a>
+		<footer class="container w-full mt-24 md:mt-32 mb-8">
+			<div class="border-t border-line pt-10 flex md:flex-row flex-col md:items-end justify-between gap-8">
+				<div>
+					<h2 class="font-slab font-semibold text-3xl text-heading">Get in touch</h2>
+					<p class="mt-2 text-muted">
+						Email{' '}
+						<a href={info.socialMedia.email} class="text-spark-text underline underline-offset-4">
+							{email}
+						</a>{' '}
+						or use the{' '}
+						<a href="/contact" class="text-spark-text underline underline-offset-4">
+							contact form
+						</a>
+						.
+					</p>
+				</div>
+
+				<div class="flex -ml-2 md:ml-0 md:-mr-2">
+					<IconLink href={info.socialMedia.github} label="GitHub profile">
+						<GitHubSvg />
+					</IconLink>
+					<IconLink href={info.socialMedia.linkedin} label="LinkedIn profile">
+						<LinkedInSvg width={18} height={18} />
+					</IconLink>
+					<IconLink href={info.socialMedia.stackoverflow} label="Stack Overflow profile">
+						<StackOverflowSvg width={18} height={18} />
+					</IconLink>
+					<IconLink href={info.socialMedia.email} label="Send me an email">
+						<MailSvg width={18} height={18} />
+					</IconLink>
+				</div>
 			</div>
+
+			<p class="mt-10 text-sm text-muted">
+				Developed by <span class="text-ink font-semibold">VonkProgramming</span>
+			</p>
 		</footer>
 	);
 }

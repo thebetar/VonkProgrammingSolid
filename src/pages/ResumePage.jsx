@@ -3,6 +3,9 @@ import { createSignal } from 'solid-js';
 import Layout from '@/layouts/Layout';
 import SEO from '@/components/general/SEO';
 import { resumeTranslations, resumePdfPath } from '@/data/resume';
+import PageHeader from '@/components/general/PageHeader';
+import { primaryButton } from '@/components/general/buttons';
+import { DownloadSvg } from '@/components/Icons';
 
 export default function ResumePage() {
 	const [language, setLanguage] = createSignal('en');
@@ -13,14 +16,12 @@ export default function ResumePage() {
 
 	const toggleClass = active =>
 		[
-			'flex-1 py-3 text-sm font-semibold rounded-lg transition-colors cursor-pointer border-2',
-			active
-				? 'bg-cyan-600 text-white border-cyan-600'
-				: 'bg-zinc-200 text-zinc-600 border-zinc-300 dark:bg-zinc-700 dark:text-zinc-300 dark:border-zinc-600',
+			'flex-1 py-2 text-sm font-semibold rounded-full transition-colors cursor-pointer',
+			active ? 'bg-heading text-paper' : 'text-muted hover:text-ink',
 		].join(' ');
 
 	const template = (
-		<div class="md:mt-4 mt-6 md:mb-8 mb-4">
+		<div>
 			<SEO
 				title="Resume"
 				description="Resume of Lars Vonk — Full-Stack Engineer with nearly a decade of experience in JavaScript, Python, PHP, Go, AI integrations, and IoT."
@@ -28,13 +29,10 @@ export default function ResumePage() {
 				keywords={['resume', 'CV', 'full-stack engineer']}
 			/>
 
-			<div class="flex flex-col items-center gap-6 py-8 px-4">
-				<h1 class="text-2xl font-bold dark:text-white">{t().title}</h1>
-				<p class="text-zinc-500 dark:text-zinc-400 text-center max-w-md">
-					Select a language and version, then download the resume as PDF.
-				</p>
+			<PageHeader title={t().title} intro="Select a language and version, then download the resume as PDF." />
 
-				<div class="flex gap-3 w-full max-w-md">
+			<div class="flex flex-col gap-4 items-start">
+				<div class="flex gap-1 p-1 w-full max-w-md rounded-full bg-ink/5 border border-line">
 					<button
 						class={toggleClass(language() === 'en')}
 						onClick={() => setLanguage('en')}
@@ -51,7 +49,7 @@ export default function ResumePage() {
 					</button>
 				</div>
 
-				<div class="flex gap-3 w-full max-w-md">
+				<div class="flex gap-1 p-1 w-full max-w-md rounded-full bg-ink/5 border border-line">
 					<button
 						class={toggleClass(mode() === 'compact')}
 						onClick={() => setMode('compact')}
@@ -71,17 +69,17 @@ export default function ResumePage() {
 				<a
 					href={pdfPath()}
 					download={`resume_${language()}_${mode()}.pdf`}
-					class="w-full max-w-md py-3 text-center text-sm font-semibold bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-colors"
+					class={`${primaryButton} w-full max-w-md`}
 					aria-label={t().download}
 				>
-					&#128438; {t().download}
+					<DownloadSvg width={16} height={16} />
+					{t().download}
 				</a>
 
 				<embed
 					src={pdfPath()}
 					type="application/pdf"
-					class="w-full max-w-[794px] mx-auto rounded-lg shadow-2xl"
-					style={{ height: 'min(70vh, 900px)' }}
+					class="mt-6 w-full max-w-[794px] h-[min(70vh,900px)] rounded-xl border border-line shadow-2xl"
 				/>
 			</div>
 		</div>
