@@ -124,6 +124,22 @@
 	}
 }
 
+/* ========== hero ========== */
+/* on small screens the logo's brace follows the name; from md up a large brace sits beside the intro instead.
+   It is generated content so the heading text stays "Lars Vonk" for search engines, and the empty alt text
+   after the slash keeps screen readers from announcing it */
+.hero-name::after {
+	content: '}';
+	content: '}' / '';
+	color: var(--spark);
+}
+
+@media (min-width: 48rem) {
+	.hero-name::after {
+		content: none;
+	}
+}
+
 /* ========== blog post ========== */
 .blog-post {
 	font-size: 1.0625rem;

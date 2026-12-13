@@ -6,7 +6,7 @@ export default function AllExperience({ title, intro, details }) {
 		<section>
 			<PageHeader title={title} intro={intro} />
 			<div class="max-w-[52rem]">
-				<Timeline items={details} />
+				<Timeline items={details} headingLevel="h2" />
 			</div>
 		</section>
 	);

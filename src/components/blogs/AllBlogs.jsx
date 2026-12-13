@@ -33,7 +33,7 @@ export default function AllBlogs() {
 			/>
 
 			<div class="max-w-[52rem]">
-				<For each={blogs}>{blog => <BlogCard blog={blog} views={() => viewCounts()[blog.id]} />}</For>
+				<For each={blogs}>{blog => <BlogCard blog={blog} views={() => viewCounts()[blog.id]} headingLevel="h2" />}</For>
 			</div>
 		</section>
 	);

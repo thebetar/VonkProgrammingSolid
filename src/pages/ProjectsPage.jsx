@@ -28,7 +28,7 @@ export default function ProjectsPage() {
 			/>
 
 			<div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-x-8 gap-y-14">
-				<For each={projects}>{project => <ProjectCard {...project} />}</For>
+				<For each={projects}>{project => <ProjectCard {...project} headingLevel="h2" />}</For>
 			</div>
 		</>
 	);
