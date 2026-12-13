@@ -6,49 +6,39 @@ export const info = {
 	jobDescription1: 'Full-Stack Engineer',
 	jobDescription2: 'Lab Digital',
 	about: (
-		<div>
-			With nearly a decade of professional experience, I am a developer specializing in PHP, JavaScript, and Python,
-			with a passion for C++ and Go. I currently work as a senior full-stack engineer at Lab Digital. I am dedicated to
-			delivering high-quality software and continuously expanding my skills, a journey I often document in my{' '}
-			<a
-				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
-				href="/blogs"
-				aria-label="View my blogs"
-			>
-				blogs
-			</a>
-			. You can review my professional work in the{' '}
-			<a
-				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
-				href="/experience"
-				aria-label="View my experience"
-			>
-				experience
-			</a>{' '}
-			section.
-			<br />
-			<br />
-			Currently, I am deepening my expertise by pursuing a Master's degree in Computer Systems and Networks at the
-			Warsaw University of Technology. In my free time, I enjoy building C++ tools to understand how software is made
-			and developing IoT solutions to automate my home, I also share these projects on my{' '}
-			<a
-				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
-				href="https://github.com/thebetar"
-				target="_blank"
-				aria-label="View my projects on Github"
-			>
-				Github
-			</a>{' '}
-			or in the{' '}
-			<a
-				class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
-				href="/projects"
-				aria-label="View my projects"
-			>
-				projects
-			</a>{' '}
-			section.
-		</div>
+		<>
+			<p>
+				I'm a full-stack engineer at Lab Digital with nearly a decade of{' '}
+				<a
+					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
+					href="/experience"
+					aria-label="View my experience"
+				>
+					experience
+				</a>
+				, from large enterprises like ING and SPAR to small startups. Most of that work was in e‑commerce, built with
+				TypeScript and Python.
+			</p>
+			<p>
+				In 2025 I finished my Master's in Computer Systems and Networks in Warsaw. In my free time I build small{' '}
+				<a
+					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
+					href="/projects"
+					aria-label="View the tools I built in my projects"
+				>
+					tools
+				</a>{' '}
+				to learn how software works, and I write about what I learn on my{' '}
+				<a
+					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
+					href="/blogs"
+					aria-label="View my blog"
+				>
+					blog
+				</a>
+				.
+			</p>
+		</>
 	),
 	keywords: 'developer, javascript, python, code quality, blogs',
 
