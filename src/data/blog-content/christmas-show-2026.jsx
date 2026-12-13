@@ -39,7 +39,7 @@ export const content = () => (
     <p>
       <img
         src="/assets/images/blogs/christmas-show/workflow.webp"
-        alt="The parts chosen by me, the diagram drawn by the agent, the wiring done by me, the code written, compiled and uploaded by the agent, and the show tested by me"
+        alt="The idea by me, the diagram drawn by the agent, the wiring done by me, the code written, compiled and uploaded by the agent, and the show tested by me"
         width="1600"
         height="540"
         loading="lazy"
@@ -47,7 +47,7 @@ export const content = () => (
       />
     </p>
     <blockquote>
-      <p>I did the parts that need hands, the agent did the rest</p>
+      <p>I came up with the ideas and did the wiring, the agent did the rest</p>
     </blockquote>
 
     <p>
@@ -84,7 +84,8 @@ export const content = () => (
     </p>
     <p>
       This made building the show feel more like having a conversation than
-      programming. The first version played &quot;Jingle Bells&quot; with
+      programming. The creative part, imagining what I wanted the show to do,
+      was still mine, and the agent turned it into code. The first version played &quot;Jingle Bells&quot; with
       some light effects and messages. Then I just came up with new ideas:
       three more songs, more messages and lights that follow the notes of the
       music. The agent wrote and uploaded the code, I listened and looked,
@@ -107,15 +108,19 @@ export const content = () => (
 
     <h2 id="conclusion">Conclusion</h2>
     <p>
-      This was the most fun I have had with my yearly Christmas project so
-      far. I could spend my time on the fun parts, coming up with ideas,
+      Building the show this way was a lot of fun and very easy. I could
+      spend my time on the fun parts, coming up with ideas,
       putting it together and seeing and hearing the result, while the agent
       took care of the code and answered every question I had.
     </p>
     <p>
       I think this means anyone can now build projects like this, even
       without any experience in programming or electronics. The parts are
-      cheap, and you learn a lot more than when you only follow instructions.
+      cheap, you can find all of them at a Dutch shop like{" "}
+      <a href="https://www.tinytronics.nl/en" target="_blank">
+        TinyTronics
+      </a>
+      , and you learn a lot more than when you only follow instructions.
       So why not make it your own Christmas project this year? All the code
       and the wiring diagram are on{" "}
       <a
@@ -128,9 +133,9 @@ export const content = () => (
       starting point.
     </p>
     <p>
-      Merry Christmas, Wesołych Świąt and Vrolijk kerstfeest! Let me know
-      what you build in the comments or{" "}
-      <a href="/contact">send me a message</a>!
+      Merry Christmas, Wesołych Świąt and Vrolijk kerstfeest! Want to read
+      more blogs like this? Subscribe below and you will get a message when a
+      new one comes out.
     </p>
   </>
 );
