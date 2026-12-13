@@ -1,4 +1,5 @@
-// The navy logo disappears on the dark background, so dark mode swaps in a copy with a light wordmark
+// The navy logo disappears on the dark background, so dark mode swaps in a copy with the lighter blue
+// that is also used for the last name in the hero (--brand-blue)
 export default function Logo() {
 	const imageClass = 'h-8 md:h-9 w-auto';
 
