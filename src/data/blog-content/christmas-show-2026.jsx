@@ -25,114 +25,53 @@ export const content = () => (
         Christmas tree
       </a>{" "}
       with blinking lights that played a random Christmas song every hour.
-      This year I wanted to take it a step further, so I built a complete
-      Christmas show on an Arduino Uno: six LEDs that blink along with the
-      music, three beepers that play Christmas songs in three voices, a small
-      screen with Christmas wishes in English, Polish and Dutch and a button to
-      start the next song.
+      This year I built a Christmas show on an Arduino Uno: six LEDs that
+      blink along with the music, three beepers that play Christmas songs in
+      three voices, a small screen with Christmas wishes in English, Polish
+      and Dutch and a button to start the next song.
     </p>
     <p>
-      In this blog I explain what the show does, how it is wired and the parts
-      I found most interesting to build, like playing three notes at the same
-      time on a board that can officially only play one. All the code can be
-      found on{" "}
-      <a
-        href="https://github.com/thebetar/ArduinoChristmas2026"
-        target="_blank"
-      >
-        GitHub
-      </a>
-      , so if you want to build one yourself you can!
+      But the show itself is not what this blog is about. This year I built
+      it together with Claude, and that made the whole thing super easy and a
+      lot of fun. I could just come up with new ideas and the agent wrote the
+      code, helped me connect the components and answered all the questions
+      I had along the way. I think this means that anyone can now build fun
+      projects like this and learn a lot about electronics while doing it.
     </p>
 
-    <h2 id="what-it-does">What it does</h2>
+    <h2 id="building-it-together">Building it together</h2>
     <p>
-      When you turn it on the show starts in idle mode. The LEDs glow softly,
-      colour by colour, the beepers are silent and the screen shows a
-      Christmas message that changes every 8 seconds. When you press the
-      button the next message appears and the next song starts, with lights
-      that blink along with its notes. The song plays once and then the show
-      goes back to idle. The songs take turns in this order:
-    </p>
-    <table>
-      <tbody>
-        <tr>
-          <td>
-            <b>Song</b>
-          </td>
-          <td>
-            <b>Key</b>
-          </td>
-          <td>
-            <b>Tempo</b>
-          </td>
-          <td>
-            <b>Length</b>
-          </td>
-        </tr>
-        <tr>
-          <td>Jingle Bells</td>
-          <td>G major</td>
-          <td>144 BPM</td>
-          <td>80 seconds</td>
-        </tr>
-        <tr>
-          <td>We Wish You a Merry Christmas</td>
-          <td>F major</td>
-          <td>168 BPM</td>
-          <td>36 seconds</td>
-        </tr>
-        <tr>
-          <td>Silent Night</td>
-          <td>B♭ major</td>
-          <td>120 BPM</td>
-          <td>72 seconds</td>
-        </tr>
-        <tr>
-          <td>Deck the Halls</td>
-          <td>D major</td>
-          <td>132 BPM</td>
-          <td>58 seconds</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>
-      All four are traditional songs that are in the public domain, arranged
-      for this project in three voices. The tune plays on the first beeper, a
-      harmony (mostly a third or a sixth below the tune) on the second and a
-      bass line on the third. If you press the button while a song is
-      playing only the message changes, so you can click through the wishes
-      without stopping the music.
+      In my blog about{" "}
+      <a href="/blogs/agentic-coding" target="_self">
+        agentic coding
+      </a>{" "}
+      I wrote about AI agents as a new layer of abstraction, where you
+      describe what you want and the agent does the typing. I was curious how
+      well this would work for hardware, where the code has to run on a real
+      board with real wires attached to it. The way of working ended up
+      looking like this:
     </p>
 
-    <h2 id="the-hardware">The hardware</h2>
-    <p>The parts are cheap and easy to find:</p>
-    <ul>
-      <li>
-        <p>An Arduino Uno</p>
-      </li>
-      <li>
-        <p>Six LEDs (two red, two green and two yellow) with a 220 ohm resistor each</p>
-      </li>
-      <li>
-        <p>Three passive buzzers with a 100 ohm resistor each</p>
-      </li>
-      <li>
-        <p>A push button</p>
-      </li>
-      <li>
-        <p>A 128x64 OLED screen with an SSD1306 controller that talks I2C</p>
-      </li>
-      <li>
-        <p>A breadboard and some wires</p>
-      </li>
-    </ul>
     <p>
-      Every component gets its own pin and goes back to a shared ground rail.
-      The screen only needs four wires, two for power and two for the I2C
-      connection (SDA and SCL). The button does not even need a resistor,
-      because the Uno has a pull-up resistor built in that can be turned on
-      in code. The diagram below shows how everything is connected.
+      <img
+        src="/assets/images/blogs/christmas-show/workflow.webp"
+        alt="The parts chosen by me, the diagram drawn by the agent, the wiring done by me, the code written, compiled and uploaded by the agent, and the show tested by me"
+        width="1600"
+        height="540"
+        loading="lazy"
+        decoding="async"
+      />
+    </p>
+    <blockquote>
+      <p>I did the parts that need hands, the agent did the rest</p>
+    </blockquote>
+
+    <p>
+      I started by giving the agent the list of components I wanted to use:
+      an Arduino Uno, six LEDs, three passive buzzers, a push button, a small
+      OLED screen and a breadboard with some resistors and wires. From that
+      it worked out which part should go on which pin and drew the wiring
+      diagram for me.
     </p>
 
     <p>
@@ -146,8 +85,15 @@ export const content = () => (
       />
     </p>
     <blockquote>
-      <p>The wiring diagram of the show</p>
+      <p>The wiring diagram that the agent drew for me</p>
     </blockquote>
+
+    <p>
+      With the diagram next to me I put everything on the breadboard. This
+      is the part an agent cannot do for you, but it did help a lot. Along
+      with the diagram it wrote down practical tips, like which leg of an LED
+      goes to the pin and how to check if you have the right kind of buzzer:
+    </p>
 
     <Note>
       <p>
@@ -159,56 +105,97 @@ export const content = () => (
       </p>
     </Note>
 
-    <h2 id="three-voices-on-one-board">Three voices on one board</h2>
     <p>
-      The first problem I ran into is that the Arduino function for playing
-      sound,{" "}
+      After connecting everything I gave the agent access to the Arduino.
+      With{" "}
+      <a href="https://arduino.github.io/arduino-cli/" target="_blank">
+        arduino-cli
+      </a>{" "}
+      it can compile the code and upload it to the board by itself, and the
+      code it wrote sends a short report every time the board starts, with
+      whether the screen was found and how much memory is left. So it could
+      even check part of the hardware without me.
+    </p>
+    <p>
+      From then on building the show felt more like having a conversation
+      than programming. The first version played &quot;Jingle Bells&quot; in
+      three voices, with light effects and messages on the screen in three
+      languages. Then I came up with new ideas: three more songs, more
+      messages and lights that actually follow the notes of the music. I just
+      described what I wanted, the agent wrote and uploaded the code, and I
+      listened, looked and came up with the next idea. Both versions were
+      done on the same Saturday.
+    </p>
+
+    <h2 id="learning-by-asking-questions">Learning by asking questions</h2>
+    <p>
+      The thing I enjoyed most was that I could ask questions about
+      everything. In the past, when I followed a tutorial, I just picked the
+      resistor that the tutorial recommended. It worked, so I never really
+      knew why it had to be that one. Now I could simply ask how a resistor
+      is chosen exactly, and got an explanation for my own circuit.
+    </p>
+
+    <p>
+      <img
+        src="/assets/images/blogs/christmas-show/resistor.webp"
+        alt="A pin of 5 V, a 220 ohm resistor and a red LED of about 2 V: 3 V is left for the resistor, which gives about 14 mA, below the 20 mA a pin of the Uno should give"
+        width="1600"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+    </p>
+    <blockquote>
+      <p>Choosing the resistor for an LED</p>
+    </blockquote>
+    <p>
+      It turns out to be quite simple. A pin of the Uno gives 5 volts when it
+      is on, and a red LED uses about 2 volts of that. The rest, 3 volts, ends
+      up over the resistor. With{" "}
+      <a href="https://en.wikipedia.org/wiki/Ohm%27s_law" target="_blank">
+        Ohm&apos;s law
+      </a>{" "}
+      (current = voltage ÷ resistance) a 220 ohm resistor lets about 14
+      milliamps through. That is enough to make the LED nice and bright, and
+      it stays below the 20 milliamps that a pin of the Uno should give.
+      Without the resistor the LED would try to pull much more current than
+      that, which can break the LED or the pin.
+    </p>
+    <p>
+      The same goes for all the other small things I would normally just
+      copy. Why does the button not need a resistor? Because the Uno has a
+      pull-up resistor built in that can be turned on in code. Why can the
+      normal Arduino sound function not play three voices at once? And how
+      does a 128 by 64 pixel screen fit in a board with only 2 KB of memory?
+      Every answer was about my own project, which makes it a lot easier to
+      remember than an explanation from a textbook.
+    </p>
+
+    <h2 id="what-came-out-of-it">What came out of it</h2>
+    <p>
+      The result is a show that plays four Christmas songs:
+      &quot;Jingle Bells&quot;, &quot;We Wish You a Merry Christmas&quot;,
+      &quot;Silent Night&quot; and &quot;Deck the Halls&quot;, all
+      traditional songs in the public domain. The tune plays on the first
+      beeper, a harmony on the second and a bass line on the third. When no
+      song is playing the LEDs glow softly and the screen shows a new
+      Christmas message every 8 seconds.
+    </p>
+    <p>
+      Playing three notes at the same time was the first challenge, because
+      the Arduino function for sound,{" "}
       <a
         href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/"
         target="_blank"
       >
         <code>tone()</code>
       </a>
-      , can only play one note at a time. That is fine for a simple melody, but
-      I wanted a harmony and a bass line as well. The solution was to skip the
-      library completely and make the sound myself.
-    </p>
-    <p>
-      A beeper makes sound by switching its pin on and off very quickly, the
-      faster you switch the higher the note. So I set up a hardware timer on
-      the Uno that interrupts the program 32,000 times per second. Every time
-      it fires it decides for each of the three beepers whether its pin should
-      be on or off. It does this with a trick called a phase accumulator: every
-      voice has a counter, and on every interrupt a number is added to it. When
-      the counter overflows it starts at zero again, and the top bit of the
-      counter is the square wave that goes to the pin. A bigger number makes
-      the counter wrap around sooner, which gives a higher note.
-    </p>
-
-    <Code>
-      {`// Adds the increment to one voice's phase and returns \`bit\` if the wave is high.
-static inline uint8_t stepVoice(uint8_t voice, uint8_t bit) {
-  uint16_t p = phase[voice] + increment[voice];
-  phase[voice] = p;
-  return (p & 0x8000) ? bit : 0;
-}
-
-// frequency = increment * 32000 / 65536`}
-    </Code>
-
-    <p>
-      The same interrupt also dims the six LEDs. The Uno can only turn a pin
-      fully on or fully off, so to make an LED half as bright you turn it on
-      half of the time, fast enough that your eyes do not notice. This is
-      called PWM, and here it is done in software with 64 brightness steps
-      that refresh 500 times per second.
-    </p>
-    <p>
-      On top of that there is a second, slower clock that ticks 64 times per
-      beat of the song. This one starts and stops the notes, updates the light
-      effects and reads the button. Because this clock runs on the tempo of
-      the song, changing the tempo of a song is a single number and the notes
-      and the lights automatically follow.
+      , can only play one note at a time. So the agent skipped it and made
+      the sound itself, with a timer that interrupts the program 32,000 times
+      per second and switches each beeper on or off. The same timer dims the
+      LEDs, and the screen is only drawn when there is time left, so the
+      music never stutters.
     </p>
 
     <p>
@@ -224,23 +211,12 @@ static inline uint8_t stepVoice(uint8_t voice, uint8_t bit) {
     <blockquote>
       <p>The sound and the lights never wait for the screen</p>
     </blockquote>
-    <p>
-      The normal <code>loop()</code> of the Arduino program only does one
-      thing, which is redrawing the screen when the message changes. Drawing
-      the screen takes about 50 milliseconds, which is long enough to hear a
-      hiccup in the music if everything ran in the same loop. Because the
-      sound and the lights run from the timer interrupts they simply keep
-      going while the screen is being drawn, so the music never stutters.
-    </p>
 
-    <h2 id="lights-that-follow-the-music">Lights that follow the music</h2>
     <p>
-      I did not want the lights to just blink randomly, they should actually
-      show the music. So during a song every note of the melody lights a short
-      bar of two or three neighbouring LEDs: low notes on the left and high
-      notes on the right. When a song starts, its notes are spread over the
-      nine places the bar can stand in, so the bar uses the whole row no
-      matter how high or low the song is.
+      One of my ideas for the second version was lights that actually show
+      the music. Now every note of the melody lights a short bar of two or
+      three LEDs, low notes on the left and high notes on the right, so you
+      can see the tune move along the row.
     </p>
 
     <p>
@@ -256,45 +232,12 @@ static inline uint8_t stepVoice(uint8_t voice, uint8_t bit) {
     <blockquote>
       <p>The bar of light moves along with the tune</p>
     </blockquote>
-    <p>
-      This means the bar moves when the tune moves, repeated notes blink one
-      by one and long notes stay lit longer than short ones. To make repeated
-      notes sound and look separate, every note is silenced a few
-      milliseconds before its end and the lights use that short gap to blink.
-      Under the bar each part of a song adds something softer:
-    </p>
-    <ul>
-      <li>
-        <p>
-          The bass or the harmony softly lights both LEDs of a colour, picked
-          by the note's step in the scale of the song's key
-        </p>
-      </li>
-      <li>
-        <p>A faint wave of light that rolls along the LEDs once per bar</p>
-      </li>
-      <li>
-        <p>
-          A finale at the end of every song, with a glow that grows towards
-          the last note, which lights up all LEDs and then fades out slowly
-        </p>
-      </li>
-    </ul>
-    <p>
-      For &quot;Silent Night&quot; the lights fade in and out more softly, it
-      did not feel right to have them flash on such a calm song.
-    </p>
 
-    <h2 id="christmas-wishes-in-three-languages">
-      Christmas wishes in three languages
-    </h2>
     <p>
-      The screen shows 54 Christmas wishes, in English, Polish and Dutch in
-      turn. Most of them are the usual ones like &quot;Merry Christmas!&quot;,
-      but there are some more playful ones in between, like
-      &quot;Smacznych pierogów!&quot; and &quot;Tijd voor cacao!&quot;. The
-      screen centres every message, breaks the lines between words and picks
-      the largest text size that still fits.
+      And of course the screen shows Christmas wishes in English, Polish and
+      Dutch, 54 in total. The font of the graphics library has no Polish
+      letters, so the agent wrote code that draws letters like ą, ł and ś
+      itself, pixel by pixel.
     </p>
 
     <p>
@@ -310,75 +253,30 @@ static inline uint8_t stepVoice(uint8_t voice, uint8_t bit) {
     <blockquote>
       <p>The same wish in English, Polish and Dutch</p>
     </blockquote>
+
+    <h2 id="anyone-can-do-this">Anyone can do this now</h2>
     <p>
-      The Polish wishes came with a challenge of their own. The built-in font
-      of the graphics library has no Polish letters, so letters like ą, ę, ł
-      and ś are drawn by the program itself, pixel by pixel in the same 5x7
-      style as the rest of the font.
+      I have been a developer for years, but I think the biggest change is
+      for people who are not. Before, starting with electronics meant finding
+      a tutorial that matched your parts exactly and hoping nothing went
+      wrong. Now you can tell an agent which parts you have and what you
+      want to build, and it helps you with the wiring, writes the code and
+      explains everything you want to know along the way. The parts for a
+      project like this are cheap, and you learn a lot more than when you
+      only follow instructions.
     </p>
     <p>
-      Memory was the other challenge. The Uno only has 2 KB of RAM, and the
-      screen needs 1 KB of that to keep a copy of every pixel. Even the
-      standard <code>Serial</code> object for sending debug output keeps 157
-      bytes for its buffers forever, so the show uses its own tiny version
-      that only sends a short report when it starts. This is the kind of
-      thing that you never think about when building web applications, and I
-      have to say I enjoyed it a lot. It reminded me of what I wrote in{" "}
-      <a href="/blogs/opening-the-black-box" target="_self">
-        opening the black box
-      </a>
-      , you only really appreciate these tools once you have to work without
-      them.
-    </p>
-
-    <h2 id="songs-as-data">Songs as data</h2>
-    <p>
-      Every song lives in its own file, with one bar of music per line and
-      three tables per section: the melody, the harmony and the bass. Here is
-      the start of &quot;Jingle Bells&quot;:
-    </p>
-
-    <Code>
-      {`constexpr Note VERSE_A_MELODY[] PROGMEM = {
-  { D5, QUARTER }, { B5, QUARTER }, { A5, QUARTER }, { G5, QUARTER }, // Dash-ing through the
-  { D5, DOTTED_HALF }, { D5, EIGHTH }, { D5, EIGHTH },                // snow, in a
-  ...
-};
-
-SECTION(VERSE_A, STEPS_PER_BAR);`}
-    </Code>
-
-    <p>
-      The <code>SECTION</code> line at the end is my favourite part. It
-      checks the section while the code is being compiled. If a bar does not
-      add up to a full bar, if the three voices get out of step or if a note
-      is too high or too low for the beepers, the sketch simply does not
-      compile and the error tells you which section is wrong. Writing music
-      note by note is very easy to get wrong, so having the compiler check it
-      saves a lot of listening and counting.
-    </p>
-    <p>
-      Adding a new song is a matter of copying one of the song files, writing
-      in the notes and setting the tempo and the key. Because the notes are
-      stored in the flash memory of the board (that is what{" "}
-      <code>PROGMEM</code> means) instead of the RAM, the songs do not take
-      away any of the 2 KB that the rest of the program needs.
-    </p>
-
-    <h2 id="build-your-own">Build your own</h2>
-    <p>
-      If you want to build this yourself, everything you need is in the{" "}
+      If you want to try it yourself, all the code and the wiring diagram are
+      on{" "}
       <a
         href="https://github.com/thebetar/ArduinoChristmas2026"
         target="_blank"
       >
-        GitHub repository
+        GitHub
       </a>
-      , including a simple blink sketch to test your board first. Next to the
-      Arduino IDE you need three libraries that can be installed with its
-      library manager: Adafruit SSD1306, Adafruit GFX Library and Adafruit
-      BusIO. You can also compile and upload it from the command line using{" "}
-      <code>arduino-cli</code>:
+      . You can build the same show, or give the repository to your own agent
+      and ask it to change it into something of your own. It compiles and
+      uploads with two commands:
     </p>
 
     <Code>
@@ -386,29 +284,18 @@ SECTION(VERSE_A, STEPS_PER_BAR);`}
 arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:avr:uno --verify christmas_show`}
     </Code>
 
-    <p>
-      The README also explains how to change the messages, the order of the
-      songs and the tempo, or how to add a song of your own. If you are new to
-      microcontrollers, my blog about{" "}
-      <a href="/blogs/iot-hobby" target="_self">
-        IoT as a hobby
-      </a>{" "}
-      has a step by step guide to get started.
-    </p>
-
     <h2 id="conclusion">Conclusion</h2>
     <p>
-      What started as a blinking LED turned into a small Christmas show with
-      music, lights and wishes in three languages, all running on a board
-      with 2 KB of memory. I learned a lot about timers, interrupts and how
-      much you can squeeze out of a microcontroller when you stop relying on
-      the standard libraries. And it is a lot more fun to show to friends and
-      family than most of the code I write!
+      This was the most fun I have had with my yearly Christmas project so
+      far. I could spend my time on the fun parts, coming up with ideas,
+      putting it together and seeing and hearing the result, while the agent
+      took care of the code and answered every question I had. And I finally
+      know why I have been using 220 ohm resistors all these years!
     </p>
     <p>
-      Merry Christmas, Wesołych Świąt and Vrolijk kerstfeest! I am curious
-      which song you would add to the show, so let me know in the comments or{" "}
-      <a href="/contact">send me a message</a>!
+      Merry Christmas, Wesołych Świąt and Vrolijk kerstfeest! What would you
+      build with a microcontroller and an agent? Let me know in the comments
+      or <a href="/contact">send me a message</a>!
     </p>
   </>
 );
