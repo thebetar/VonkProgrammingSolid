@@ -1,7 +1,7 @@
 export const experience = [
 	{
 		name: 'Lab Digital',
-		skills: ['GraphQL', 'node.js', 'Next.js', 'AWS'],
+		skills: ['GraphQL', 'Node.js', 'Next.js', 'AWS'],
 		location: 'Utrecht, Utrecht, Nederland',
 		startDate: 'Oct 2026',
 		endDate: 'Now',
@@ -69,7 +69,7 @@ export const experience = [
 	},
 	{
 		name: 'Chary Solutions',
-		skills: ['Javascript', 'Klaviyo', 'Playwright'],
+		skills: ['JavaScript', 'Klaviyo', 'Playwright'],
 		location: 'Amsterdam, Noord-Holland, Nederland',
 		startDate: 'Jul 2024',
 		endDate: 'Oct 2026',
@@ -103,7 +103,7 @@ export const experience = [
 	},
 	{
 		name: 'ING',
-		skills: ['Lit', 'Javascript', 'Azure DevOps'],
+		skills: ['Lit', 'JavaScript', 'Azure DevOps'],
 		location: 'Amsterdam, Noord-Holland, Nederland',
 		startDate: 'Apr 2022',
 		endDate: 'Sep 2023',
@@ -120,7 +120,7 @@ export const experience = [
 	},
 	{
 		name: 'Quintor',
-		skills: ['Javascript', 'Java', 'Angular', 'Lit'],
+		skills: ['JavaScript', 'Java', 'Angular', 'Lit'],
 		location: 'Amersfoort, Utrecht, Nederland',
 		startDate: 'Oct 2020',
 		endDate: 'Oct 2023',
