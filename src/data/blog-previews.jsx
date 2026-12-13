@@ -3,12 +3,12 @@ import { BlogTags } from '@/data/blog-tags';
 export const blogs = [
 	{
 		id: 39,
-		title: 'A Christmas show on an Arduino Uno 🎄',
+		title: 'Electronics made easy: building a Christmas show with Claude 🎄',
 		description: `
-			For my yearly Christmas project with microcontrollers I built a complete Christmas show on an Arduino Uno this year. Six LEDs blink along with the music, three beepers play four Christmas songs in three voices and a small screen shows Christmas wishes in English, Polish and Dutch. In this blog I explain how it works, from playing three notes at once on a board that can only play one, to lights that follow the tune and fitting it all in 2 KB of memory.
+			For my yearly Christmas project with microcontrollers I built a Christmas show on an Arduino Uno, together with Claude. I came up with the ideas, and the agent drew the wiring diagram, wrote all the code and answered every question I had, like how you actually choose a resistor. In this blog I explain how easy and fun this made it, and why I think anyone can now build projects like this and learn about electronics along the way.
 		`,
-		keywords: ['arduino', 'christmas', 'microcontrollers', 'iot', 'hobby', 'music', 'electronics'],
-		tags: [BlogTags.Development, BlogTags.Lifestyle],
+		keywords: ['arduino', 'christmas', 'ai agents', 'agentic coding', 'claude', 'microcontrollers', 'iot', 'hobby', 'electronics for beginners', 'music', 'electronics'],
+		tags: [BlogTags.Development, BlogTags.Innovation, BlogTags.Lifestyle],
 		date: '2026-12-13',
 		link: '/blogs/christmas-show-2026',
 	},
