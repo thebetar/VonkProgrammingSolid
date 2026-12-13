@@ -2,7 +2,7 @@ export const experience = [
 	{
 		name: 'Lab Digital',
 		title: 'Senior Full Stack Engineer',
-		skills: ['GraphQL', 'node.js', 'Typescript', 'Next.js', 'AWS'],
+		skills: ['GraphQL', 'Node.js', 'TypeScript', 'Next.js', 'AWS'],
 		location: 'Utrecht, Utrecht, Nederland',
 		startDate: 'Oct 2026',
 		endDate: 'Now',
@@ -70,7 +70,7 @@ export const experience = [
 	{
 		name: 'Swiftsync',
 		title: 'Full Stack Developer',
-		skills: ['Django', 'NiceGUI', 'Playwright', 'Pandas', 'CCVShop', 'Wordpress'],
+		skills: ['Django', 'NiceGUI', 'Playwright', 'Pandas', 'CCVShop', 'WordPress'],
 		location: 'Remote - Enschede, Overijssel, Nederland',
 		startDate: 'Sep 2024',
 		endDate: 'Oct 2026',
@@ -87,7 +87,7 @@ export const experience = [
 	{
 		name: 'Chary Solutions',
 		title: 'Senior Developer',
-		skills: ['Javascript', 'Klaviyo', 'Gemini', 'Lightspeed', 'Shopify', 'WooCommerce', 'CCVShop'],
+		skills: ['JavaScript', 'Klaviyo', 'Gemini', 'Lightspeed', 'Shopify', 'WooCommerce', 'CCVShop'],
 		location: 'Amsterdam, Noord-Holland, Nederland',
 		startDate: 'Jul 2024',
 		endDate: 'Oct 2026',
@@ -121,7 +121,7 @@ export const experience = [
 	{
 		name: 'ING',
 		title: 'Full Stack Developer / Product Owner',
-		skills: ['Lit', 'Javascript', 'Typescript', 'Jest', 'Azure DevOps', 'ESLint'],
+		skills: ['Lit', 'JavaScript', 'TypeScript', 'Jest', 'Azure DevOps', 'ESLint'],
 		location: 'Amsterdam, Noord-Holland, Nederland',
 		startDate: 'Apr 2022',
 		endDate: 'Sep 2023',
@@ -138,7 +138,7 @@ export const experience = [
 	{
 		name: 'Quintor',
 		title: 'IT Consultant',
-		skills: ['Javascript', 'Azure DevOps', 'node.js', 'Angular', 'React', 'Vue.js'],
+		skills: ['JavaScript', 'Azure DevOps', 'Node.js', 'Angular', 'React', 'Vue.js'],
 		location: 'Amersfoort, Utrecht, Nederland',
 		startDate: 'Oct 2020',
 		endDate: 'Oct 2023',
@@ -156,7 +156,7 @@ export const experience = [
 	{
 		name: 'SVB',
 		title: 'Frontend Developer',
-		skills: ['Angular', 'Javascript', 'Jenkins', 'Cypress'],
+		skills: ['Angular', 'JavaScript', 'Jenkins', 'Cypress'],
 		location: 'Amstelveen, Noord-Holland, Nederland',
 		startDate: 'Apr 2021',
 		endDate: 'Apr 2022',
