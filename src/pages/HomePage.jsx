@@ -41,8 +41,9 @@ export default function Homepage() {
 	const template = (
 		<>
 			<SEO
-				title="Full-Stack Engineer"
-				description="Lars Vonk — Senior Full-Stack Engineer at Lab Digital. CV, experience, projects and blogs on JavaScript, TypeScript, Python, GraphQL, AI and IoT."
+				title="Lars Vonk - Full-Stack Engineer at Lab Digital"
+				titleOverride
+				description="Lars Vonk, full-stack engineer at Lab Digital. Experience, projects and blogs on TypeScript, Python, Next.js, GraphQL, AI and IoT."
 				path="/"
 				keywords={info.keywords}
 				jsonLd={homeJsonLd}

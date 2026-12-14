@@ -11,9 +11,9 @@ export default function ProjectsPage() {
 		<>
 			<SEO
 				title="Projects"
-				description="Personal and open-source projects by Lars Vonk — the Fyndyr Android app, Go and TypeScript infrastructure tools, C++ experiments, IoT automation and more."
+				description="Personal and open-source projects by Lars Vonk: the Fyndyr Android app, TypeScript and Go tools, IoT home automation and more."
 				path="/projects"
-				keywords={['projects', 'open source', 'Go', 'TypeScript', 'C++', 'IoT', 'Android app', 'github']}
+				keywords={['projects', 'open source', 'TypeScript', 'Go', 'IoT', 'Android app', 'github']}
 				jsonLd={{
 					'@context': 'https://schema.org',
 					'@type': 'CollectionPage',

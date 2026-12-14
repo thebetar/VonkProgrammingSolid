@@ -76,12 +76,12 @@ ServerSignature Off
             RewriteRule "\.svg\.gz$"  "-" [T=image/svg+xml;charset=UTF-8,E=no-brotli:1,E=no-gzip:1]
 
             # 5. SPA FALLBACK
-            # Serve index.html with a 200 status for client-side routes so crawlers can index them.
-            # Real files, directories, assets and PHP scripts are left alone.
-            RewriteCond %{REQUEST_FILENAME} !-f
-            RewriteCond %{REQUEST_FILENAME} !-d
-            RewriteCond %{REQUEST_URI} !^/(assets|scripts)/
-            RewriteRule ^ /index.html [L]
+            # Serve index.html with a 200 status for the app's own routes (src/index.jsx).
+            # Anything else, including /blogs/<slug> without a pre-rendered page above,
+            # falls through to Apache's 404, which serves index.html via ErrorDocument
+            # below: visitors see the app's not-found page and crawlers get a real 404
+            # instead of a "soft 404". Keep this list in sync with the router.
+            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|resume-pdf)/?$ /index.html [L]
       </IfModule>
 
       # ----------------------------------------------------------------------
@@ -127,5 +127,5 @@ ServerSignature Off
       </FilesMatch>
 </IfModule>
 
-# Redirect 404s to index.html (SPA Fallback)
+# Unknown URLs: serve the app (which shows its not-found page) with a 404 status
 ErrorDocument 404 /index.html

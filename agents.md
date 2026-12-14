@@ -90,6 +90,8 @@
 
 - Every page sets `<Title>` and `<Meta>` via `@solidjs/meta`.
 - Blog posts include Open Graph, Twitter Card, and JSON-LD structured data.
+- A blog `image` in WebP or PNG needs a `.jpg` copy next to it (same name), used for link previews; the build fails without it.
+- A new route must also be added to the SPA fallback list in `public/.htaccess`, otherwise it returns a 404 status.
 - Use semantic HTML: `<header>`, `<main>`, `<article>`, `<section>`, `<nav>`.
 - All interactive elements must have `aria-label`.
 
