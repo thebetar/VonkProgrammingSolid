@@ -2,8 +2,14 @@ import { createSignal } from 'solid-js';
 
 import Layout from '@/layouts/Layout';
 import SEO from '@/components/general/SEO';
-import { resumeTranslations, resumePdfPath } from '@/data/resume';
+import {
+	resumeTranslations,
+	resumePdfPath,
+	resumeLanguageOptions,
+	resumeModeOptions,
+} from '@/data/resume';
 import PageHeader from '@/components/general/PageHeader';
+import ResumeToggle from '@/components/resume/ResumeToggle';
 import { primaryButton } from '@/components/general/buttons';
 import { DownloadSvg } from '@/components/Icons';
 
@@ -14,17 +20,11 @@ export default function ResumePage() {
 	const t = () => resumeTranslations[language()];
 	const pdfPath = () => resumePdfPath(language(), mode());
 
-	const toggleClass = active =>
-		[
-			'flex-1 py-2 text-sm font-semibold rounded-md transition-colors cursor-pointer',
-			active ? 'bg-heading text-paper' : 'text-muted hover:text-ink',
-		].join(' ');
-
 	const template = (
 		<div>
 			<SEO
 				title="Resume"
-				description="Resume of Lars Vonk — Full-Stack Engineer with nearly a decade of experience in JavaScript, Python, PHP, Go, AI integrations, and IoT."
+				description="Resume of Lars Vonk — Full-Stack Engineer at Lab Digital with nearly a decade of experience in TypeScript, Python, Next.js, GraphQL and AWS."
 				path="/resume"
 				keywords={['resume', 'CV', 'full-stack engineer']}
 			/>
@@ -32,43 +32,8 @@ export default function ResumePage() {
 			<PageHeader title={t().title} intro="Select a language and version, then download the resume as PDF." />
 
 			<div class="flex flex-col gap-4 items-start">
-				<div class="flex gap-1 p-1 w-full max-w-md rounded-lg bg-ink/5 border border-line">
-					<button
-						class={toggleClass(language() === 'en')}
-						onClick={() => setLanguage('en')}
-						aria-label="English, switch to English"
-						aria-pressed={language() === 'en'}
-					>
-						English
-					</button>
-					<button
-						class={toggleClass(language() === 'nl')}
-						onClick={() => setLanguage('nl')}
-						aria-label="Nederlands, switch to Dutch"
-						aria-pressed={language() === 'nl'}
-					>
-						Nederlands
-					</button>
-				</div>
-
-				<div class="flex gap-1 p-1 w-full max-w-md rounded-lg bg-ink/5 border border-line">
-					<button
-						class={toggleClass(mode() === 'compact')}
-						onClick={() => setMode('compact')}
-						aria-label={`${t().compact}, switch to the compact resume`}
-						aria-pressed={mode() === 'compact'}
-					>
-						{t().compact}
-					</button>
-					<button
-						class={toggleClass(mode() === 'extended')}
-						onClick={() => setMode('extended')}
-						aria-label={`${t().extended}, switch to the extended resume`}
-						aria-pressed={mode() === 'extended'}
-					>
-						{t().extended}
-					</button>
-				</div>
+				<ResumeToggle options={resumeLanguageOptions} value={language} setValue={setLanguage} class="w-full max-w-md" />
+				<ResumeToggle options={resumeModeOptions(language)} value={mode} setValue={setMode} class="w-full max-w-md" />
 
 				<a
 					href={pdfPath()}
@@ -80,10 +45,11 @@ export default function ResumePage() {
 					{t().download}
 				</a>
 
+				{/* the viewer's own toolbar and thumbnails are hidden: the page fills the frame like a sheet of paper */}
 				<embed
-					src={pdfPath()}
+					src={`${pdfPath()}#toolbar=0&navpanes=0&view=FitH`}
 					type="application/pdf"
-					class="mt-6 w-full max-w-[794px] h-[min(70vh,900px)] rounded-xl border border-line shadow-2xl"
+					class="mt-6 w-full max-w-[794px] h-[min(80vh,1123px)] rounded-xl border border-line shadow-2xl"
 				/>
 			</div>
 		</div>

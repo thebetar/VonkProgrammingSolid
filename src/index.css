@@ -5,7 +5,8 @@
 /* ========== colours ========== */
 /* the cyan accent is the site's own colour (also used in the project thumbnails); brand-pink and brand-blue are the
    logo's colours, used for the name in the hero; the dark theme is the deep navy of the thumbnails */
-:root {
+:root,
+.resume-page {
 	--paper: #ffffff;
 	--surface: #f5f6f8;
 	--ink: #111a2e;
@@ -246,30 +247,14 @@
 }
 
 /* ========== resume page ========== */
-.resume-page {
-	width: 794px;
-	height: 1123px;
-	overflow: hidden;
-}
+/* the resume is a sheet of paper: it keeps the light colours (see :root above) when the site is in dark mode */
 
-.resume-page.resume-extended {
-	height: auto;
-	min-height: 2246px;
-	overflow: visible;
-	background: linear-gradient(to right, #27272a 35%, white 35%);
-}
-
-.resume-page.resume-extended .resume-sidebar {
-	align-self: stretch;
-}
-
-.resume-page.resume-extended .resume-experience-entry {
-	break-inside: avoid;
-}
-
-.resume-page.resume-extended .resume-page-break {
-	break-before: page;
-	padding-top: 1.25rem;
+/* on screen, a faint line every 1123px (one A4 page) shows where the printed pages will end, so an overflowing
+   compact resume is easy to spot */
+@media screen {
+	.resume-page {
+		background-image: repeating-linear-gradient(to bottom, transparent 0 1122px, var(--line) 1122px 1123px);
+	}
 }
 
 /* ========== print styles ========== */
@@ -285,7 +270,7 @@
 		background: white !important;
 	}
 
-	header,
+	header:not(.resume-page header),
 	footer,
 	nav,
 	.print\:hidden,
@@ -294,84 +279,26 @@
 		display: none !important;
 	}
 
+	/* the page margins are zero (so the browser prints no headers or footers), so the sheet repeats its own
+	   top and bottom padding on every printed page */
 	.resume-page {
 		width: 100%;
 		min-height: auto;
-		box-shadow: none;
 		margin: 0;
+		box-shadow: none;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
 	}
 
-	.resume-page .flex.min-h-full {
-		height: auto;
-	}
-
-	.resume-page.resume-extended {
-		position: relative;
-		z-index: 0;
-		height: auto;
-		overflow: visible;
-		background: linear-gradient(to right, #333 35%, white 35%) !important;
-		print-color-adjust: exact;
-		-webkit-print-color-adjust: exact;
-	}
-
-	.resume-page.resume-extended::before {
-		content: '';
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 35%;
-		height: 100%;
-		background-color: #333 !important;
-		z-index: -1;
-		-webkit-print-color-adjust: exact;
-	}
-
-	.resume-page.resume-extended .resume-sidebar {
-		position: static;
-		align-self: stretch;
-	}
-
-	.resume-page.resume-extended .resume-content {
-		margin-left: 0;
-		width: 65%;
-	}
-
-	.resume-page.resume-extended .resume-experience-entry {
+	/* keep a role, an assignment or a project together on one page, and a heading with what follows it */
+	.resume-keep {
 		break-inside: avoid;
-		page-break-inside: avoid;
 	}
 
-	.resume-page.resume-extended .resume-page-break {
-		break-before: page;
-		page-break-before: always;
-		padding-top: 1.25rem;
-	}
-
-	.resume-sidebar {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 35%;
-		height: 100%;
-		z-index: 1;
-	}
-
-	.resume-content {
-		margin-left: 35%;
-		width: 65%;
-	}
-
-	.print-bg {
-		background-color: #333 !important;
-		print-color-adjust: exact;
-		-webkit-print-color-adjust: exact;
-	}
-
-	.resume-content > div {
-		break-inside: avoid;
+	.resume-page h2 {
+		break-after: avoid;
 	}
 
 	main {
