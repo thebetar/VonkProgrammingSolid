@@ -20,7 +20,7 @@ export const info = {
 				Python.
 			</p>
 			<p>
-				In 2025 I finished my Master's in Computer Systems and Networks in Warsaw. In my free time I build small{' '}
+				In 2025 I finished my Master's in Computer Systems and Networks in Warsaw. As a hobby I sometimes build small{' '}
 				<a
 					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 					href="/projects"
@@ -28,7 +28,7 @@ export const info = {
 				>
 					tools
 				</a>{' '}
-				to learn how software works, and I write about what I learn on my{' '}
+				in C or Go to learn how software works, and I write about what I learn on my{' '}
 				<a
 					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 					href="/blogs"
