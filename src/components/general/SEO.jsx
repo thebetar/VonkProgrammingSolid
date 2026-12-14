@@ -2,8 +2,7 @@ import { onMount } from 'solid-js';
 import { Title, Meta, Link } from '@solidjs/meta';
 
 import { info } from '@/data/info';
-
-const DEFAULT_IMAGE = '/assets/images/social-card.jpg';
+import { DEFAULT_SHARE_IMAGE } from '@/utils/share-image';
 const SITE_NAME = 'VonkProgramming';
 
 let defaultsStripped = false;
@@ -34,7 +33,7 @@ export default function SEO({
 	title,
 	description,
 	path = '/',
-	image = DEFAULT_IMAGE,
+	image = DEFAULT_SHARE_IMAGE,
 	type = 'website',
 	keywords,
 	noindex = false,

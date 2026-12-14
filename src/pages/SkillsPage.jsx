@@ -8,9 +8,9 @@ export default function SkillsPage() {
 		<div>
 			<SEO
 				title="Skills"
-				description="Technical expertise of Lars Vonk: JavaScript, TypeScript, Python, PHP, Go, C++, SolidJS, React, Node.js, Laravel, Docker, AI, and more."
+				description="Technical skills of Lars Vonk: TypeScript, JavaScript, Python, Next.js, GraphQL, Node.js, Laravel, Django, SQL, Docker, AWS, AI and more."
 				path="/skills"
-				keywords={['skills', 'javascript', 'typescript', 'python', 'php', 'go', 'docker', 'AI']}
+				keywords={['skills', 'typescript', 'javascript', 'python', 'next.js', 'graphql', 'docker', 'aws', 'AI']}
 			/>
 
 			<AllSkills />

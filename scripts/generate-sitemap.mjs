@@ -9,11 +9,13 @@ const BASE_URL = 'https://vonkprogramming.nl';
 const SITEMAP_PATH = path.join(__dirname, '../public/sitemap.xml');
 const BLOGS_PATH = path.join(__dirname, '../src/data/blogs.jsx');
 
-const TODAY = new Date().toISOString().split('T')[0];
-
+// lastmod must be the date the content really changed, otherwise Google ignores it.
+// The homepage and /blogs change with every new post, so they get the newest post's
+// date; the other pages have no reliable date (CI uses a shallow clone, so git
+// history is not available) and leave lastmod out, which the sitemap spec allows.
 const STATIC_ROUTES = [
-    { loc: '/', priority: '1.0', changefreq: 'weekly' },
-    { loc: '/blogs', priority: '0.9', changefreq: 'weekly' },
+    { loc: '/', priority: '1.0', changefreq: 'weekly', followsBlogs: true },
+    { loc: '/blogs', priority: '0.9', changefreq: 'weekly', followsBlogs: true },
     { loc: '/projects', priority: '0.7', changefreq: 'monthly' },
     { loc: '/skills', priority: '0.7', changefreq: 'yearly' },
     { loc: '/experience', priority: '0.7', changefreq: 'yearly' },
@@ -44,9 +46,9 @@ function extractBlogs() {
 
 function buildUrl({ loc, lastmod, changefreq, priority }) {
     const safe = loc.startsWith('/') ? loc : '/' + loc;
+    const lastmodTag = lastmod ? `\n        <lastmod>${lastmod}</lastmod>` : '';
     return `    <url>
-        <loc>${BASE_URL}${safe}</loc>
-        <lastmod>${lastmod}</lastmod>
+        <loc>${BASE_URL}${safe}</loc>${lastmodTag}
         <changefreq>${changefreq}</changefreq>
         <priority>${priority}</priority>
     </url>`;
@@ -54,12 +56,14 @@ function buildUrl({ loc, lastmod, changefreq, priority }) {
 
 function generateSitemap() {
     const entries = [];
+    const blogs = extractBlogs();
+    const newestPost = blogs.map(blog => blog.dateModified).sort().at(-1);
 
-    for (const route of STATIC_ROUTES) {
-        entries.push(buildUrl({ ...route, lastmod: TODAY }));
+    for (const { followsBlogs, ...route } of STATIC_ROUTES) {
+        entries.push(buildUrl({ ...route, lastmod: followsBlogs ? newestPost : undefined }));
     }
 
-    for (const blog of extractBlogs()) {
+    for (const blog of blogs) {
         entries.push(buildUrl({
             loc: blog.link,
             lastmod: blog.dateModified,
