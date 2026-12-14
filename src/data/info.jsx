@@ -16,8 +16,8 @@ export const info = {
 				>
 					experience
 				</a>
-				, from large enterprises like ING and SPAR to small startups, mostly working with TypeScript and
-				Python.
+				, from large enterprises like ING, SVB and SPAR to small startups. I mostly work with TypeScript and Python,
+				with an interest in C and Go.
 			</p>
 		</>
 	),
