@@ -330,7 +330,7 @@ export const skills = [
 		link: 'https://fastify.dev/',
 		featured: false,
 		type: SkillType.FRAMEWORK,
-		cv: false,
+		cv: true,
 	},
 	{
 		title: 'Nest.js',
@@ -350,7 +350,7 @@ export const skills = [
 		link: 'https://nextjs.org/',
 		featured: false,
 		type: SkillType.FRAMEWORK,
-		cv: false,
+		cv: true,
 	},
 	{
 		title: 'Strapi',
@@ -700,7 +700,7 @@ export const skills = [
 		link: 'https://modelcontextprotocol.io/',
 		featured: false,
 		type: SkillType.TOOL,
-		cv: false,
+		cv: true,
 	},
 	{
 		title: 'Redux',
