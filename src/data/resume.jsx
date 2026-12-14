@@ -69,10 +69,10 @@ export const resumeExperience = {
 			startDate: 'Oct 2026',
 			endDate: 'Present',
 			description:
-				'Senior full stack engineer working on various projects for Lab Digital\'s customers, using GraphQL, Node.js, TypeScript, Next.js and AWS.',
+				'Senior full stack engineer working on various projects for Lab Digital\'s customers, using Next.js, GraphQL, Fastify, TypeScript, Node.js and AWS.',
 			extendedDescription: `
 				As a senior full stack engineer at Lab Digital I work on various projects for Lab Digital's customers.
-				I use GraphQL, Node.js, TypeScript, Next.js and AWS to build these projects.
+				I use Next.js, GraphQL, Fastify, TypeScript, Node.js and AWS to build these projects.
 				Within this role I am responsible for the technical development of these customer projects and how they are implemented.
 			`,
 		},
@@ -215,10 +215,10 @@ export const resumeExperience = {
 			startDate: 'Okt 2026',
 			endDate: 'Heden',
 			description:
-				'Senior full stack engineer die aan verschillende projecten werkt voor de klanten van Lab Digital, met GraphQL, Node.js, TypeScript, Next.js en AWS.',
+				'Senior full stack engineer die aan verschillende projecten werkt voor de klanten van Lab Digital, met Next.js, GraphQL, Fastify, TypeScript, Node.js en AWS.',
 			extendedDescription: `
 				Als senior full stack engineer bij Lab Digital werk ik aan verschillende projecten voor de klanten van Lab Digital.
-				Hierbij gebruik ik GraphQL, Node.js, TypeScript, Next.js en AWS.
+				Hierbij gebruik ik Next.js, GraphQL, Fastify, TypeScript, Node.js en AWS.
 				Binnen deze rol ben ik verantwoordelijk voor de technische ontwikkeling van deze klantprojecten en hoe deze geïmplementeerd worden.
 			`,
 		},

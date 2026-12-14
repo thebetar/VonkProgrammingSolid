@@ -6,6 +6,7 @@ import Layout from '@/layouts/Layout';
 import SEO from '@/components/general/SEO';
 import BlogPost from '@/components/blogs/BlogPost';
 import PageHeader from '@/components/general/PageHeader';
+import { DEFAULT_SHARE_IMAGE, shareImage } from '@/utils/share-image';
 
 function cleanText(text) {
 	return text
@@ -19,7 +20,7 @@ function cleanText(text) {
 function buildJsonLd(blog) {
 	const description = cleanText(blog.description);
 	const url = `${info.baseUrl}${blog.link}`;
-	const image = `${info.baseUrl}${blog.image || '/assets/images/social-card.jpg'}`;
+	const image = `${info.baseUrl}${blog.image || DEFAULT_SHARE_IMAGE}`;
 
 	return {
 		'@context': 'https://schema.org',
@@ -52,7 +53,7 @@ export default function BlogPage() {
 					title={blog.title}
 					description={cleanText(blog.description)}
 					path={blog.link}
-					image={blog.image || '/assets/images/social-card.jpg'}
+					image={shareImage(blog.image)}
 					type="article"
 					keywords={blog.keywords}
 					jsonLd={buildJsonLd(blog)}
@@ -62,7 +63,15 @@ export default function BlogPage() {
 			{blog ? (
 				<BlogPost {...blog} />
 			) : (
-				<PageHeader title="Blog not found" backHref="/blogs" backLabel="See all blogs" backEmoji="📚" />
+				<>
+					<SEO
+						title="Blog not found"
+						description="This blog post does not exist."
+						path={`/blogs/${blogId}`}
+						noindex
+					/>
+					<PageHeader title="Blog not found" backHref="/blogs" backLabel="See all blogs" backEmoji="📚" />
+				</>
 			)}
 		</div>
 	);

@@ -323,6 +323,16 @@ export const skills = [
 		cv: true,
 	},
 	{
+		title: 'Fastify',
+		years: 1,
+		level: 3,
+		logo: '/assets/svg/skills/fastify.svg',
+		link: 'https://fastify.dev/',
+		featured: false,
+		type: SkillType.FRAMEWORK,
+		cv: false,
+	},
+	{
 		title: 'Nest.js',
 		years: 1,
 		level: 3,

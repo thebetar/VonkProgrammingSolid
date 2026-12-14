@@ -1,7 +1,7 @@
 export const experience = [
 	{
 		name: 'Lab Digital',
-		skills: ['GraphQL', 'Node.js', 'Next.js', 'AWS'],
+		skills: ['Next.js', 'GraphQL', 'Fastify', 'AWS'],
 		location: 'Utrecht, Utrecht, Nederland',
 		startDate: 'Oct 2026',
 		endDate: 'Now',
@@ -10,7 +10,7 @@ export const experience = [
 			`
 					
 									At Lab Digital, I work as a senior full stack engineer on various projects for Lab Digital's customers.
-									These projects are built with GraphQL, Node.js, TypeScript, Next.js and AWS.
+									These projects are built with Next.js, GraphQL, Fastify, TypeScript, Node.js and AWS.
 									Within this role I am responsible for the technical development of these customer projects and how they are implemented.
 								
 				`,
@@ -73,7 +73,7 @@ export const experience = [
 		location: 'Amsterdam, Noord-Holland, Nederland',
 		startDate: 'Jul 2024',
 		endDate: 'Oct 2026',
-		link: 'https://www.spar.nl/',
+		link: 'https://chary.nl/',
 		description: [
 			`
 					

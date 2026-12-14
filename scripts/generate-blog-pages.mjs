@@ -15,17 +15,19 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
+import { shareImage } from '../src/utils/share-image.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const BASE_URL = 'https://vonkprogramming.nl';
 const SITE_NAME = 'VonkProgramming';
-const DEFAULT_IMAGE = '/assets/images/social-card.jpg';
 const BLOGS_PATH = path.join(__dirname, '../src/data/blogs.jsx');
 const DIST_PATH = path.resolve(process.argv[2] || path.join(__dirname, '../dist'));
 const OUT_DIR = path.join(DIST_PATH, 'blog-pages');
 const ROUTE_OUT_DIR = path.join(DIST_PATH, 'route-pages');
 const PAGES_PATH = path.join(__dirname, '../src/pages');
+const PUBLIC_PATH = path.join(__dirname, '../public');
 
 // Pages with a fixed URL that should be indexed; the homepage is index.html itself
 const ROUTE_PAGES = [
@@ -63,6 +65,10 @@ function extractBlogs() {
 
         if (!blog.title || !/^\/blogs\/[a-z0-9-]+$/.test(blog.link)) {
             throw new Error(`Could not parse blog entry: ${block.slice(0, 120)}`);
+        }
+
+        if (blog.image && !fs.existsSync(path.join(PUBLIC_PATH, shareImage(blog.image)))) {
+            throw new Error(`Missing share image ${shareImage(blog.image)} for ${blog.link}: add a .jpg copy of ${blog.image}`);
         }
 
         return blog;
@@ -114,7 +120,7 @@ function buildPage(template, blog, type = 'article') {
     const title = `${SITE_NAME} - ${blog.title}`;
     const description = truncate(blog.description);
     const url = BASE_URL + blog.link;
-    const image = BASE_URL + (blog.image || DEFAULT_IMAGE);
+    const image = BASE_URL + shareImage(blog.image);
 
     let html = template;
     html = replaceOnce(html, /<title data-default>[^<]*<\/title>/, `<title data-default>${escapeHtml(title)}</title>`, 'title');

@@ -21,7 +21,7 @@ export const info = {
 			</p>
 		</>
 	),
-	keywords: 'developer, javascript, python, code quality, blogs',
+	keywords: 'Lars Vonk, full-stack engineer, developer, typescript, python, next.js, graphql, blogs',
 
 	socialMedia: {
 		stackoverflow: 'https://stackoverflow.com/users/10104786/lars-vonk',
