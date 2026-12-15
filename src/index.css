@@ -128,126 +128,266 @@
 }
 
 /* ========== blog post ========== */
+/* the post content is raw JSX from src/data/blog-content/, so it is styled from here, through the
+   .blog-post wrapper, instead of with classes in 39 content files */
 .blog-post {
 	font-size: 1.0625rem;
-	line-height: 1.75;
+	line-height: 1.8;
+	overflow-wrap: break-word;
+	/* the reading progress bar follows this element, see .reading-progress */
+	view-timeline-name: --post-content;
+}
+
+@media (min-width: 768px) {
+	.blog-post {
+		font-size: 1.125rem;
+	}
+}
+
+/* the opening paragraph reads as an introduction */
+.blog-post > p:first-child {
+	font-size: 1.125em;
+	line-height: 1.7;
+	color: var(--heading);
+}
+
+.blog-post > :first-child {
+	margin-top: 0 !important;
 }
 
 .blog-post h2,
 .blog-post h3 {
 	font-weight: 700 !important;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.02em;
 	color: var(--heading);
-	line-height: 1.2;
+	line-height: 1.25;
+	text-wrap: balance;
+	scroll-margin-top: 2rem;
 }
 
 .blog-post h2 {
-	margin-top: 2.5rem;
+	margin-top: 3rem;
 	margin-bottom: 0.75rem;
-	font-size: 1.75rem !important;
+	font-size: 1.5rem !important;
 }
 
 .blog-post h3 {
-	margin-top: 2rem;
+	margin-top: 2.25rem;
 	margin-bottom: 0.5rem;
-	font-size: 1.375rem !important;
+	font-size: 1.25rem !important;
+}
+
+@media (min-width: 768px) {
+	.blog-post h2 {
+		font-size: 1.75rem !important;
+	}
+
+	.blog-post h3 {
+		font-size: 1.375rem !important;
+	}
+}
+
+.blog-post h2:focus,
+.blog-post h3:focus {
+	outline: none;
 }
 
 .blog-post a {
 	overflow-wrap: anywhere;
 	color: var(--accent-text) !important;
+	font-weight: 500;
 	text-decoration: underline !important;
+	text-decoration-color: color-mix(in srgb, var(--accent-text) 45%, transparent) !important;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
+	transition: text-decoration-color 0.15s;
 }
 
 .blog-post a:hover {
+	text-decoration-color: currentColor !important;
 	text-decoration-thickness: 2px;
 }
 
+.blog-post strong {
+	font-weight: 700;
+	color: var(--heading);
+}
+
 .blog-post p {
-	margin-top: 1rem !important;
-	margin-bottom: 1rem !important;
+	margin-top: 1.25rem !important;
+	margin-bottom: 1.25rem !important;
 }
 
 .blog-post ul,
 .blog-post ol {
-	margin-top: 1rem !important;
-	margin-bottom: 1rem !important;
-	margin-left: 1.25rem !important;
+	margin-top: 1.25rem !important;
+	margin-bottom: 1.25rem !important;
+	padding-left: 1.5rem !important;
 }
 
 .blog-post li {
 	list-style-type: disc !important;
-	margin-top: 0.35rem;
-	margin-bottom: 0.35rem;
+	margin-top: 0.5rem;
+	margin-bottom: 0.5rem;
+	padding-left: 0.25rem;
 }
 
-.blog-post ol.list-decimal > li {
+.blog-post ol > li {
 	list-style-type: decimal !important;
 }
 
 .blog-post li::marker {
 	color: var(--accent-text);
+	font-weight: 600;
 }
 
+.blog-post li > p {
+	margin-top: 0.5rem !important;
+	margin-bottom: 0.5rem !important;
+}
+
+/* inline code */
 .blog-post code {
 	font-family: var(--font-mono);
 	font-size: 0.875em;
 	background-color: color-mix(in srgb, var(--ink) 8%, transparent) !important;
 	padding: 0.15em 0.4em;
-	border-radius: 4px !important;
+	border-radius: 5px !important;
+}
+
+/* code blocks (the Code component) */
+.blog-post pre {
+	margin: 1.75rem 0;
 }
 
 .blog-post code.example {
 	display: block;
-	padding: 1rem 1.25rem !important;
-	border-radius: 8px !important;
+	padding: 1.125rem 1.25rem !important;
+	padding-right: 3.25rem !important;
+	border-radius: 12px !important;
 	border: 1px solid var(--line);
 	background-color: var(--code) !important;
 	color: #e8ecf5;
 	width: 100% !important;
 	font-size: 0.875rem;
-	line-height: 1.65;
+	line-height: 1.7;
 	white-space: pre-wrap;
 	word-break: break-word;
 }
 
 .blog-post table {
+	display: block;
+	overflow-x: auto;
 	width: 100% !important;
+	margin: 1.75rem 0;
 	border-collapse: collapse;
 	font-size: 0.9375rem;
+	line-height: 1.6;
 }
 
+.blog-post th,
 .blog-post td {
-	padding: 0.5rem 0.75rem !important;
+	padding: 0.625rem 0.875rem !important;
 	border: 1px solid var(--line) !important;
+	text-align: left;
+	vertical-align: top;
+}
+
+.blog-post th,
+.blog-post thead:not(:has(th:not(:empty))) + tbody tr:first-child td {
+	background-color: var(--surface);
+	font-weight: 600;
+	color: var(--heading);
+}
+
+/* a header row without any text (chrome-tips puts its headings in the first body row) */
+.blog-post tr:not(:has(> :not(:empty))) {
+	display: none;
 }
 
 .blog-post blockquote {
-	margin: 1.5rem 0;
-	padding-left: 1.25rem;
+	margin: 1.75rem 0;
+	padding: 0.25rem 0 0.25rem 1.25rem;
 	border-left: 3px solid var(--accent);
 	font-style: italic !important;
 	color: var(--muted);
 }
 
-.blog-post img :not([class^='max-w-']) {
-	max-width: 100%;
+.blog-post blockquote p {
+	margin-top: 0.5rem !important;
+	margin-bottom: 0.5rem !important;
 }
 
-@media screen and (max-width: 768px) {
-	.blog-post img {
-		max-width: 100%;
+.blog-post hr {
+	margin: 3rem 0;
+	border-color: var(--line);
+}
+
+/* images: posts put each one in its own paragraph */
+.blog-post img,
+.blog-post video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	border-radius: 12px;
+}
+
+.blog-post p:has(> img),
+.blog-post p:has(> video),
+.blog-post video {
+	margin-top: 2.25rem !important;
+	margin-bottom: 2.25rem !important;
+}
+
+/* ...followed by a blockquote that is the image's caption: shown as a caption, not as a quote */
+.blog-post p:has(> img) + blockquote,
+.blog-post p:has(> video) + blockquote {
+	margin: -1.25rem auto 2.25rem;
+	padding: 0;
+	border: 0;
+	text-align: center;
+	font-size: 0.875rem;
+	font-style: normal !important;
+	line-height: 1.6;
+}
+
+.blog-post p:has(> img) + blockquote p,
+.blog-post p:has(> video) + blockquote p {
+	margin: 0 !important;
+}
+
+/* the reading progress bar: a scroll-driven animation over the post content's view timeline.
+   Without support for it (or with reduced motion asked for) the bar stays hidden */
+.blog-page {
+	timeline-scope: --post-content;
+}
+
+.reading-progress {
+	display: none;
+}
+
+@keyframes reading-progress {
+	from {
+		transform: scaleX(0);
+	}
+
+	to {
+		transform: scaleX(1);
 	}
 }
 
-.blog-post img,
-.blog-post video {
-	margin-top: 1.5rem !important;
-	margin-left: auto !important;
-	margin-right: auto !important;
-	border-radius: 8px;
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.reading-progress {
+			display: block;
+			transform-origin: 0 50%;
+			animation: reading-progress linear both;
+			animation-timeline: --post-content;
+			animation-range: contain 0% contain 100%;
+		}
+	}
 }
 
 /* ========== resume page ========== */
