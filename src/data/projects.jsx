@@ -18,6 +18,35 @@ export const projects = [
 		language: 'typescript',
 	},
 	{
+		title: 'steno-bot',
+		description: `
+				steno-bot is a Telegram bot that runs on a Raspberry Pi. Send it a voice message, audio file or video note in English, Dutch or Polish, and it transcribes the audio on the Pi with whisper.cpp, writes a summary with Claude and replies with both, and can also email them. Only Telegram users on an allow list can use it, and recordings wait in a queue so the Pi handles one at a time. I wrote it in TypeScript for Node.js.
+			`,
+		thumbnail: '/assets/images/projects/steno-bot.webp',
+		githubUrl: 'https://github.com/thebetar/steno-bot',
+		language: 'typescript',
+	},
+	{
+		title: 'Arduino Christmas Show 2026',
+		description: `
+				Arduino Christmas Show 2026 is a Christmas show on an Arduino Uno. Three beepers play four Christmas songs in three voices, six LEDs blink along with the notes of the tune, and a small OLED screen shows Christmas wishes in English, Polish and Dutch. Pressing the button starts the next song.
+			`,
+		thumbnail: '/assets/images/projects/arduino-christmas-show-2026.webp',
+		githubUrl: 'https://github.com/thebetar/ArduinoChristmas2026',
+		liveUrl: '/blogs/christmas-show-2026',
+		language: 'C++',
+	},
+	{
+		title: 'vonk-utils',
+		description: `
+				vonk-utils is a collection of small projects for exploring how specific concepts work, like compression, hashing, messaging and databases. Each project has its own repository and is included as a git submodule, from Turms Word Transcoder and Janus Zip to VonkHash and VonkDB. Most of them are written in Go, C or C++, and I wrote about the idea behind it in my blog Opening the Black Box.
+			`,
+		thumbnail: '/assets/images/projects/vonk-utils.webp',
+		githubUrl: 'https://github.com/thebetar/vonk-utils',
+		liveUrl: '/blogs/opening-the-black-box',
+		language: 'go',
+	},
+	{
 		title: 'Turms Word Transcoder',
 		description: `
 				Turms Word Transcoder is a small word encoder and decoder that I wrote in Go to understand how word embeddings like Word2Vec work. A tiny neural network learns to predict the next word, and in doing so learns a set of numbers for every word, so that words used in the same way get similar numbers. It is trained on Homer's Iliad and Odyssey, where Achilles ends up closest to Priam, Agamemnon and Patroclus.
@@ -217,6 +246,15 @@ export const projects = [
 		language: 'python',
 	},
 	{
+		title: 'VonkOS',
+		description: `
+				VonkOS is my portfolio website as a terminal in the browser. Instead of clicking through pages, you type commands like blog get latest, experience list or resume to read my blogs, experience, projects, skills and resume, and links like /blogs run the matching command. It also has a small JavaScript scratchpad. I built it with SolidJS, TypeScript and xterm.js.
+			`,
+		thumbnail: '/assets/images/projects/vonk-os.webp',
+		githubUrl: 'https://github.com/thebetar/VonkOSSolid',
+		language: 'typescript',
+	},
+	{
 		title: 'Portfolio website (Solid)',
 		description: `
 				This is my portfolio website that I created using SolidJS. It is a simple website that showcases my skills and projects. It is a simple website but it was a good exercise to practice my SolidJS skills and learn more about web development.
@@ -302,6 +340,15 @@ export const projects = [
 		thumbnail: '/assets/images/projects/bunvsnode.webp',
 		githubUrl: 'https://github.com/thebetar/BunVsNode',
 		language: 'javascript',
+	},
+	{
+		title: 'Webserver Testing',
+		description: `
+				Webserver Testing compares the same basic web server in Go (Gin), JavaScript (Express) and Python (Flask). Every server reads a JSON file of Pokémon on each request, converts the legendary flag and returns the list as JSON. I made it when I picked up Go, to see how the languages compare under load with the oha load-testing tool.
+			`,
+		thumbnail: '/assets/images/projects/webserver-testing.webp',
+		githubUrl: 'https://github.com/thebetar/WebserverTesting',
+		language: 'go',
 	},
 	{
 		title: 'FietsTracker',
