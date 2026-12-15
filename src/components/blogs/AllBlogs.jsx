@@ -4,8 +4,8 @@ import { blogs } from '@/data/blog-previews';
 import { filterBlogs, usedTags } from '@/utils/blog-search';
 import PageHeader from '@/components/general/PageHeader';
 import BlogTile from '@/components/blogs/BlogTile';
-import BlogSearch from '@/components/blogs/BlogSearch';
-import TagFilter from '@/components/blogs/TagFilter';
+import SearchField from '@/components/general/SearchField';
+import FilterChips from '@/components/general/FilterChips';
 import BlogResultCount from '@/components/blogs/BlogResultCount';
 import NoBlogsFound from '@/components/blogs/NoBlogsFound';
 
@@ -49,8 +49,8 @@ export default function AllBlogs() {
 			/>
 
 			<div role="search" class="mb-8 p-4 md:p-6 flex flex-col gap-5 rounded-2xl border border-line bg-surface">
-				<BlogSearch query={query} handleInput={setQuery} />
-				<TagFilter tags={tags} selected={tag} handleSelect={setTag} />
+				<SearchField label="Search the blog" placeholder="Title, topic or keyword" query={query} handleInput={setQuery} />
+				<FilterChips options={tags} selected={tag} handleSelect={setTag} label="Filter by tag" allLabel="All tags" />
 			</div>
 
 			<BlogResultCount count={() => results().length} total={blogs.length} />
