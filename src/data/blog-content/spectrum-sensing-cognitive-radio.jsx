@@ -54,6 +54,8 @@ export const content = () => (
         class="max-w-md"
         width="951"
         height="1500"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <blockquote>

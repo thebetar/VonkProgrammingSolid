@@ -211,7 +211,7 @@ export const projects = [
 		description: `
 				AssistAI is a tool that I created that uses RAG to take context from the notes that exist in one's application. This will be the base of a note-taking app that I am working on that will integrate AI to quickly search your notes or create new notes based on quick scribbles from the user.
 			`,
-		thumbnail: '/assets/images/projects/assistai.png',
+		thumbnail: '/assets/images/projects/assistai.webp',
 		githubUrl: 'https://github.com/thebetar/AssistAI',
 		language: 'python',
 	},

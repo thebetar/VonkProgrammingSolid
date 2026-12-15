@@ -40,6 +40,8 @@ export const content = () => (
         alt="Matrix multiplication step 2"
         width="360"
         height="123"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <blockquote>
@@ -82,7 +84,7 @@ export const content = () => (
     </p>
     <p>
       <img
-        src="/assets/images/blogs/matrices/linear-transform.png"
+        src="/assets/images/blogs/matrices/linear-transform.webp"
         alt="Linear transformation example"
         class="max-w-md"
         width="1360"

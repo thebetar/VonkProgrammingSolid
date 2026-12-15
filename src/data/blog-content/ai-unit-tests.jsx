@@ -30,6 +30,8 @@ export const content = () => (
         class="max-w-sm"
         width="1600"
         height="2120"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <blockquote>

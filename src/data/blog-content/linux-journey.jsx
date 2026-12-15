@@ -58,6 +58,8 @@ export const content = () => (
         alt="Wondows-11-Start.jpg|700"
         width="2100"
         height="1181"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <blockquote>

@@ -67,6 +67,8 @@ export const content = () => (
         alt="Agents.md illustration"
         width="1122"
         height="518"
+        loading="lazy"
+        decoding="async"
       />
     </p>
 
@@ -96,7 +98,7 @@ export const content = () => (
 
     <p>
       <img
-        src="/assets/images/blogs/agentic-coding/unit-testing.png"
+        src="/assets/images/blogs/agentic-coding/unit-testing.webp"
         alt="Unit testing illustration"
         width="1600"
         height="421"

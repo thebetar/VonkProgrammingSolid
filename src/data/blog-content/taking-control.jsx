@@ -75,6 +75,8 @@ export const content = () => (
         alt="Big Tech"
         width="1024"
         height="576"
+        loading="lazy"
+        decoding="async"
       />
     </p>
 
@@ -180,7 +182,7 @@ export const content = () => (
 
     <p>
       <img
-        src="/assets/images/blogs/taking-control/n8n-example.png"
+        src="/assets/images/blogs/taking-control/n8n-example.webp"
         alt="N8N workflow example"
         width="1167"
         height="414"
@@ -583,7 +585,7 @@ export const content = () => (
 
     <p>
       <img
-        src="/assets/images/blogs/taking-control/n8n-website.png"
+        src="/assets/images/blogs/taking-control/n8n-website.webp"
         alt="n8n website"
         width="1600"
         height="798"
