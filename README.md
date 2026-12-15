@@ -128,6 +128,14 @@ removes the head tags marked `data-default` and sets its own. `public/.htaccess`
 `dist/index.html` itself; its fallback content is written into `index.html` by
 `generate-static-content.mjs`.
 
+These rewrites deliberately have no `RewriteCond %{DOCUMENT_ROOT}/... -f` check: on the production host
+(Strato) `%{DOCUMENT_ROOT}` is not the folder the site is served from, so such a check never matches there
+and the pre-rendered pages were never served. Without it, `/blogs/<unknown-slug>` still ends as a real 404:
+the rewritten file does not exist, so Apache answers 404 and `ErrorDocument 404 /index.html` shows the
+app's not-found page. Every page in the `route-pages` rewrite must exist, so `prerender-pages.mjs` fails
+the build when the rewrite lists a page it did not write. The `.br`/`.gz` rules use `%{REQUEST_FILENAME}`,
+which is the real file path on Strato too.
+
 The scripts import the data files through `scripts/lib/load-src.mjs`, which maps `@/` to `src/` and loads
 `.jsx` data as ES modules, so data that scripts read must not contain JSX (`info.jsx` does and is not
 imported).
@@ -137,10 +145,10 @@ and the posts.
 
 ### Adding a route
 
-Add it to `routes` in `src/index.jsx` (lazy), to the SPA fallback list in `public/.htaccess` (otherwise it
-returns a 404 status) and, if it should be indexed, to `STATIC_ROUTES` in `scripts/lib/sitemap.mjs`,
-`ROUTE_PAGES` in `scripts/prerender-pages.mjs` and the `route-pages` rewrite in `.htaccess`. Keep these lists
-in step.
+Add it to `routes` in `src/index.jsx` (lazy). If it should be indexed, also add it to `STATIC_ROUTES` in
+`scripts/lib/sitemap.mjs`, `ROUTE_PAGES` in `scripts/prerender-pages.mjs` and the `route-pages` rewrite in
+`public/.htaccess`. A route without a pre-rendered page (like `/resume-pdf`) goes in the SPA fallback rule in
+`.htaccess` instead; a route in neither returns a 404 status. Keep these lists in step.
 
 ## Deployment
 
