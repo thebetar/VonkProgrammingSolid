@@ -1,7 +1,7 @@
 import { info } from '@/data/info';
 import SEO from '@/components/general/SEO';
 import BlogPost from '@/components/blogs/BlogPost';
-import { DEFAULT_SHARE_IMAGE, shareImage } from '@/utils/share-image';
+import { DEFAULT_SHARE_IMAGE, DEFAULT_SHARE_IMAGE_ALT, shareImage } from '@/utils/share-image';
 
 function cleanText(text) {
 	return text
@@ -46,6 +46,7 @@ export default function BlogArticle({ blog }) {
 				description={cleanText(blog.description)}
 				path={blog.link}
 				image={shareImage(blog.image)}
+				imageAlt={blog.image ? blog.title : DEFAULT_SHARE_IMAGE_ALT}
 				type="article"
 				keywords={blog.keywords}
 				jsonLd={buildJsonLd(blog)}

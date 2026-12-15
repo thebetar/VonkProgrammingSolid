@@ -2,7 +2,7 @@ import { onMount } from 'solid-js';
 import { Title, Meta, Link } from '@solidjs/meta';
 
 import { info } from '@/data/info';
-import { DEFAULT_SHARE_IMAGE } from '@/utils/share-image';
+import { DEFAULT_SHARE_IMAGE, DEFAULT_SHARE_IMAGE_ALT } from '@/utils/share-image';
 const SITE_NAME = 'VonkProgramming';
 
 let defaultsStripped = false;
@@ -34,6 +34,7 @@ export default function SEO({
 	description,
 	path = '/',
 	image = DEFAULT_SHARE_IMAGE,
+	imageAlt = DEFAULT_SHARE_IMAGE_ALT,
 	type = 'website',
 	keywords,
 	noindex = false,
@@ -62,12 +63,14 @@ export default function SEO({
 			<Meta property="og:title" content={fullTitle} />
 			<Meta property="og:description" content={desc} />
 			<Meta property="og:image" content={imageUrl} />
+			<Meta property="og:image:alt" content={imageAlt} />
 
 			<Meta name="twitter:card" content="summary_large_image" />
 			<Meta name="twitter:url" content={canonical} />
 			<Meta name="twitter:title" content={fullTitle} />
 			<Meta name="twitter:description" content={desc} />
 			<Meta name="twitter:image" content={imageUrl} />
+			<Meta name="twitter:image:alt" content={imageAlt} />
 
 			{jsonLd && (
 				// eslint-disable-next-line solid/no-innerhtml -- JSON-LD is built from our own data and `<` is escaped

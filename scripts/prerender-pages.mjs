@@ -46,7 +46,7 @@ const { experience } = await importSrc('data/experience.jsx');
 const { education } = await importSrc('data/education.jsx');
 const { now } = await importSrc('data/now.jsx');
 const { formatDate } = await importSrc('utils/format-date.js');
-const { shareImage } = await importSrc('utils/share-image.js');
+const { DEFAULT_SHARE_IMAGE_ALT, shareImage } = await importSrc('utils/share-image.js');
 
 // info.jsx contains JSX, so only its social profile URLs are read from the source
 function socialProfiles() {
@@ -117,6 +117,7 @@ function buildPage(template, page, content, type = 'article') {
 	const description = truncate(page.description);
 	const url = BASE_URL + page.link;
 	const image = BASE_URL + shareImage(page.image);
+	const imageAlt = page.image ? page.title : DEFAULT_SHARE_IMAGE_ALT;
 
 	let html = template;
 	html = replaceOnce(html, /<title data-default>[^<]*<\/title>/, () => `<title data-default>${escapeHtml(title)}</title>`, 'title tag');
@@ -127,10 +128,12 @@ function buildPage(template, page, content, type = 'article') {
 	html = metaContent(html, 'og:title', title);
 	html = metaContent(html, 'og:description', description);
 	html = metaContent(html, 'og:image', image);
+	html = metaContent(html, 'og:image:alt', imageAlt);
 	html = metaContent(html, 'twitter:url', url);
 	html = metaContent(html, 'twitter:title', title);
 	html = metaContent(html, 'twitter:description', description);
 	html = metaContent(html, 'twitter:image', image);
+	html = metaContent(html, 'twitter:image:alt', imageAlt);
 	html = replaceOnce(
 		html,
 		/(<article class="no-javascript-app[^"]*">)[\s\S]*?(<\/article>)/,
