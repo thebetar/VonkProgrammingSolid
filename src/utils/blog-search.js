@@ -1,5 +1,5 @@
 // Client-side search for /blogs, with Fuse.js for fuzzy matching so typos ("kuberntes",
-// "agnetic") still find the post. Pure functions, so tests/blog-search.test.mjs can run them in Node.
+// "agnetic") still find the post.
 // The basic build: no extended search or logical queries, which this search does not use
 import Fuse from 'fuse.js/basic';
 

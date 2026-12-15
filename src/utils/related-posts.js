@@ -1,5 +1,4 @@
-// Picks the posts shown under "Related posts" at the end of a blog post. Pure, so
-// tests/related-posts.test.mjs can run it in Node.
+// Picks the posts shown under "Related posts" at the end of a blog post.
 //
 // A shared keyword counts double a shared tag: there are only a few broad tags
 // (development, career, ...), while keywords are specific (mcp, arduino, ...).

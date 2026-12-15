@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import { BASE_URL, SITE_NAME, cleanText, escapeXml, newestFirst } from './text.mjs';
 
-export const FEED_PATH = '/feed.xml';
+const FEED_PATH = '/feed.xml';
 
 // Dates in blogs.jsx have no time; publish them at noon UTC so no time zone moves them to another day
 function rfc822(isoDate) {

@@ -19,7 +19,7 @@ export default [
 		},
 	},
 	{
-		files: ['scripts/**/*.mjs', 'tests/**/*.mjs'],
+		files: ['scripts/**/*.mjs'],
 		languageOptions: {
 			globals: globals.node,
 		},

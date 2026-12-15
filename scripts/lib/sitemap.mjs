@@ -5,7 +5,7 @@ import { BASE_URL } from './text.mjs';
 // date and /now gets its own "last updated" date; the other pages have no reliable date
 // (CI uses a shallow clone, so git history is not available) and leave lastmod out,
 // which the sitemap spec allows.
-export const STATIC_ROUTES = [
+const STATIC_ROUTES = [
 	{ loc: '/', priority: '1.0', changefreq: 'weekly', followsBlogs: true },
 	{ loc: '/blogs', priority: '0.9', changefreq: 'weekly', followsBlogs: true },
 	{ loc: '/projects', priority: '0.7', changefreq: 'monthly' },

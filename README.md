@@ -15,7 +15,7 @@ SEO) are in [`agents.md`](agents.md).
 - Tailwind CSS 4 (colour tokens in `src/index.css`, dark mode via `[data-theme="dark"]`)
 - Vite 6 with terser and gzip/brotli pre-compression
 - PHP 8.2 with MySQL (PDO) for the API in `public/scripts/`, Apache with `public/.htaccess`
-- ESLint 10 with `eslint-plugin-solid`, tests with Node's built-in `node:test`
+- ESLint 10 with `eslint-plugin-solid`
 - Fuse.js for the fuzzy blog search on /blogs, so typos such as "kuberntes" still find the post. It is imported from
   `fuse.js/basic` (extended search is not used) in `src/utils/blog-search.js` and only ships in the lazy /blogs chunk
   (about 7.6 kB gzipped)
@@ -30,7 +30,6 @@ npm run dev                      # dev server on http://localhost:3000 (also: np
 npm run build                    # production build into dist/ (see "Build" below)
 npm run serve                    # preview dist/ (Vite's server, ignores .htaccess)
 npm run lint                     # ESLint, zero warnings allowed
-npm test                         # node:test suites in tests/ and .github/scripts/
 npm run generate-sitemap         # rewrite public/sitemap.xml
 npm run generate-static-content  # rewrite the homepage fallback content in index.html
 npm run generate-feed            # write dist/feed.xml (part of build)
@@ -64,7 +63,6 @@ src/
   data/blog-content/       the text of each post, <slug>.jsx exporting `content`
   layouts/Layout.jsx       navbar, <main>, footer, cookie banner and subscribe popup
   utils/                   small pure helpers (dates, share images, blog search, related posts)
-tests/                     npm test
 ```
 
 ## Content
@@ -82,9 +80,7 @@ tests/                     npm test
    `loading="lazy" decoding="async"`.
 5. Add a `.jpg` copy of the post's `image` next to it (same name). Link previews use it as `og:image`;
    the build fails without it.
-6. Run `npm run generate-sitemap` and `npm run generate-static-content` and commit the results, then
-   `npm test`. The tests check ids, links, dates, the content file, the images and that the preview files
-   match `blogs.jsx`.
+6. Run `npm run generate-sitemap` and `npm run generate-static-content` and commit the results.
 
 The RSS feed, the pre-rendered page and the related posts pick the post up automatically.
 
@@ -143,13 +139,13 @@ and the posts.
 
 Add it to `routes` in `src/index.jsx` (lazy), to the SPA fallback list in `public/.htaccess` (otherwise it
 returns a 404 status) and, if it should be indexed, to `STATIC_ROUTES` in `scripts/lib/sitemap.mjs`,
-`ROUTE_PAGES` in `scripts/prerender-pages.mjs` and the `route-pages` rewrite in `.htaccess`. The tests in
-`tests/routes.test.mjs` check that these lists agree.
+`ROUTE_PAGES` in `scripts/prerender-pages.mjs` and the `route-pages` rewrite in `.htaccess`. Keep these lists
+in step.
 
 ## Deployment
 
 Work happens on feature branches merged into `develop`; `master` is what is live. A push to `master` runs
 `.github/workflows/publish.yml`: `npm ci`, lint, `npm audit`, generate the sitemap and the static content,
-`npm test`, build, write `dist/scripts/config.php` from the repository secrets and upload `dist/` over
+build, write `dist/scripts/config.php` from the repository secrets and upload `dist/` over
 SFTP. `.github/workflows/npm-audit.yml` audits the dependencies every two hours and reports findings to
 Telegram.

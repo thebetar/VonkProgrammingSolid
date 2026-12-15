@@ -1,4 +1,4 @@
-// Lets Node scripts and tests import the site's own data modules (src/data/*.jsx and
+// Lets Node scripts import the site's own data modules (src/data/*.jsx and
 // src/utils/*.js) instead of parsing them with regular expressions.
 //
 // The data files are plain JavaScript with a .jsx extension and `@/` imports, which
