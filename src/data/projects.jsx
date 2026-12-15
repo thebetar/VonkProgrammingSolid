@@ -124,6 +124,7 @@ export const projects = [
 			`,
 		thumbnail: '/assets/images/projects/vonk-wifi-scan.webp',
 		githubUrl: 'https://github.com/thebetar/VonkWifiScan',
+		language: 'C++',
 	},
 	{
 		title: 'VonkServer (home automation)',
