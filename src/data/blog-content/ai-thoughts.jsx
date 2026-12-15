@@ -185,6 +185,7 @@ export const content = () => (
       autoplay
       muted
       loop
+      controls
       playsinline
     />
 

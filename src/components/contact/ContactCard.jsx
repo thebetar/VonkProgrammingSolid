@@ -15,13 +15,19 @@ export default function ContactCard() {
 				<h2 class="font-bold tracking-tight text-heading text-2xl">Contact Info</h2>
 				<ul class="mt-4 flex flex-col gap-3">
 					<li>
-						<a href={info.socialMedia.email} class={linkClass}>
+						<a href={info.socialMedia.email} aria-label="Email info@vonkprogramming.nl" class={linkClass}>
 							<MailSvg width={18} height={18} />
 							info@vonkprogramming.nl
 						</a>
 					</li>
 					<li>
-						<a href={info.socialMedia.linkedin} target="_blank" rel="noopener noreferrer" class={linkClass}>
+						<a
+							href={info.socialMedia.linkedin}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Lars Vonk on LinkedIn"
+							class={linkClass}
+						>
 							<LinkedInSvg width={18} height={18} />
 							Lars Vonk on LinkedIn
 						</a>

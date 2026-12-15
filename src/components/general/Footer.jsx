@@ -13,11 +13,15 @@ export default function Footer() {
 					<h2 class="font-bold tracking-tight text-3xl text-heading">Get in touch</h2>
 					<p class="mt-2 text-muted">
 						Email{' '}
-						<a href={info.socialMedia.email} class="text-accent-text underline underline-offset-4">
+						<a
+							href={info.socialMedia.email}
+							aria-label={`Email ${email}`}
+							class="text-accent-text underline underline-offset-4"
+						>
 							{email}
 						</a>{' '}
 						or use the{' '}
-						<a href="/contact" class="text-accent-text underline underline-offset-4">
+						<a href="/contact" aria-label="contact form" class="text-accent-text underline underline-offset-4">
 							contact form
 						</a>
 						.

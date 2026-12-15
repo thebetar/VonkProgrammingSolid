@@ -114,12 +114,17 @@
 }
 
 /* ========== hero ========== */
-/* the cookie banner's rainbow, kept but without the looping animation */
+/* the cookie banner's rainbow, kept but without the looping animation; every colour stop has
+   at least 5:1 contrast with the background of its theme (the bright originals went down to 1.8:1) */
 .rainbow-text {
-	background: linear-gradient(90deg, #ff0080, #ff8c00, #e6c000, #00c46a, #0080ff, #8000ff);
+	background: linear-gradient(90deg, #c2006a, #a85400, #806b00, #00803f, #0062c4, #7000e0);
 	-webkit-background-clip: text;
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .rainbow-text {
+	background-image: linear-gradient(90deg, #ff5ca8, #ff9f40, #f0d040, #33d98a, #5aa8ff, #b07aff);
 }
 
 /* ========== blog post ========== */

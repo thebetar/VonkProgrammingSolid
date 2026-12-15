@@ -45,6 +45,7 @@ export default function Comment({ blogId, handleClose }) {
 					<input
 						type="text"
 						name="name"
+						aria-label="Name"
 						placeholder="Your name"
 						class={fieldClass}
 						value={name()}
@@ -56,6 +57,7 @@ export default function Comment({ blogId, handleClose }) {
 					Comment
 					<textarea
 						name="comment"
+						aria-label="Comment"
 						placeholder="Share your thoughts..."
 						class={`${fieldClass} resize-none`}
 						rows="4"
@@ -64,13 +66,17 @@ export default function Comment({ blogId, handleClose }) {
 					/>
 				</label>
 
-				{commentError() && <p class="text-sm text-accent-text">{commentError()}</p>}
+				{commentError() && (
+					<p role="alert" class="text-sm text-accent-text">
+						{commentError()}
+					</p>
+				)}
 
 				<div class="flex gap-3 pt-1">
-					<button class={primaryButton} onClick={sendComment}>
+					<button class={primaryButton} onClick={sendComment} aria-label="Submit comment">
 						Submit Comment
 					</button>
-					<button class={secondaryButton} onClick={handleClose}>
+					<button class={secondaryButton} onClick={handleClose} aria-label="Cancel">
 						Cancel
 					</button>
 				</div>
