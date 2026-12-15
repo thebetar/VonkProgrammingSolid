@@ -6,10 +6,12 @@ export default function TagList({ tags }) {
 	const sortedTags = [...tags].sort((a, b) => a.localeCompare(b));
 
 	return (
-		<ul class="flex flex-wrap gap-2" aria-label="Tags">
+		<ul class="flex flex-wrap gap-1.5" aria-label="Tags">
 			<For each={sortedTags}>
 				{tag => (
-					<li class={`text-xs text-white capitalize px-2 py-1 rounded-md font-semibold bg-${getTagColor(tag)}-700`}>
+					<li
+						class={`text-xs text-white capitalize px-2.5 py-0.5 rounded-full font-semibold bg-${getTagColor(tag)}-700`}
+					>
 						{tag}
 					</li>
 				)}

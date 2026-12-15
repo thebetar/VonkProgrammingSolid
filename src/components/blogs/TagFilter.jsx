@@ -3,7 +3,7 @@ import { For } from 'solid-js';
 const chipClass = selected =>
 	[
 		'px-3 py-1.5 rounded-full border text-sm font-medium capitalize transition-colors cursor-pointer',
-		selected ? 'bg-accent border-accent text-white' : 'bg-surface border-line text-ink hover:border-muted',
+		selected ? 'bg-accent border-accent text-white' : 'bg-paper border-line text-ink hover:border-accent hover:text-accent-text',
 	].join(' ');
 
 // One tag at a time; pressing the selected tag again shows every post

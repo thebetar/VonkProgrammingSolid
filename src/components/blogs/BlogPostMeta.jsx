@@ -1,37 +1,37 @@
+import { Show } from 'solid-js';
+
 import { formatDate } from '@/utils/format-date';
-import { ShareSvg } from '@/components/Icons';
+import { CalendarSvg, ClockSvg, CommentSvg, EyeSvg, ShareSvg } from '@/components/Icons';
 
-const buttonClass = 'inline-flex items-center gap-1.5 hover:text-ink transition-colors cursor-pointer';
-const Divider = () => <span aria-hidden="true">|</span>;
-const Emoji = ({ children }) => <span aria-hidden="true">{children}</span>;
+const itemClass = 'inline-flex items-center gap-1.5';
+const buttonClass = `${itemClass} -my-1 py-1 hover:text-accent-text transition-colors cursor-pointer`;
+const plural = (count, word) => `${count.toLocaleString('en-US')} ${word}${count === 1 ? '' : 's'}`;
 
-function scrollToComments() {
-	// The CSS reduced-motion rule does not cover scrolling started from JavaScript
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	document.querySelector('div#comments').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-}
-
-export default function BlogPostMeta({ date, viewCount, commentCount, handleShare }) {
-	const commentLabel = () => `${commentCount()} ${commentCount() === 1 ? 'comment' : 'comments'}`;
+export default function BlogPostMeta({ date, minutes, viewCount, commentCount, handleShare, handleComments }) {
+	const commentLabel = () => plural(commentCount(), 'comment');
 
 	return (
-		<div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted tabular-nums">
-			<span>
-				<Emoji>📅</Emoji> <time datetime={date}>{formatDate(date)}</time>
+		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted tabular-nums">
+			<span class={itemClass}>
+				<CalendarSvg width={15} height={15} />
+				<time datetime={date}>{formatDate(date)}</time>
 			</span>
-			<Divider />
-			<span>
-				<Emoji>👁️</Emoji> {viewCount()} {viewCount() === 1 ? 'view' : 'views'}
+			<Show when={minutes()}>
+				<span class={itemClass}>
+					<ClockSvg width={15} height={15} />
+					{minutes()} min read
+				</span>
+			</Show>
+			<span class={itemClass}>
+				<EyeSvg width={15} height={15} />
+				{plural(Number(viewCount()) || 0, 'view')}
 			</span>
-			<Divider />
-			<button class={buttonClass} onClick={scrollToComments} aria-label={`${commentLabel()}, go to the comments`}>
-				<Emoji>🗨️</Emoji> {commentLabel()}
+			<button class={buttonClass} onClick={handleComments} aria-label={`${commentLabel()}, go to the comments`}>
+				<CommentSvg width={15} height={15} />
+				{commentLabel()}
 			</button>
-			<span aria-hidden="true" class="hidden sm:inline">
-				|
-			</span>
-			<button id="share-icon" class={buttonClass} onClick={handleShare} aria-label="Share this blog">
-				<ShareSvg width={14} height={14} />
+			<button id="share-icon" class={buttonClass} onClick={handleShare} aria-label="Share this post">
+				<ShareSvg width={15} height={15} />
 				Share
 			</button>
 		</div>

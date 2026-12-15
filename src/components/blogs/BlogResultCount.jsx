@@ -5,7 +5,7 @@ export default function BlogResultCount({ count, total }) {
 	const label = () => (count() === total ? `${total} posts` : `${count()} of ${total} posts`);
 
 	return (
-		<div class="flex items-center justify-between gap-4 pb-6 mb-2 border-b border-line">
+		<div class="flex items-center justify-between gap-4 mb-5">
 			<p role="status" class="text-sm text-muted tabular-nums">
 				{label()}
 			</p>

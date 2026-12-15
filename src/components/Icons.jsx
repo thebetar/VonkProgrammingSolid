@@ -284,3 +284,47 @@ export const RssSvg = props => (
 		<circle cx="5" cy="19" r="1" />
 	</StrokeIcon>
 );
+
+export const ClockSvg = props => (
+	<StrokeIcon {...props}>
+		<circle cx="12" cy="12" r="10" />
+		<path d="M12 6v6l4 2" />
+	</StrokeIcon>
+);
+
+export const SearchSvg = props => (
+	<StrokeIcon {...props}>
+		<circle cx="11" cy="11" r="8" />
+		<path d="M21 21l-4.35-4.35" />
+	</StrokeIcon>
+);
+
+export const ArrowLeftSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M19 12H5M12 19l-7-7 7-7" />
+	</StrokeIcon>
+);
+
+export const ArrowRightSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M5 12h14M12 5l7 7-7 7" />
+	</StrokeIcon>
+);
+
+export const ListSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+	</StrokeIcon>
+);
+
+export const ChevronDownSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M6 9l6 6 6-6" />
+	</StrokeIcon>
+);
+
+export const SendSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+	</StrokeIcon>
+);
