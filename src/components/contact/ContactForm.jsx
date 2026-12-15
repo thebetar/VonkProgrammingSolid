@@ -2,6 +2,8 @@ import { createSignal, For } from 'solid-js';
 
 import { fieldClass, labelClass } from '@/components/general/fields';
 import { primaryButton } from '@/components/general/buttons';
+import Honeypot from '@/components/contact/Honeypot';
+import FormStatus from '@/components/contact/FormStatus';
 
 const questionTypes = [
 	{ value: 'General question', label: 'General question' },
@@ -55,15 +57,17 @@ export default function ContactForm() {
 
 	return (
 		<form class="flex flex-col gap-5" onSubmit={handleSubmit} autoComplete="off">
-			<div class="absolute -top-[9999px] -left-[9999px]" aria-hidden="true">
-				<label>
-					Fax
-					<input name="fax" tabIndex="-1" autoComplete="off" value={form().fax} onInput={handleChange} />
-				</label>
-			</div>
+			<Honeypot value={() => form().fax} handleInput={handleChange} />
 			<label class={labelClass}>
 				Type of question
-				<select required name="questionType" value={form().questionType} onInput={handleChange} class={fieldClass}>
+				<select
+					required
+					name="questionType"
+					aria-label="Type of question"
+					value={form().questionType}
+					onInput={handleChange}
+					class={fieldClass}
+				>
 					<For each={questionTypes}>{opt => <option value={opt.value}>{opt.label}</option>}</For>
 				</select>
 			</label>
@@ -73,6 +77,7 @@ export default function ContactForm() {
 					<input
 						required
 						name="name"
+						aria-label="Name"
 						value={form().name}
 						onInput={handleChange}
 						class={fieldClass}
@@ -85,6 +90,7 @@ export default function ContactForm() {
 						required
 						type="email"
 						name="email"
+						aria-label="Email"
 						value={form().email}
 						onInput={handleChange}
 						class={fieldClass}
@@ -97,6 +103,7 @@ export default function ContactForm() {
 				<textarea
 					required
 					name="message"
+					aria-label="Message"
 					value={form().message}
 					onInput={handleChange}
 					rows={6}
@@ -105,13 +112,10 @@ export default function ContactForm() {
 				/>
 			</label>
 			<div class="flex flex-wrap items-center gap-4">
-				<button type="submit" disabled={loading()} class={primaryButton}>
+				<button type="submit" disabled={loading()} class={primaryButton} aria-label="Send message">
 					{loading() ? 'Sending...' : 'Send Message'}
 				</button>
-				{status() === 'success' && <p class="text-sm text-green-700 dark:text-green-400">Message sent successfully!</p>}
-				{status() === 'error' && (
-					<p class="text-sm text-red-700 dark:text-red-400">Something went wrong. Please try again.</p>
-				)}
+				<FormStatus status={status} />
 			</div>
 		</form>
 	);

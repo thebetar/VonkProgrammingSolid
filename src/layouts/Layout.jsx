@@ -3,6 +3,7 @@ import { createSignal, createEffect, onCleanup } from 'solid-js';
 import Cookie from '@/components/general/Cookie';
 import Subscribe from '@/components/general/Subscribe';
 import Navbar from '@/components/general/Navbar';
+import SkipLink from '@/components/general/SkipLink';
 import Footer from '@/components/general/Footer';
 
 export default function Layout({ slot }) {
@@ -37,9 +38,10 @@ export default function Layout({ slot }) {
 
 	return (
 		<div class="md:pb-0 pb-16 min-h-screen flex flex-col">
+			<SkipLink />
 			<Navbar />
 
-			<main class="container flex-1 w-full">
+			<main id="main-content" tabindex="-1" class="container flex-1 w-full focus:outline-none">
 				{showCookie() && <Cookie handleClose={() => setShowCookie(false)} />}
 				{showSubscribe() && <Subscribe handleClose={() => setShowSubscribe(false)} />}
 

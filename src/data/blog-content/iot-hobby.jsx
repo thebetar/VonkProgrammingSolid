@@ -119,11 +119,13 @@ export const content = () => (
     </p>
     <p>
       <img
-        src="/assets/images/blogs/iot-hobby/aliexpress-order.png"
+        src="/assets/images/blogs/iot-hobby/aliexpress-order.webp"
         alt="Aliexpress order"
         aria-label="Aliexpress order"
         width="353"
         height="662"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <blockquote>Figure 1: Aliexpress order</blockquote>
@@ -293,7 +295,7 @@ export const content = () => (
 
     <p>
       <img
-        src="/assets/images/blogs/iot-hobby/full-code.png"
+        src="/assets/images/blogs/iot-hobby/full-code.webp"
         alt="Full code with DHT sensor and LED"
         aria-label="Full code with DHT sensor and LED"
         width="559"

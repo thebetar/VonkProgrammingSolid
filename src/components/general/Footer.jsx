@@ -1,5 +1,6 @@
 import { info } from '@/data/info';
 import IconLink from '@/components/general/IconLink';
+import FooterLinks from '@/components/general/FooterLinks';
 import { GitHubSvg, LinkedInSvg, MailSvg, StackOverflowSvg } from '@/components/Icons';
 
 const email = info.socialMedia.email.replace('mailto:', '');
@@ -12,11 +13,15 @@ export default function Footer() {
 					<h2 class="font-bold tracking-tight text-3xl text-heading">Get in touch</h2>
 					<p class="mt-2 text-muted">
 						Email{' '}
-						<a href={info.socialMedia.email} class="text-accent-text underline underline-offset-4">
+						<a
+							href={info.socialMedia.email}
+							aria-label={`Email ${email}`}
+							class="text-accent-text underline underline-offset-4"
+						>
 							{email}
 						</a>{' '}
 						or use the{' '}
-						<a href="/contact" class="text-accent-text underline underline-offset-4">
+						<a href="/contact" aria-label="contact form" class="text-accent-text underline underline-offset-4">
 							contact form
 						</a>
 						.
@@ -39,9 +44,12 @@ export default function Footer() {
 				</div>
 			</div>
 
-			<p class="mt-10 text-sm text-muted">
-				Developed by <span class="text-ink font-semibold">VonkProgramming</span>
-			</p>
+			<div class="mt-10 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+				<p>
+					Developed by <span class="text-ink font-semibold">VonkProgramming</span>
+				</p>
+				<FooterLinks />
+			</div>
 		</footer>
 	);
 }

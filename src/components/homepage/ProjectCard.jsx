@@ -15,7 +15,8 @@ export default function ProjectCard({
 	return (
 		<article class="group relative flex flex-col">
 			<div class="aspect-square overflow-hidden rounded-xl border border-line bg-surface">
-				<img src={thumbnail} class="size-full object-cover" loading="lazy" width="800" height="800" alt={title} />
+				{/* Decorative: the title right below names the project */}
+				<img src={thumbnail} class="size-full object-cover" loading="lazy" width="800" height="800" alt="" />
 			</div>
 
 			<div class="mt-4 flex items-start justify-between gap-3">

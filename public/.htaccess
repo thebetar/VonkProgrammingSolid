@@ -36,7 +36,7 @@ ServerSignature Off
             RewriteRule ^contact/.+$ /contact [L,R=301]
 
             # Blog posts get a pre-rendered copy of index.html with the post's own title,
-            # description and image (scripts/generate-blog-pages.mjs), so link previews on
+            # description, image and text (scripts/prerender-pages.mjs), so link previews on
             # LinkedIn, Slack and X show the post instead of the homepage. Posts without
             # a generated page fall through to the SPA fallback below.
             RewriteCond %{DOCUMENT_ROOT}/blog-pages/$1.html -f
@@ -44,9 +44,10 @@ ServerSignature Off
 
             # The other pages get the same treatment, so the raw HTML of /projects carries
             # /projects as its canonical URL instead of the homepage's (Google wants the
-            # canonical before and after JavaScript to match)
+            # canonical before and after JavaScript to match) and its own content.
+            # The homepage is index.html itself (DirectoryIndex), so / needs no rule.
             RewriteCond %{DOCUMENT_ROOT}/route-pages/$1.html -f
-            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume)/?$ /route-pages/$1.html [L]
+            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|now)/?$ /route-pages/$1.html [L]
 
             # 2. SERVE BROTLI (Priority)
             # Check if browser accepts br AND if the .br file exists on disk
@@ -81,7 +82,7 @@ ServerSignature Off
             # falls through to Apache's 404, which serves index.html via ErrorDocument
             # below: visitors see the app's not-found page and crawlers get a real 404
             # instead of a "soft 404". Keep this list in sync with the router.
-            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|resume-pdf)/?$ /index.html [L]
+            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|resume-pdf|now)/?$ /index.html [L]
       </IfModule>
 
       # ----------------------------------------------------------------------

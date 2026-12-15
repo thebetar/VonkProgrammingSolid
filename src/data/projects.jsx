@@ -9,6 +9,15 @@ export const projects = [
 		language: 'typescript',
 	},
 	{
+		title: 'Hive MCP Demo',
+		description: `
+				Hive MCP Demo shows how an AI agent can use a federated GraphQL API through the Model Context Protocol (MCP). It is a small web shop with products, reviews and orders subgraphs behind Hive Gateway, where every tool the agent can call is just a GraphQL operation with an @mcpTool directive. The agent logs in as you with OAuth, and the gateway checks the token and only passes your user id on to the subgraphs. I wrote it in TypeScript on Bun, and it runs with Docker Compose.
+			`,
+		thumbnail: '/assets/images/projects/hive-mcp-demo.webp',
+		githubUrl: 'https://github.com/thebetar/hive-mcp-demo',
+		language: 'typescript',
+	},
+	{
 		title: 'Turms Word Transcoder',
 		description: `
 				Turms Word Transcoder is a small word encoder and decoder that I wrote in Go to understand how word embeddings like Word2Vec work. A tiny neural network learns to predict the next word, and in doing so learns a set of numbers for every word, so that words used in the same way get similar numbers. It is trained on Homer's Iliad and Odyssey, where Achilles ends up closest to Priam, Agamemnon and Patroclus.
@@ -202,7 +211,7 @@ export const projects = [
 		description: `
 				AssistAI is a tool that I created that uses RAG to take context from the notes that exist in one's application. This will be the base of a note-taking app that I am working on that will integrate AI to quickly search your notes or create new notes based on quick scribbles from the user.
 			`,
-		thumbnail: '/assets/images/projects/assistai.png',
+		thumbnail: '/assets/images/projects/assistai.webp',
 		githubUrl: 'https://github.com/thebetar/AssistAI',
 		language: 'python',
 	},

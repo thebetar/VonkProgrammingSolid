@@ -1,12 +1,17 @@
-import { createEffect, createSignal, Show } from 'solid-js';
+import { createEffect, createSignal, onCleanup, Show } from 'solid-js';
 
 import Share from '@/components/blogs/Share';
-import Comment from '@/components/blogs/Comment';
-import TagList from '@/components/blogs/TagList';
-import BackLink from '@/components/general/BackLink';
-import BlogPostMeta from '@/components/blogs/BlogPostMeta';
-import CommentList from '@/components/blogs/CommentList';
+import BlogPostHeader from '@/components/blogs/BlogPostHeader';
 import BlogPostActions from '@/components/blogs/BlogPostActions';
+import CommentSection from '@/components/blogs/CommentSection';
+import PostNavigation from '@/components/blogs/PostNavigation';
+import ReadingProgress from '@/components/blogs/ReadingProgress';
+import RelatedPosts from '@/components/blogs/RelatedPosts';
+import TableOfContents from '@/components/blogs/TableOfContents';
+import TocDisclosure from '@/components/blogs/TocDisclosure';
+import { watchActiveHeading } from '@/utils/active-heading';
+import { collectHeadings, readingMinutes } from '@/utils/article-outline';
+import { scrollToElement } from '@/utils/scroll';
 
 // Each post's content is its own chunk, so a post only downloads its own text
 const contentLoaders = Object.fromEntries(
@@ -17,14 +22,31 @@ const contentLoaders = Object.fromEntries(
 );
 
 export default function BlogPost({ id, title, date, tags, keywords, link }) {
+	let contentElement;
 	const [content, setContent] = createSignal(null);
-	contentLoaders[link.split('/').pop()]?.().then(module => setContent(() => module.content));
-
+	const [minutes, setMinutes] = createSignal(null);
+	const [headings, setHeadings] = createSignal([]);
+	const [activeId, setActiveId] = createSignal(null);
 	const [viewCount, setViewCount] = createSignal(1);
 	const [comments, setComments] = createSignal([]);
-
 	const [showShare, setShowShare] = createSignal(false);
-	const [showComment, setShowComment] = createSignal(false);
+
+	contentLoaders[link.split('/').pop()]?.().then(module => setContent(() => module.content));
+
+	// Effects run after the content is in the page, so it can be measured
+	createEffect(() => {
+		if (!content()) return;
+		setMinutes(readingMinutes(contentElement));
+		setHeadings(collectHeadings(contentElement));
+	});
+
+	createEffect(() => {
+		const stop = watchActiveHeading(
+			headings().map(heading => heading.id),
+			setActiveId,
+		);
+		onCleanup(stop);
+	});
 
 	async function fetchBlogStats() {
 		try {
@@ -32,7 +54,6 @@ export default function BlogPost({ id, title, date, tags, keywords, link }) {
 			const data = await response.json();
 
 			if (!data.blog || !data.comments) {
-				console.error('Invalid response from blog.php:', data);
 				setViewCount(1);
 				return;
 			}
@@ -42,8 +63,8 @@ export default function BlogPost({ id, title, date, tags, keywords, link }) {
 			// Newest comments first
 			const sorted = [...data.comments].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 			setComments(sorted);
-		} catch (error) {
-			console.error(error);
+		} catch {
+			// Views and comments are optional, the post still renders without them
 		}
 	}
 
@@ -54,43 +75,44 @@ export default function BlogPost({ id, title, date, tags, keywords, link }) {
 		fetchBlogStats();
 	});
 
-	async function closeComment() {
-		await fetchBlogStats();
-		setShowComment(false);
+	function goToComments() {
+		scrollToElement(document.getElementById('post-comments'));
+		document.getElementById('comment-name')?.focus({ preventScroll: true });
 	}
 
 	return (
-		<>
+		<div class="blog-page xl:grid xl:grid-cols-[minmax(0,44rem)_15rem] xl:justify-center xl:gap-x-16">
+			<ReadingProgress />
 			{showShare() && <Share handleClose={() => setShowShare(false)} />}
-			<div id="blog_id" class="hidden">
-				{id}
-			</div>
 
-			<header class="max-w-[44rem] mx-auto pt-6 md:pt-12">
-				<BackLink href="/blogs" label="See all blogs" emoji="📚" />
-				<h1 class="mt-5 font-bold tracking-tight text-heading text-4xl md:text-5xl leading-[1.1]">{title}</h1>
-				<BlogPostMeta
+			<article class="min-w-0">
+				<BlogPostHeader
+					title={title}
 					date={date}
+					tags={tags}
+					minutes={minutes}
 					viewCount={viewCount}
 					commentCount={() => comments().length}
 					handleShare={() => setShowShare(true)}
+					handleComments={goToComments}
 				/>
-				<div class="mt-3">
-					<TagList tags={tags} />
+				<TocDisclosure headings={headings} activeId={activeId} />
+				<div
+					ref={contentElement}
+					class="blog-post max-w-[44rem] mx-auto mt-8 md:mt-10"
+					classList={{ 'min-h-screen': !content() }}
+				>
+					<Show when={content()}>{content()()}</Show>
 				</div>
-			</header>
+			</article>
+			<aside class="hidden xl:block xl:col-start-2 xl:row-start-1 pt-10 md:pt-16">
+				<TableOfContents headings={headings} activeId={activeId} sticky />
+			</aside>
 
-			<div class="blog-post max-w-[44rem] mx-auto mt-10" classList={{ 'min-h-screen': !content() }}>
-				<Show when={content()}>{content()()}</Show>
-			</div>
-
-			<Show
-				when={showComment()}
-				fallback={<BlogPostActions handleShare={() => setShowShare(true)} handleComment={() => setShowComment(true)} />}
-			>
-				<Comment blogId={id} handleClose={closeComment} />
-			</Show>
-			<CommentList comments={comments} />
-		</>
+			<BlogPostActions handleShare={() => setShowShare(true)} handleComment={goToComments} />
+			<CommentSection blogId={id} comments={comments} handleSubmitted={fetchBlogStats} />
+			<RelatedPosts current={{ link, tags, keywords }} />
+			<PostNavigation link={link} />
+		</div>
 	);
 }

@@ -94,7 +94,7 @@ export const blogs = [
 	},
 	{
 		id: 32,
-		title: 'Vibe Coding Needs a Vibe Check ⚗️',
+		title: 'Vibe Coding Needs a Vibe Check 🎯',
 		description: `
 			Writing unit tests for all your code is not something every developer or company has the time or resources to do. However they can ensure that your code works as expected and prevent production issues. In this blog post I will discuss how using AI you can easily generate unit tests for your codebase and increase your test coverage with minimal effort.		`,
 		keywords: ['unit tests', 'testing', 'ai', 'chatgpt', 'development'],
