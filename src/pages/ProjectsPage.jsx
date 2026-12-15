@@ -1,10 +1,7 @@
-import { For } from 'solid-js';
-
-import { projects } from '@/data/projects';
 import Layout from '@/layouts/Layout';
 import SEO from '@/components/general/SEO';
-import ProjectCard from '@/components/homepage/ProjectCard';
 import PageHeader from '@/components/general/PageHeader';
+import AllProjects from '@/components/projects/AllProjects';
 
 export default function ProjectsPage() {
 	const template = (
@@ -27,9 +24,7 @@ export default function ProjectsPage() {
 				intro="Here are the projects that I have worked on in my free time, every project card has a link to the Github repository (if available) and a marker for which programming language was used."
 			/>
 
-			<div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-x-8 gap-y-14">
-				<For each={projects}>{project => <ProjectCard {...project} headingLevel="h2" />}</For>
-			</div>
+			<AllProjects />
 		</>
 	);
 
