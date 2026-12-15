@@ -1,9 +1,10 @@
 import { info } from '@/data/info';
 import HeroPhoto from '@/components/homepage/HeroPhoto';
 import HeroActions from '@/components/homepage/HeroActions';
+import EmployerLink from '@/components/general/EmployerLink';
 import { CodeSvg, LightBulbSvg } from '@/components/Icons';
 
-const { name, jobDescription1, jobDescription2, about } = info;
+const { name, jobDescription1, about } = info;
 
 // First name in the logo's magenta, last name in its blue
 const [firstName, ...lastNames] = name.split(' ');
@@ -26,7 +27,7 @@ export default function Hero() {
 					</span>
 					<span class="inline-flex items-center gap-2">
 						<LightBulbSvg width={22} height={22} />
-						{jobDescription2}
+						<EmployerLink />
 					</span>
 				</p>
 				<div class="mt-7 max-w-[62ch] text-muted leading-relaxed flex flex-col gap-4">{about}</div>

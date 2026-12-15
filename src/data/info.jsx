@@ -1,14 +1,27 @@
 const iconStyle = 'md:w-5 md:h-5 w-7 h-7';
 
+const employerUrl = 'https://www.labdigital.nl/';
+
 export const info = {
 	baseUrl: 'https://vonkprogramming.nl',
 	name: 'Lars Vonk',
 	jobDescription1: 'Full-Stack Engineer',
 	jobDescription2: 'Lab Digital',
+	employerUrl,
 	about: (
 		<>
 			<p>
-				I'm a full-stack engineer at Lab Digital with nearly a decade of{' '}
+				I'm a full-stack engineer at{' '}
+				<a
+					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
+					href={employerUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Visit Lab Digital's website"
+				>
+					Lab Digital
+				</a>{' '}
+				with nearly a decade of{' '}
 				<a
 					class="text-accent-text underline underline-offset-4 decoration-1 hover:decoration-2"
 					href="/experience"
