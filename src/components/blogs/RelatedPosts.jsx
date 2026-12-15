@@ -9,7 +9,7 @@ export default function RelatedPosts({ current }) {
 
 	return (
 		<Show when={related.length > 0}>
-			<section aria-labelledby="related-posts" class="mt-20 pt-12 border-t border-line xl:col-span-2">
+			<section aria-labelledby="related-posts" class="mt-16 pt-12 border-t border-line xl:col-span-2">
 				<h2 id="related-posts" class="font-bold tracking-tight text-heading text-2xl md:text-3xl">
 					Related posts
 				</h2>

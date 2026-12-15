@@ -6,7 +6,7 @@ export default function CommentSection({ blogId, comments, handleSubmitted }) {
 		<section
 			id="post-comments"
 			aria-labelledby="comments-title"
-			class="max-w-[44rem] mx-auto mt-16 scroll-mt-8 xl:col-start-1 xl:w-full"
+			class="max-w-[44rem] mx-auto mt-20 scroll-mt-8 xl:col-start-1 xl:w-full"
 		>
 			<h2 id="comments-title" class="font-bold tracking-tight text-heading text-2xl">
 				Comments <span class="text-muted font-semibold tabular-nums">({comments().length})</span>

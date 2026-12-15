@@ -109,10 +109,11 @@ export default function BlogPost({ id, title, date, tags, keywords, link }) {
 				<TableOfContents headings={headings} activeId={activeId} sticky />
 			</aside>
 
+			{/* What to do after reading comes first: react, read on, then the discussion */}
 			<BlogPostActions handleShare={() => setShowShare(true)} handleComment={goToComments} />
-			<CommentSection blogId={id} comments={comments} handleSubmitted={fetchBlogStats} />
 			<RelatedPosts current={{ link, tags, keywords }} />
 			<PostNavigation link={link} />
+			<CommentSection blogId={id} comments={comments} handleSubmitted={fetchBlogStats} />
 		</div>
 	);
 }
