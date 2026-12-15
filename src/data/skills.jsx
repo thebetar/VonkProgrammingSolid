@@ -11,9 +11,11 @@ export const SkillType = {
 	LANGUAGE: 'Spoken Language',
 };
 
+// keywords (optional): other names people search for on /skills, like JS or Postgres
 export const skills = [
 	{
 		title: 'JavaScript',
+		keywords: ['JS', 'ECMAScript'],
 		years: 9,
 		level: 5,
 		logo: '/assets/svg/skills/javascript.svg',
@@ -34,6 +36,7 @@ export const skills = [
 	},
 	{
 		title: 'TypeScript',
+		keywords: ['TS'],
 		years: 5,
 		level: 5,
 		logo: '/assets/svg/skills/typescript.svg',
@@ -104,6 +107,7 @@ export const skills = [
 	},
 	{
 		title: 'Go',
+		keywords: ['Golang'],
 		years: 2,
 		level: 3,
 		logo: '/assets/svg/skills/go.svg',
@@ -164,6 +168,7 @@ export const skills = [
 	},
 	{
 		title: 'React',
+		keywords: ['React.js', 'ReactJS'],
 		years: 6,
 		level: 5,
 		logo: '/assets/svg/skills/react.svg',
@@ -404,6 +409,7 @@ export const skills = [
 	},
 	{
 		title: 'PostgreSQL',
+		keywords: ['Postgres'],
 		years: 2,
 		level: 3,
 		logo: '/assets/svg/skills/postgres.svg',
@@ -554,6 +560,7 @@ export const skills = [
 	},
 	{
 		title: 'Gemini',
+		keywords: ['AI'],
 		years: 3,
 		level: 5,
 		logo: '/assets/svg/skills/gemini.svg',
@@ -654,6 +661,7 @@ export const skills = [
 	},
 	{
 		title: 'Claude Code',
+		keywords: ['AI'],
 		years: 2,
 		level: 4,
 		logo: '/assets/svg/skills/claude.svg',
@@ -694,6 +702,7 @@ export const skills = [
 	},
 	{
 		title: 'MCP',
+		keywords: ['Model Context Protocol', 'AI'],
 		years: 1,
 		level: 4,
 		logo: '/assets/svg/skills/mcp.svg',
@@ -784,6 +793,7 @@ export const skills = [
 	},
 	{
 		title: 'Langchain',
+		keywords: ['AI', 'LLM'],
 		years: 1,
 		level: 3,
 		logo: '/assets/svg/skills/langchain.svg',
@@ -804,6 +814,7 @@ export const skills = [
 	},
 	{
 		title: 'PyTorch',
+		keywords: ['Machine learning', 'ML', 'AI'],
 		years: 1,
 		level: 3,
 		logo: '/assets/svg/skills/pytorch.svg',
@@ -894,6 +905,7 @@ export const skills = [
 	},
 	{
 		title: 'Node.js',
+		keywords: ['Node', 'NodeJS'],
 		years: 5,
 		level: 5,
 		logo: '/assets/svg/skills/nodejs.svg',
