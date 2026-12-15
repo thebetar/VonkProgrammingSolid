@@ -277,3 +277,10 @@ export const DownloadSvg = props => (
 		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
 	</StrokeIcon>
 );
+
+export const RssSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+		<circle cx="5" cy="19" r="1" />
+	</StrokeIcon>
+);
