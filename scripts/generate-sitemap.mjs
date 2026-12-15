@@ -9,5 +9,6 @@ import { PUBLIC, importSrc } from './lib/load-src.mjs';
 import { buildSitemap } from './lib/sitemap.mjs';
 
 const { blogs } = await importSrc('data/blogs.jsx');
+const { now } = await importSrc('data/now.jsx');
 
-fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), buildSitemap(blogs));
+fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), buildSitemap(blogs, { nowUpdated: now.updated }));

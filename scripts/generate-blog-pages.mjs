@@ -38,6 +38,7 @@ const ROUTE_PAGES = [
     'EducationPage.jsx',
     'ContactPage.jsx',
     'ResumePage.jsx',
+    'NowPage.jsx',
 ];
 
 // Matches a string literal in single, double or backtick quotes (no escaped quotes).

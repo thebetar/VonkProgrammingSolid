@@ -46,7 +46,7 @@ ServerSignature Off
             # /projects as its canonical URL instead of the homepage's (Google wants the
             # canonical before and after JavaScript to match)
             RewriteCond %{DOCUMENT_ROOT}/route-pages/$1.html -f
-            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume)/?$ /route-pages/$1.html [L]
+            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|now)/?$ /route-pages/$1.html [L]
 
             # 2. SERVE BROTLI (Priority)
             # Check if browser accepts br AND if the .br file exists on disk
@@ -81,7 +81,7 @@ ServerSignature Off
             # falls through to Apache's 404, which serves index.html via ErrorDocument
             # below: visitors see the app's not-found page and crawlers get a real 404
             # instead of a "soft 404". Keep this list in sync with the router.
-            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|resume-pdf)/?$ /index.html [L]
+            RewriteRule ^(blogs|projects|skills|experience|education|contact|resume|resume-pdf|now)/?$ /index.html [L]
       </IfModule>
 
       # ----------------------------------------------------------------------
