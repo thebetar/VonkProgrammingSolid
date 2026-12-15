@@ -176,3 +176,18 @@ ROUTE_PAGES.forEach(({ file, body }) => {
 	writeCompressed(path.join(ROUTE_OUT_DIR, `${route.link.slice(1)}.html`), html);
 });
 console.log(`Pre-rendered ${ROUTE_PAGES.length} pages in ${relative(ROUTE_OUT_DIR)}`);
+
+// .htaccess rewrites /<page> to route-pages/<page>.html without checking that the file exists
+// (the host's DOCUMENT_ROOT is unreliable), so every page it lists must have been written above
+function checkHtaccessPages() {
+	const htaccess = fs.readFileSync(path.join(DIST_PATH, '.htaccess'), 'utf8');
+	const rule = htaccess.match(/RewriteRule \^\(([a-z|-]+)\)\/\?\$ \/route-pages\/\$1\.html/);
+	if (!rule) throw new Error('No route-pages rule found in .htaccess');
+
+	const missing = rule[1].split('|').filter(page => !fs.existsSync(path.join(ROUTE_OUT_DIR, `${page}.html`)));
+	if (missing.length > 0) {
+		throw new Error(`.htaccess rewrites to route-pages that were not generated: ${missing.join(', ')}`);
+	}
+}
+
+checkHtaccessPages();
