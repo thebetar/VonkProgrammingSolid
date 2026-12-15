@@ -2,15 +2,14 @@ import { For } from 'solid-js';
 import { useLocation } from '@solidjs/router';
 
 import { info } from '@/data/info';
+import { isActiveRoute } from '@/utils/active-route';
 
 const mobileRoutes = info.routes.filter(route => route.mobile);
 
 export default function PageNavigation() {
 	const location = useLocation();
 
-	function isActive(url) {
-		return url === '/' ? location.pathname === '/' : location.pathname.startsWith(url);
-	}
+	const isActive = url => isActiveRoute(location.pathname, url);
 
 	return (
 		<div class="md:hidden fixed left-0 bottom-0 w-screen bg-surface/95 backdrop-blur border-t border-line z-50 h-fit">
