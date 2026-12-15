@@ -1,5 +1,6 @@
 import { info } from '@/data/info';
 import ResumeContacts from '@/components/resume/ResumeContacts';
+import EmployerLink from '@/components/general/EmployerLink';
 import { CodeSvg, LightBulbSvg } from '@/components/Icons';
 
 // Same name treatment as the hero: first name in the logo's magenta, last name in its blue
@@ -19,7 +20,7 @@ export default function ResumeHeader() {
 					</span>
 					<span class="inline-flex items-center gap-1.5">
 						<LightBulbSvg width={16} height={16} />
-						{info.jobDescription2}
+						<EmployerLink />
 					</span>
 				</p>
 				<ResumeContacts />

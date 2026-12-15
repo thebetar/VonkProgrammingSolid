@@ -132,7 +132,7 @@ export const projects = [
 			`,
 		thumbnail: '/assets/images/projects/vonkserver-home-automation.webp',
 		liveUrl: '/blogs/iot-hobby',
-		language: 'c',
+		language: 'C',
 	},
 	{
 		title: 'ZenuNet',

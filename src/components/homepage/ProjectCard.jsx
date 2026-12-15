@@ -1,5 +1,6 @@
 import { Dynamic } from 'solid-js/web';
 
+import { languageKey, languageName } from '@/utils/project-languages';
 import ProjectLinks from '@/components/homepage/ProjectLinks';
 
 export default function ProjectCard({
@@ -12,6 +13,8 @@ export default function ProjectCard({
 	small = false,
 	headingLevel = 'h3',
 }) {
+	const languageLabel = language && languageName(languageKey(language));
+
 	return (
 		<article class="group relative flex flex-col">
 			<div class="aspect-square overflow-hidden rounded-xl border border-line bg-surface">
@@ -33,10 +36,10 @@ export default function ProjectCard({
 				</Dynamic>
 				{language && (
 					<img
-						src={`/assets/svg/skills/${language.toLowerCase()}.svg`}
+						src={`/assets/svg/skills/${languageKey(language)}.svg`}
 						class="size-7 shrink-0 p-1 rounded-md bg-white border border-line"
-						alt={language}
-						title={`Created using ${language}`}
+						alt={languageLabel}
+						title={`Created using ${languageLabel}`}
 					/>
 				)}
 			</div>
