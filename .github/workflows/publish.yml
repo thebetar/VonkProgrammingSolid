@@ -23,6 +23,8 @@ jobs:
         run: npm run generate-sitemap
       - name: 📄 Generate Static Content
         run: npm run generate-static-content
+      - name: 🧪 Test
+        run: npm test
       - name: 🔨 Build
         run: npm run build --production
       - name: 📝 Create config.php file
