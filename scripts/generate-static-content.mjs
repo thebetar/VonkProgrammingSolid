@@ -1,122 +1,53 @@
+// Writes the homepage's content (blogs, featured projects, experience, skills, education)
+// as plain HTML between the STATIC_CONTENT markers in index.html, below the hand-written
+// hero. It is what crawlers without JavaScript see on https://vonkprogramming.nl/; the
+// app empties #app and renders the real page. The other pages get the same treatment
+// from scripts/prerender-pages.mjs. CI runs this before the build; commit the result.
+//
+// Usage: node scripts/generate-static-content.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { ROOT, importSrc } from './lib/load-src.mjs';
+import { escapeHtml } from './lib/text.mjs';
+import { blogList, projectList, siteNav, timeline } from './lib/page-content.mjs';
 
-const SKILLS_PATH = path.join(__dirname, '../src/data/skills.jsx');
-const EXPERIENCE_PATH = path.join(__dirname, '../src/data/experience.jsx');
-const BLOGS_PATH = path.join(__dirname, '../src/data/blogs.jsx');
-const INDEX_HTML_PATH = path.join(__dirname, '../index.html');
+const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
+const START_MARKER = '<!-- STATIC_CONTENT_START -->';
+const END_MARKER = '<!-- STATIC_CONTENT_END -->';
 
-function stripLineComments(content) {
-    return content.replace(/^\s*\/\/.*$/gm, '');
+const { blogs } = await importSrc('data/blogs.jsx');
+const { projects } = await importSrc('data/featured-projects.jsx');
+const { experience } = await importSrc('data/experience.jsx');
+const { skills } = await importSrc('data/skills.jsx');
+const { education } = await importSrc('data/featured-education.jsx');
+const { formatDate } = await importSrc('utils/format-date.js');
+
+const skillList = `<ul>\n${skills.map(skill => `\t<li>${escapeHtml(skill.title)}</li>`).join('\n')}\n</ul>`;
+
+const html = [
+	START_MARKER,
+	'<div>',
+	siteNav(),
+	'<h2>Blog</h2>',
+	blogList(blogs, formatDate, 'h3'),
+	'<h2>Projects</h2>',
+	projectList(projects, 'h3'),
+	'<h2>Experience</h2>',
+	timeline(experience, 'h3'),
+	'<h2>Skills</h2>',
+	skillList,
+	'<h2>Education</h2>',
+	timeline(education, 'h3'),
+	'</div>',
+	END_MARKER,
+].join('\n');
+
+const indexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+const block = new RegExp(`${START_MARKER}[\\s\\S]*?${END_MARKER}`);
+
+if (!block.test(indexHtml)) {
+	throw new Error(`index.html has no ${START_MARKER} ... ${END_MARKER} block`);
 }
 
-function extractData(filePath, regex, groupIndex = 2) {
-    const content = stripLineComments(fs.readFileSync(filePath, 'utf8'));
-    const results = [];
-    let match;
-    while ((match = regex.exec(content)) !== null) {
-        results.push(match[groupIndex]);
-    }
-    return results;
-}
-
-// Matches a string literal in single, double or backtick quotes (no escaped quotes).
-const STRING_LITERAL = /(['"`])([\s\S]*?)\1/.source;
-
-function extractField(block, field) {
-    const match = block.match(new RegExp(`^\\s*${field}:\\s*${STRING_LITERAL}`, 'm'));
-    return match ? match[2].replace(/\s+/g, ' ').trim() : '';
-}
-
-// Each blog entry is parsed on its own so a missing or differently quoted field
-// can never shift titles, links and descriptions out of alignment.
-function extractBlogs() {
-    const content = stripLineComments(fs.readFileSync(BLOGS_PATH, 'utf8'));
-    const blocks = content.split(/^\s*id:\s*\d+,\s*$/m).slice(1);
-
-    return blocks.map(block => {
-        const blog = {
-            title: extractField(block, 'title'),
-            link: extractField(block, 'link'),
-            description: extractField(block, 'description'),
-        };
-
-        if (!blog.title || !blog.link) {
-            throw new Error(`Could not parse blog entry: ${block.slice(0, 120)}`);
-        }
-
-        return blog;
-    });
-}
-
-function generateStaticContent() {
-    // Skills
-    const skillTitles = extractData(SKILLS_PATH, /title:\s*(['"])(.*?)\1/g, 2);
-
-    // Experience
-    const experienceNames = extractData(EXPERIENCE_PATH, /name:\s*(['"])(.*?)\1/g, 2);
-    const experienceLinks = extractData(EXPERIENCE_PATH, /link:\s*(['"])(.*?)\1/g, 2);
-    // Descriptions are multiline template literals inside an array: description: [ `...` ]
-    const experienceDescriptions = extractData(EXPERIENCE_PATH, /description:\s*\[\s*`([\s\S]*?)`/g, 1);
-
-    // Blogs
-    const blogs = extractBlogs();
-
-    let html = '\n<!-- STATIC_CONTENT_START -->\n';
-    html += '<div>\n';
-
-    html += '<h5>Blogs</h5>\n';
-    html += '<ul>\n';
-    blogs.forEach(({ title, link, description }) => {
-        html += `\t<li><a href="${link}">${title}</a><p>${description}</p></li>\n`;
-    });
-    html += '</ul>\n';
-
-    html += '<h3>Skills</h3>\n';
-    html += '<ul>\n';
-    skillTitles.forEach(title => html += `\t<li>${title}</li>\n`);
-    html += '</ul>\n';
-
-    html += '<h4>Experience</h4>\n';
-    html += '<ul>\n';
-    experienceNames.forEach((name, index) => {
-        const description = experienceDescriptions[index]
-            ? experienceDescriptions[index].replace(/\s+/g, ' ').trim()
-            : '';
-        const link = experienceLinks[index];
-        html += `\t<li><a href="${link}">${name}</a><p>${description}</p></li>\n`;
-    });
-    html += '</ul>\n';
-
-    html += '</div>\n';
-    html += '<!-- STATIC_CONTENT_END -->\n';
-
-    let indexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-
-    const startMarker = '<!-- STATIC_CONTENT_START -->';
-    const endMarker = '<!-- STATIC_CONTENT_END -->';
-    const regex = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
-
-    if (regex.test(indexHtml)) {
-        indexHtml = indexHtml.replace(regex, html.trim());
-    } else {
-        if (indexHtml.includes('</section>')) {
-            indexHtml = indexHtml.replace('</section>', '</section>' + html);
-        } else if (indexHtml.includes('</div>')) {
-            const appDivRegex = /(<div id="app">[\s\S]*?)(<\/div>)/;
-            if (appDivRegex.test(indexHtml)) {
-                indexHtml = indexHtml.replace(appDivRegex, `$1${html}$2`);
-            } else {
-                indexHtml = indexHtml.replace('</body>', html + '</body>');
-            }
-        }
-    }
-
-    fs.writeFileSync(INDEX_HTML_PATH, indexHtml, 'utf8');
-}
-
-generateStaticContent();
+fs.writeFileSync(INDEX_HTML_PATH, indexHtml.replace(block, () => html), 'utf8');
