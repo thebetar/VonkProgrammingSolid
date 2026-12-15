@@ -1,29 +1,40 @@
-// Client-side search for /blogs. Pure functions, so tests/blog-search.test.mjs can run them in Node.
+// Client-side search for /blogs, with Fuse.js for fuzzy matching so typos ("kuberntes",
+// "agnetic") still find the post. Pure functions, so tests/blog-search.test.mjs can run them in Node.
+// The basic build: no extended search or logical queries, which this search does not use
+import Fuse from 'fuse.js/basic';
 
-// Lower case without accents, so "naive" also finds "naïve"
-export function normalise(text) {
-	return String(text || '')
-		.normalize('NFKD')
-		.replace(/[̀-ͯ]/g, '')
-		.toLowerCase();
+const FUSE_OPTIONS = {
+	// A hit in the title counts most, then the keywords, then the description
+	keys: [
+		{ name: 'title', weight: 3 },
+		{ name: 'keywords', weight: 2 },
+		{ name: 'description', weight: 1 },
+	],
+	threshold: 0.3,
+	// Descriptions are long: a match near the end counts as much as one at the start
+	ignoreLocation: true,
+	ignoreDiacritics: true,
+	minMatchCharLength: 2,
+	useExtendedSearch: false,
+};
+
+// One index per list of posts, built on the first search instead of on every keystroke
+const indexes = new WeakMap();
+
+function indexFor(blogs) {
+	if (!indexes.has(blogs)) {
+		indexes.set(blogs, new Fuse(blogs, FUSE_OPTIONS));
+	}
+	return indexes.get(blogs);
 }
 
-function searchableText(blog) {
-	return normalise([blog.title, blog.description, ...(blog.keywords || [])].join(' '));
-}
-
-// Every word of the query has to appear in the title, description or keywords, and the post
-// must have the selected tag (if any). An empty query and no tag return every post.
+// With a query the posts come in order of relevance, without one in their own order (newest
+// first). The selected tag (if any) filters either list. An empty query and no tag return every post.
 export function filterBlogs(blogs, { query = '', tag = null } = {}) {
-	const words = normalise(query).split(/\s+/).filter(Boolean);
+	const search = query.trim();
+	const matches = search ? indexFor(blogs).search(search).map(result => result.item) : blogs;
 
-	return blogs.filter(blog => {
-		if (tag && !blog.tags.includes(tag)) return false;
-		if (words.length === 0) return true;
-
-		const text = searchableText(blog);
-		return words.every(word => text.includes(word));
-	});
+	return tag ? matches.filter(blog => blog.tags.includes(tag)) : matches;
 }
 
 // The tags that at least one post uses, alphabetically

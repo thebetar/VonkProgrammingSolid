@@ -16,6 +16,9 @@ SEO) are in [`agents.md`](agents.md).
 - Vite 6 with terser and gzip/brotli pre-compression
 - PHP 8.2 with MySQL (PDO) for the API in `public/scripts/`, Apache with `public/.htaccess`
 - ESLint 10 with `eslint-plugin-solid`, tests with Node's built-in `node:test`
+- Fuse.js for the fuzzy blog search on /blogs, so typos such as "kuberntes" still find the post. It is imported from
+  `fuse.js/basic` (extended search is not used) in `src/utils/blog-search.js` and only ships in the lazy /blogs chunk
+  (about 7.6 kB gzipped)
 
 ## Commands
 
