@@ -5,12 +5,13 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "build": "vite build && node scripts/generate-blog-pages.mjs",
+    "build": "vite build && node scripts/generate-feed.mjs && node scripts/prerender-pages.mjs",
     "serve": "vite preview",
     "lint": "eslint .",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
+    "generate-feed": "node scripts/generate-feed.mjs",
     "generate-static-content": "node scripts/generate-static-content.mjs",
-    "generate-blog-pages": "node scripts/generate-blog-pages.mjs"
+    "prerender": "node scripts/prerender-pages.mjs"
   },
   "license": "MIT",
   "devDependencies": {
@@ -32,6 +33,7 @@
   "dependencies": {
     "@solidjs/meta": "^0.29.4",
     "@solidjs/router": "^1.0.3",
+    "fuse.js": "^7.5.0",
     "solid-js": "^1.9.7"
   },
   "overrides": {

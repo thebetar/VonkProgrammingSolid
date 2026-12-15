@@ -43,6 +43,8 @@ export const content = () => (
         class="max-w-md"
         width="1536"
         height="1024"
+        loading="lazy"
+        decoding="async"
       />
     </div>
 
@@ -183,6 +185,7 @@ export const content = () => (
       autoplay
       muted
       loop
+      controls
       playsinline
     />
 

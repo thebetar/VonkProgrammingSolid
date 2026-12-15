@@ -49,6 +49,8 @@ export const content = () => (
         alt="Network diagram"
         width="931"
         height="595"
+        loading="lazy"
+        decoding="async"
       />
     </p>
 

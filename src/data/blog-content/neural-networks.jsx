@@ -204,10 +204,12 @@ export const content = () => (
     </ul>
     <p>
       <img
-        src="/assets/images/blogs/neural-networks/simple_neural_network.jpg"
+        src="/assets/images/blogs/neural-networks/simple_neural_network.webp"
         alt="Simple Neural Network"
         width="791"
         height="388"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <h2 id="-what-can-be-done-">

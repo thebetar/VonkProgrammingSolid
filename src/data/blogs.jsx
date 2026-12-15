@@ -191,7 +191,7 @@ export const blogs = [
     keywords: ["math", "matrix", "linear algebra"],
     date: "2025-07-11",
     link: "/blogs/matrices",
-    image: "/assets/images/blogs/matrices/linear-transform.png",
+    image: "/assets/images/blogs/matrices/linear-transform.webp",
   },
   {
     id: 26,
@@ -261,7 +261,7 @@ export const blogs = [
     ],
     date: "2025-02-28",
     link: "/blogs/neural-networks",
-    image: "/assets/images/blogs/neural-networks/simple_neural_network.jpg",
+    image: "/assets/images/blogs/neural-networks/simple_neural_network.webp",
   },
   {
     id: 22,

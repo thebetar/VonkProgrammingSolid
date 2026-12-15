@@ -49,6 +49,7 @@ export default function Subscribe({ handleClose }) {
 				<span class="sr-only">Email address</span>
 				<input
 					id="subscribe-email"
+					aria-label="Email address"
 					type="email"
 					placeholder="Enter your email"
 					class={fieldClass}
@@ -56,9 +57,13 @@ export default function Subscribe({ handleClose }) {
 					onInput={e => setEmail(e.currentTarget.value)}
 				/>
 			</label>
-			{error() && <p class="mt-2 text-sm text-accent-text">{error()}</p>}
+			{error() && (
+				<p role="alert" class="mt-2 text-sm text-accent-text">
+					{error()}
+				</p>
+			)}
 
-			<button id="subscribe-button" class={`${primaryButton} w-full mt-4`} onClick={subscribe}>
+			<button id="subscribe-button" class={`${primaryButton} w-full mt-4`} onClick={subscribe} aria-label="Subscribe">
 				Subscribe
 			</button>
 		</Modal>

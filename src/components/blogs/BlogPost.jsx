@@ -6,6 +6,7 @@ import TagList from '@/components/blogs/TagList';
 import BackLink from '@/components/general/BackLink';
 import BlogPostMeta from '@/components/blogs/BlogPostMeta';
 import CommentList from '@/components/blogs/CommentList';
+import RelatedPosts from '@/components/blogs/RelatedPosts';
 import BlogPostActions from '@/components/blogs/BlogPostActions';
 
 // Each post's content is its own chunk, so a post only downloads its own text
@@ -91,6 +92,7 @@ export default function BlogPost({ id, title, date, tags, keywords, link }) {
 				<Comment blogId={id} handleClose={closeComment} />
 			</Show>
 			<CommentList comments={comments} />
+			<RelatedPosts current={{ link, tags, keywords }} />
 		</>
 	);
 }

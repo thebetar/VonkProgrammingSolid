@@ -55,6 +55,10 @@ const routes = [
 		component: lazy(() => import('./pages/ProjectsPage')),
 	},
 	{
+		path: '/now',
+		component: lazy(() => import('./pages/NowPage')),
+	},
+	{
 		path: '/contact',
 		component: lazy(() => import('./pages/ContactPage')),
 	},

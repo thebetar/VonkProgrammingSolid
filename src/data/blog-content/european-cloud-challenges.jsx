@@ -29,6 +29,8 @@ export const content = () => (
         alt="Dutch NOS article about European Cloud"
         width="947"
         height="826"
+        loading="lazy"
+        decoding="async"
       />
     </p>
 

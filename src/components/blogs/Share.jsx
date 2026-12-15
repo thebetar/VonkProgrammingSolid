@@ -31,15 +31,15 @@ export default function Share({ handleClose }) {
 			</p>
 
 			<div class="mt-6 grid gap-2">
-				<button id="share-linkedin-button" class={secondaryButton} onClick={shareLinkedin}>
+				<button id="share-linkedin-button" class={secondaryButton} onClick={shareLinkedin} aria-label="Share on LinkedIn">
 					<LinkedInSvg width={16} height={16} />
 					LinkedIn
 				</button>
-				<button id="share-facebook-button" class={secondaryButton} onClick={shareFacebook}>
+				<button id="share-facebook-button" class={secondaryButton} onClick={shareFacebook} aria-label="Share on Facebook">
 					<FacebookSvg width={16} height={16} />
 					Facebook
 				</button>
-				<button id="share-url-button" class={secondaryButton} onClick={shareUrl}>
+				<button id="share-url-button" class={secondaryButton} onClick={shareUrl} aria-label={copyLabel()}>
 					<LinkSvg width={16} height={16} />
 					{copyLabel()}
 				</button>

@@ -6,7 +6,9 @@ const Divider = () => <span aria-hidden="true">|</span>;
 const Emoji = ({ children }) => <span aria-hidden="true">{children}</span>;
 
 function scrollToComments() {
-	document.querySelector('div#comments').scrollIntoView({ behavior: 'smooth', block: 'start' });
+	// The CSS reduced-motion rule does not cover scrolling started from JavaScript
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.querySelector('div#comments').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
 export default function BlogPostMeta({ date, viewCount, commentCount, handleShare }) {

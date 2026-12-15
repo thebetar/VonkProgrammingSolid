@@ -53,6 +53,8 @@ export const content = () => (
         alt="Uptime Kuma monitoring dashboard"
         width="1024"
         height="641"
+        loading="lazy"
+        decoding="async"
       />
     </p>
     <blockquote>
