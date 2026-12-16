@@ -15,8 +15,9 @@
         
         global $conn;
 
-        // Check if blog already exists
-        $checkStmt = $conn->prepare("SELECT * FROM Blogs WHERE id = :blog_id");
+        // If an id ever appears more than once, use the same row as the blog list:
+        // the one with a title and the most views
+        $checkStmt = $conn->prepare("SELECT * FROM Blogs WHERE id = :blog_id ORDER BY title = '' ASC, views DESC LIMIT 1");
         $checkStmt->bindParam(':blog_id', $blog_id);
         $checkStmt->execute();
         $blog = $checkStmt->fetch(PDO::FETCH_ASSOC);
@@ -79,13 +80,20 @@
             if (
                 $blog_id == 0
             ) {
-                // Return all blogs (id, views and created_at)
-                $stmt = $conn->prepare("SELECT id, title, short_description, link, views, created_at FROM Blogs");
+                // Return all blogs (id, views and created_at), one row per id. If an id
+                // appears more than once, keep the row with a title and the most views, the
+                // same row get_blog_by_id returns, so the list and the blog page agree.
+                $stmt = $conn->prepare("SELECT id, title, short_description, link, views, created_at FROM Blogs ORDER BY id ASC, title = '' ASC, views DESC");
                 $stmt->execute();
-                $blogs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                // Return all blogs
-                echo json_encode($blogs);
+                $blogs = [];
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    if (!isset($blogs[$row['id']])) {
+                        $blogs[$row['id']] = $row;
+                    }
+                }
+
+                echo json_encode(array_values($blogs));
                 return;
             }
 
