@@ -328,3 +328,20 @@ export const SendSvg = props => (
 		<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
 	</StrokeIcon>
 );
+
+export const TerminalSvg = props => (
+	<svg
+		viewBox="0 0 24 24"
+		width={props.width || '24px'}
+		height={props.height || '24px'}
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<polyline points="4 17 10 11 4 5" />
+		<line x1="12" y1="19" x2="20" y2="19" />
+	</svg>
+);
