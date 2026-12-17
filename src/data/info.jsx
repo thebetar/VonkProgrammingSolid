@@ -4,6 +4,7 @@ const employerUrl = 'https://www.labdigital.nl/';
 
 export const info = {
 	baseUrl: 'https://vonkprogramming.nl',
+	vonkOsUrl: 'https://os.vonkprogramming.nl',
 	name: 'Lars Vonk',
 	jobDescription1: 'Full-Stack Engineer',
 	jobDescription2: 'Lab Digital',

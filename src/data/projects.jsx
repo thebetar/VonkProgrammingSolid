@@ -252,6 +252,7 @@ export const projects = [
 			`,
 		thumbnail: '/assets/images/projects/vonk-os.webp',
 		githubUrl: 'https://github.com/thebetar/VonkOSSolid',
+		liveUrl: 'https://os.vonkprogramming.nl',
 		language: 'typescript',
 	},
 	{
