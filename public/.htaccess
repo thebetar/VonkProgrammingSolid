@@ -26,7 +26,14 @@ ServerSignature Off
       # ----------------------------------------------------------------------
       <IfModule mod_rewrite.c>
             RewriteEngine On
-            
+
+            # 0. Force HTTPS. The site sits behind Cloudflare, which sets CF-Visitor to the
+            # scheme the visitor used. Checked instead of %{HTTPS} so the rule keeps working
+            # (and cannot loop) if Cloudflare ever talks to this server over plain HTTP.
+            # Without Cloudflare (no header) nothing happens.
+            RewriteCond %{HTTP:CF-Visitor} \"scheme\":\"http\"
+            RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
             # 1. Rewrite www to non-www
             RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
             RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
