@@ -20,7 +20,7 @@ export const projects = [
 	{
 		title: 'steno-bot',
 		description: `
-				steno-bot is a Telegram bot that runs on a Raspberry Pi. Send it a voice message, audio file or video note in English, Dutch or Polish, and it transcribes the audio on the Pi with whisper.cpp, writes a summary with Claude and replies with both, and can also email them. Only Telegram users on an allow list can use it, and recordings wait in a queue so the Pi handles one at a time. I wrote it in TypeScript for Node.js.
+				steno-bot is a Telegram bot that transcribes and summarises voice messages. It runs in Docker, so anywhere from a Raspberry Pi to a laptop or server. Send it a voice message, audio file or video note in English, Dutch or Polish, and it transcribes the audio locally with whisper.cpp, writes a summary with Claude and replies with both, and can also email them. Only Telegram users on an allow list can use it, and recordings wait in a queue so it handles one at a time. I wrote it in TypeScript for Node.js.
 			`,
 		thumbnail: '/assets/images/projects/steno-bot.webp',
 		githubUrl: 'https://github.com/thebetar/steno-bot',

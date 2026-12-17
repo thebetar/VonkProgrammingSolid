@@ -18,30 +18,22 @@ export const projects = [
 		language: 'typescript',
 	},
 	{
-		title: 'Turms Word Transcoder',
+		title: 'steno-bot',
 		description: `
-				Turms Word Transcoder is a small word encoder and decoder that I wrote in Go to understand how word embeddings like Word2Vec work. A tiny neural network learns to predict the next word, and in doing so learns a set of numbers for every word, so that words used in the same way get similar numbers. It is trained on Homer's Iliad and Odyssey, where Achilles ends up closest to Priam, Agamemnon and Patroclus.
+				steno-bot is a Telegram bot that transcribes and summarises voice messages. It runs in Docker, so anywhere from a Raspberry Pi to a laptop or server. Send it a voice message, audio file or video note in English, Dutch or Polish, and it transcribes the audio locally with whisper.cpp, writes a summary with Claude and replies with both, and can also email them. Only Telegram users on an allow list can use it, and recordings wait in a queue so it handles one at a time. I wrote it in TypeScript for Node.js.
 			`,
-		thumbnail: '/assets/images/projects/turms-word-transcoder.webp',
-		githubUrl: 'https://github.com/thebetar/turms-word-transcoder',
+		thumbnail: '/assets/images/projects/steno-bot.webp',
+		githubUrl: 'https://github.com/thebetar/steno-bot',
+		language: 'typescript',
+	},
+	{
+		title: 'vonk-utils',
+		description: `
+				vonk-utils is a collection of small projects for exploring how specific concepts work, like compression, hashing, messaging and databases. Each project has its own repository and is included as a git submodule, from Turms Word Transcoder and Janus Zip to VonkHash and VonkDB. Most of them are written in Go, C or C++, and I wrote about the idea behind it in my blog Opening the Black Box.
+			`,
+		thumbnail: '/assets/images/projects/vonk-utils.webp',
+		githubUrl: 'https://github.com/thebetar/vonk-utils',
+		liveUrl: '/blogs/opening-the-black-box',
 		language: 'go',
-	},
-	{
-		title: 'Nabu',
-		description: `
-				Nabu is a small CLI for sending messages to other devices on your local network. It scans the networks you choose for other peers every minute and lets you chat with them directly, without a central server or internet connection. It is written in TypeScript and runs on Bun without any runtime dependencies.
-			`,
-		thumbnail: '/assets/images/projects/nabu-local-messaging.webp',
-		githubUrl: 'https://github.com/thebetar/nabu-local-messaging',
-		language: 'typescript',
-	},
-	{
-		title: 'Abeona Proxy',
-		description: `
-				Abeona Proxy is a reverse proxy with load balancing that I wrote in TypeScript to understand how tools like Nginx route traffic. Routes are configured in JSON and can spread requests over multiple services using round robin, weighted round robin or IP hash strategies.
-			`,
-		thumbnail: '/assets/images/projects/abeona-proxy.webp',
-		githubUrl: 'https://github.com/thebetar/abeona-proxy',
-		language: 'typescript',
 	},
 ];
