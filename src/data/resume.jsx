@@ -470,7 +470,7 @@ export const resumeProjects = {
 			link: projectLinks.steno,
 			linkLabel: 'github.com/thebetar/steno-bot',
 			description:
-				'Telegram bot on a Raspberry Pi that transcribes voice messages with whisper.cpp and summarises them with Claude.',
+				'Telegram bot that transcribes voice messages with whisper.cpp and summarises them with Claude. Runs in Docker on a Pi, laptop or server.',
 		},
 		{
 			name: 'hive-mcp-demo',
@@ -504,7 +504,7 @@ export const resumeProjects = {
 			link: projectLinks.steno,
 			linkLabel: 'github.com/thebetar/steno-bot',
 			description:
-				'Telegram-bot op een Raspberry Pi die spraakberichten transcribeert met whisper.cpp en samenvat met Claude.',
+				'Telegram-bot die spraakberichten transcribeert met whisper.cpp en samenvat met Claude. Draait in Docker op een Pi, laptop of server.',
 		},
 		{
 			name: 'hive-mcp-demo',
