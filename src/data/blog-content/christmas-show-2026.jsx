@@ -18,9 +18,10 @@ export const content = () => (
         IoT as a hobby
       </a>
       ), and every year around Christmas I take the time for a small project
-      with them. Last Christmas this was a{" "}
+      with them. In prior years I played around with buzzers and tried to make
+      them play a Christmas song, and last Christmas I soldered a{" "}
       <a href="https://github.com/thebetar/ArduinoChristmas" target="_blank">
-        Christmas tree
+        Christmas tree PCB
       </a>{" "}
       with blinking lights that played a random Christmas song every hour.
       This year I built a Christmas show on an Arduino Uno: six LEDs that
@@ -30,8 +31,9 @@ export const content = () => (
     </p>
     <p>
       But the show itself is not what made this year special. This time I
-      built it together with Claude, and that made the whole thing super easy
-      and a lot of fun.
+      wanted to try how well Claude works for this kind of project, so we
+      built it together, and that made the whole thing super easy and a lot of
+      fun.
     </p>
 
     <h2 id="how-i-built-it-this-year">How I built it this year</h2>
@@ -83,15 +85,47 @@ export const content = () => (
       then on it wrote all the code.
     </p>
     <p>
+      Normally I first have to dive into the Arduino documentation again, as
+      this is something I only do for a couple of weekend hours every year.
+      Now I could focus on the features I actually wanted.
+    </p>
+    <p>
       This made building the show feel more like having a conversation than
       programming. The creative part, imagining what I wanted the show to do,
       was still mine, and the agent turned it into code. The first version played &quot;Jingle Bells&quot; with
       some light effects and messages. Then I just came up with new ideas:
       three more songs, more messages and lights that follow the notes of the
       music. The agent wrote and uploaded the code, I listened and looked,
-      and came up with the next idea. The results were quite good, and the
-      next step is a 3D printed case for it, for which Claude also made the
-      3D model.
+      and came up with the next idea. The results were quite good.
+    </p>
+
+    <h2 id="a-gift-box-for-the-show">A gift box for the show</h2>
+    <p>
+      With the show working, I also wanted something nice to store it in. So I
+      asked Claude to design a gift box in Christmas style, and it was very
+      successful in this too. It made a 3D model of a green box with a red
+      ribbon and a bow, golden snowflakes on top and &quot;Merry
+      Christmas&quot; on the side, with openings for the lights, the beepers
+      and the screen, ready to be printed with a 3D printer.
+    </p>
+
+    <p>
+      <img
+        src="/assets/images/blogs/christmas-show/gift-box.webp"
+        alt="3D render of a green gift box with a red ribbon and bow, golden snowflakes, the text Merry Christmas on the side and openings for the lights, beepers and screen"
+        width="862"
+        height="606"
+        loading="lazy"
+        decoding="async"
+      />
+    </p>
+    <blockquote>
+      <p>The 3D render of the gift box that Claude designed</p>
+    </blockquote>
+
+    <p>
+      I have already printed the box, and the next step is to put the
+      electronics in it.
     </p>
 
     <h2 id="learning-by-asking-questions">Learning by asking questions</h2>
