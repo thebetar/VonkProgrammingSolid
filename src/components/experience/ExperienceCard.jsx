@@ -1,6 +1,7 @@
 import { For } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 
+import { formatDateRange } from '@/utils/date-range';
 import SkillChips from '@/components/experience/SkillChips';
 
 const hostname = url => new URL(url).hostname.replace(/^www\./, '');
@@ -20,9 +21,7 @@ export default function ExperienceCard({ small = false, item, headingLevel = 'h3
 				<Dynamic component={headingLevel} class="font-bold tracking-tight text-2xl text-ink">
 					{item.name}
 				</Dynamic>
-				<p class="text-sm text-muted tabular-nums">
-					{item.startDate} – {item.endDate}
-				</p>
+				<p class="text-sm text-muted tabular-nums">{formatDateRange(item)}</p>
 			</div>
 			<p class="mt-1 text-sm text-accent-text">{item.location}</p>
 
