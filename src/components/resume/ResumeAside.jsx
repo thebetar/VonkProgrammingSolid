@@ -9,7 +9,7 @@ export default function ResumeAside({ language, mode }) {
 	const isExtended = () => mode() === 'extended';
 
 	return (
-		<aside class="min-w-0 flex flex-col gap-4 pl-5 border-l border-line">
+		<aside class="min-w-0 flex flex-col gap-3.5 pl-5 border-l border-line">
 			<ResumeSkills language={language} />
 			<ResumeEducation language={language} isExtended={isExtended} />
 			<ResumeFacts language={language} label="certifications" data={resumeCertifications} detail="year" />
