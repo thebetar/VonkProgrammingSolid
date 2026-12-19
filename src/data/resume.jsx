@@ -426,14 +426,12 @@ export const resumeCertifications = {
 		{ name: 'Apollo Graph Developer - Professional', year: '2026' },
 		{ name: 'AWS Certified Developer - Associate', year: '2026' },
 		{ name: 'Certified Scrum Master', year: '2022' },
-		{ name: 'AWS Cloud Practitioner', year: '2021' },
 		{ name: 'Cambridge English: C1', year: '2016' },
 	],
 	nl: [
 		{ name: 'Apollo Graph Developer - Professional', year: '2026' },
 		{ name: 'AWS Certified Developer - Associate', year: '2026' },
 		{ name: 'Gecertificeerd Scrum Master', year: '2022' },
-		{ name: 'AWS Cloud Practitioner', year: '2021' },
 		{ name: 'Cambridge English: C1', year: '2016' },
 	],
 };
