@@ -2,7 +2,10 @@
 // homepage fallback in index.html). Crawlers and link preview bots that do not run
 // JavaScript read this; the app throws it away (`root.innerHTML = ''` in src/index.jsx)
 // and renders the real page, so it only has to be correct, not pretty.
+import { importSrc } from './load-src.mjs';
 import { cleanText, escapeHtml } from './text.mjs';
+
+const { formatDateRange } = await importSrc('utils/date-range.js');
 
 const NAV = [
 	['/', 'Home'],
@@ -46,7 +49,7 @@ export function projectList(projects, h = 'h2') {
 // Experience and education entries share one shape (name, title?, dates, location, description[], link?)
 export function timeline(items, h = 'h2') {
 	return list(items, item => {
-		const meta = [item.title, `${item.startDate} – ${item.endDate}`, item.location].filter(Boolean).map(e).join(' | ');
+		const meta = [item.title, formatDateRange(item), item.location].filter(Boolean).map(e).join(' | ');
 		const description = item.description.map(line => `<p>${e(line)}</p>`).join('');
 		const website = item.link ? `<p>${link(item.link, hostname(item.link))}</p>` : '';
 		return `<${h}>${e(item.name)}</${h}><p>${meta}</p>${description}${website}`;

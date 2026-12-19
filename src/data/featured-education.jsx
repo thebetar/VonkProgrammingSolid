@@ -21,6 +21,13 @@ export const education = [
 		],
 	},
 	{
+		name: 'Graph Developer - Professional',
+		location: 'Online',
+		startDate: 'Dec 2026',
+		endDate: 'Dec 2026',
+		description: ['Apollo Graph Developer - Professional certification.', 'Issued by Apollo.'],
+	},
+	{
 		name: 'AWS Certified Developer - Associate',
 		location: 'Online',
 		startDate: 'Sep 2026',
