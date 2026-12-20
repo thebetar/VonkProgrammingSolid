@@ -3,21 +3,21 @@ export const content = () => (
     <p>
       <img
         src="/assets/images/blogs/learning-languages/workflow.webp"
-        alt="My language learning workflow: a one hour lesson, recorded, transcribed locally with Whisper, summarised by Claude and turned into a quiz in a Claude artifact, after which the cycle repeats with the next lesson"
+        alt="My language learning workflow: a one hour lesson, recorded, transcribed locally with Whisper and summarised by Claude, after which I practise with a quiz in a Claude artifact and ask Claude questions, before the next lesson"
         width="1600"
         height="560"
         fetchpriority="high"
       />
     </p>
 
-    <h2 id="one-hour-a-week">One hour a week is not much</h2>
+    <h2 id="one-hour-a-week">One hour a week is not enough</h2>
     <p>
       I am learning Polish with a lesson of one hour per week. That is great,
       but an hour a week goes by fast, and by the time the next lesson comes
-      I have forgotten half of what I learned. The lesson itself is not the
-      problem, what happens after it is. So I built a small workflow with AI
-      that turns every lesson into notes and a quiz, so I can practise what
-      we just did while it is still fresh.
+      I have forgotten half of what I learned. So I built a small workflow
+      with AI around the lesson. It does not replace the lesson, the lesson
+      with my teacher is still the core. But it turns that single hour into
+      something that feels more like a course of three hours a week.
     </p>
 
     <h2 id="the-workflow">The workflow</h2>
@@ -40,6 +40,10 @@ export const content = () => (
       <li>
         <strong>Generate a quiz.</strong> From those notes Claude makes a quiz
         with fill-in-the-gap and vocabulary questions.
+      </li>
+      <li>
+        <strong>Ask questions.</strong> Whenever something is unclear I just
+        ask Claude, with the lesson notes as context.
       </li>
     </ol>
 
@@ -75,25 +79,33 @@ export const content = () => (
       more, I can ask for six extra questions that focus on what I got wrong.
     </p>
 
-    <h2 id="why-it-works-for-me">Why it works for me</h2>
+    <h2 id="asking-questions">Asking questions and getting things explained</h2>
     <p>
-      The lesson stays the important part, the AI only takes care of the
-      work around it. I no longer have to write down everything during the
-      lesson, because the whole hour is in the transcript, so I can pay
-      attention to the conversation. And instead of rereading notes, which I
-      find boring, I practise with questions about my own mistakes, which
-      works a lot better for me.
+      The quiz is only one part. I also use Claude to simply ask questions
+      and to have things explained to me, and I focus on the things I do not
+      get. A good example is words I have a hard time remembering. I can
+      keep asking about the same word, let Claude explain it in a different
+      way or practise it until it sticks. The same goes for grammar. If a
+      rule is not clear after the lesson, I can let it be explained again,
+      as often as I need, with examples from my own lesson.
+    </p>
+    <p>
+      This is a big difference with the group lessons I had before. In a
+      group the pace is set for everyone, so there is little time to stay on
+      the thing that you personally do not understand. Now I decide what we
+      spend the time on.
     </p>
 
     <h2 id="conclusion">Conclusion</h2>
     <p>
-      The recording, the local transcription and the notes and quiz from
-      Claude together take very little effort once they are set up, and
-      they make one hour a week go a lot further. The same workflow should
-      work for any language you take lessons in. Do you use AI for learning
-      a language as well? I would love to hear how you do it. Want to read
-      more blogs like this? Subscribe below and you will get a message when
-      a new one comes out.
+      The recording, the local transcription and the notes from Claude take
+      very little effort once they are set up. With the quiz and the
+      questions on top, one hour of lessons a week goes a lot further, and
+      the time is spent on exactly the words and rules that I find hard. The
+      same workflow should work for any language you take lessons in. Do you
+      use AI for learning a language as well? I would love to hear how you
+      do it. Want to read more blogs like this? Subscribe below and you will
+      get a message when a new one comes out.
     </p>
   </>
 );
