@@ -15,8 +15,14 @@ export const content = () => (
       I am learning Polish. Before, I had three hours of lessons per week,
       and now I have one hour per week. That is a big difference: with one
       hour a week I just do not make a lot of progress. So I built a small
-      workflow with AI around the lesson. It does not replace the lesson,
-      the lesson with my teacher is still the core. But it turns that single
+      workflow with AI around the lesson. The hour I have now is a private
+      lesson that I book through{" "}
+      <a href="https://www.italki.com/" target="_blank">
+        italki
+      </a>
+      , an online platform for language lessons, and I am very happy with
+      their service. The AI does not replace that lesson, the lesson with my
+      teacher is still the core. But it turns that single
       hour into something that feels like a course of three hours a week
       again.
     </p>
@@ -114,8 +120,17 @@ export const content = () => (
     <p>
       This is a big difference with the group lessons I had before. In a
       group the pace is set for everyone, so there is little time to stay on
-      the thing that you personally do not understand. Now I decide what we
-      spend the time on.
+      the thing that you personally do not understand. And it is easy to get
+      away with it: you can miss a certain topic and still understand enough
+      to pass the test at the end of the semester. After that you move on
+      and never go back to it, so those gaps never get filled in.
+    </p>
+    <p>
+      Now it is like having my own private tutor who has endless time for
+      me. I can ask to go back to something as often as I want, and have it
+      explained better and better until I really get it. And the lesson I do
+      have, with italki, is a private lesson as well, so I decide what we
+      spend the time on there too.
     </p>
 
     <h2 id="conclusion">Conclusion</h2>
