@@ -260,6 +260,12 @@ export const ChevronLeftSvg = props => (
 	</StrokeIcon>
 );
 
+export const MenuSvg = props => (
+	<StrokeIcon {...props}>
+		<path d="M4 6h16M4 12h16M4 18h16" />
+	</StrokeIcon>
+);
+
 export const CloseSvg = props => (
 	<StrokeIcon {...props}>
 		<path d="M18 6L6 18M6 6l12 12" />
