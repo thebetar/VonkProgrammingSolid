@@ -34,7 +34,7 @@ export const blogs = [
     ],
     tags: [BlogTags.Development, BlogTags.Innovation, BlogTags.Lifestyle],
     date: "2026-12-13",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-20",
     link: "/blogs/christmas-show-2026",
     image: "/assets/images/blogs/christmas-show/christmas-show.webp",
   },

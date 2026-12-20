@@ -124,9 +124,23 @@ export const content = () => (
     </blockquote>
 
     <p>
-      I have already printed the box, and the next step is to put the
-      electronics in it.
+      I have already printed the box and painted it, and the next step is to
+      put the electronics in it.
     </p>
+
+    <p>
+      <img
+        src="/assets/images/blogs/christmas-show/gift-box-painted.webp"
+        alt="The printed gift box after painting: green with a red ribbon and bow, yellow snowflakes on top, Merry Christmas painted in yellow on the side and openings for the lights, beepers and screen"
+        width="1600"
+        height="1200"
+        loading="lazy"
+        decoding="async"
+      />
+    </p>
+    <blockquote>
+      <p>The printed gift box after painting</p>
+    </blockquote>
 
     <h2 id="learning-by-asking-questions">Learning by asking questions</h2>
     <p>
