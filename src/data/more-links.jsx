@@ -1,8 +1,15 @@
 import { info } from '@/data/info';
 
 // Links in the header's "More" menu. rel="external" stops the router from handling the feed as an app route.
-// `hideFrom` items repeat header items that are hidden on smaller screens (Resume below lg, Contact below md).
+// `hideFrom` items repeat header items that are hidden on smaller screens. `onlyFrom: 'md'` shows Resume only
+// between md and lg, where it is dropped from the page links (on phones it is already under Pages).
 export const moreLinkGroups = [
+	// Phones have no room for the page links in the header, so the menu carries them there
+	{
+		title: 'Pages',
+		hideFrom: 'md',
+		links: info.routes.map(route => ({ href: route.url, label: route.title, ariaLabel: route.title, page: true })),
+	},
 	{
 		title: 'On this site',
 		links: [
@@ -15,7 +22,7 @@ export const moreLinkGroups = [
 				rel: 'external noopener',
 				target: '_blank',
 			},
-			{ href: '/resume', label: 'Resume', ariaLabel: 'Resume', hideFrom: 'lg' },
+			{ href: '/resume', label: 'Resume', ariaLabel: 'Resume', onlyFrom: 'md' },
 			{ href: '/contact', label: 'Contact', ariaLabel: 'Contact form', hideFrom: 'md' },
 		],
 	},

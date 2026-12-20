@@ -37,7 +37,7 @@ export default function Layout({ slot }) {
 	});
 
 	return (
-		<div class="md:pb-0 pb-16">
+		<div>
 			<SkipLink />
 			<Navbar />
 

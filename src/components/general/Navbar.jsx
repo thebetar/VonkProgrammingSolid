@@ -2,7 +2,6 @@ import Logo from '@/components/general/Logo';
 import NavLinks from '@/components/general/NavLinks';
 import MoreMenu from '@/components/general/MoreMenu';
 import ThemeToggle from '@/components/general/ThemeToggle';
-import PageNavigation from '@/components/general/PageNavigation';
 
 const subscribeClass = [
 	'hidden lg:inline-flex ml-2 px-4 py-2 rounded-md text-sm font-semibold cursor-pointer',
@@ -35,7 +34,6 @@ export default function Navbar() {
 				</a>
 			</div>
 
-			<PageNavigation />
 		</header>
 	);
 }
