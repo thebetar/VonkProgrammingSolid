@@ -1,6 +1,7 @@
 import Logo from '@/components/general/Logo';
 import NavLinks from '@/components/general/NavLinks';
 import MoreMenu from '@/components/general/MoreMenu';
+import MobileMenu from '@/components/general/MobileMenu';
 import ThemeToggle from '@/components/general/ThemeToggle';
 
 const subscribeClass = [
@@ -32,6 +33,7 @@ export default function Navbar() {
 				>
 					Contact
 				</a>
+				<MobileMenu />
 			</div>
 
 		</header>

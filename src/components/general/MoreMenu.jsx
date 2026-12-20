@@ -4,7 +4,7 @@ import { moreLinkGroups } from '@/data/more-links';
 import { ChevronDownSvg } from '@/components/Icons';
 import MoreMenuGroup from '@/components/general/MoreMenuGroup';
 
-// The blog post page and the header both open the subscribe popup in Layout with this event
+// The blog post page, the header and the mobile menu open the subscribe popup in Layout with this event
 function openSubscribe() {
 	document.body.dispatchEvent(new Event('open-subscribe'));
 }
@@ -38,10 +38,10 @@ export default function MoreMenu() {
 	}
 
 	return (
-		<div ref={container} class="relative">
+		<div ref={container} class="relative hidden md:block">
 			<button
 				type="button"
-				aria-label="Menu"
+				aria-label="More links"
 				aria-haspopup="true"
 				aria-expanded={open()}
 				onClick={() => setOpen(!open())}
@@ -50,15 +50,14 @@ export default function MoreMenu() {
 					open() ? 'text-ink' : 'text-muted hover:text-ink',
 				].join(' ')}
 			>
-				<span class="md:hidden">Menu</span>
-				<span class="hidden md:inline">More</span>
+				More
 				<span class={`transition-transform ${open() ? 'rotate-180' : ''}`}>
 					<ChevronDownSvg width="14" height="14" />
 				</span>
 			</button>
 
 			<Show when={open()}>
-				<div class="absolute right-0 mt-2 w-60 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-lg border border-line bg-paper shadow-lg p-2 z-50">
+				<div class="absolute right-0 mt-2 w-60 rounded-lg border border-line bg-paper shadow-lg p-2 z-50">
 					<For each={moreLinkGroups}>{group => <MoreMenuGroup group={group} handleClick={close} />}</For>
 					<button
 						type="button"

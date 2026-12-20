@@ -1,15 +1,10 @@
 import { info } from '@/data/info';
 
-// Links in the header's "More" menu. rel="external" stops the router from handling the feed as an app route.
-// `hideFrom` items repeat header items that are hidden on smaller screens. `onlyFrom: 'md'` shows Resume only
-// between md and lg, where it is dropped from the page links (on phones it is already under Pages).
+// Extra links for the header's More menu (md and up) and the mobile menu.
+// rel="external" stops the router from handling the feed as an app route.
+// `compactOnly` links are only needed between md and lg, where they drop out of the page links;
+// the mobile menu skips them because it lists every page already.
 export const moreLinkGroups = [
-	// Phones have no room for the page links in the header, so the menu carries them there
-	{
-		title: 'Pages',
-		hideFrom: 'md',
-		links: info.routes.map(route => ({ href: route.url, label: route.title, ariaLabel: route.title, page: true })),
-	},
 	{
 		title: 'On this site',
 		links: [
@@ -22,8 +17,7 @@ export const moreLinkGroups = [
 				rel: 'external noopener',
 				target: '_blank',
 			},
-			{ href: '/resume', label: 'Resume', ariaLabel: 'Resume', onlyFrom: 'md' },
-			{ href: '/contact', label: 'Contact', ariaLabel: 'Contact form', hideFrom: 'md' },
+			{ href: '/resume', label: 'Resume', ariaLabel: 'Resume', compactOnly: true },
 		],
 	},
 	{
@@ -41,3 +35,6 @@ export const moreLinkGroups = [
 		],
 	},
 ];
+
+export const linkTarget = link => link.target || (link.external ? '_blank' : undefined);
+export const linkRel = link => link.rel || (link.external ? 'noopener noreferrer' : undefined);
