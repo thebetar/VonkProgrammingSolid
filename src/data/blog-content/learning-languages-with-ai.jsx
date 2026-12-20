@@ -3,28 +3,34 @@ export const content = () => (
     <p>
       <img
         src="/assets/images/blogs/learning-languages/workflow.webp"
-        alt="My language learning workflow: a one hour lesson, recorded, transcribed locally with Whisper and summarised by Claude, after which I practise with a quiz in a Claude artifact and ask Claude questions, before the next lesson"
+        alt="My language learning workflow: a one hour lesson, recorded with OBS, transcribed locally with Whisper and summarised by Claude, after which I practise with a quiz in a Claude artifact and ask Claude questions, then repeat with the next lesson"
         width="1600"
         height="560"
         fetchpriority="high"
       />
     </p>
 
-    <h2 id="one-hour-a-week">One hour a week is not enough</h2>
+    <h2 id="one-hour-a-week">One hour a week does not get me far</h2>
     <p>
-      I am learning Polish with a lesson of one hour per week. That is great,
-      but an hour a week goes by fast, and by the time the next lesson comes
-      I have forgotten half of what I learned. So I built a small workflow
-      with AI around the lesson. It does not replace the lesson, the lesson
-      with my teacher is still the core. But it turns that single hour into
-      something that feels more like a course of three hours a week.
+      I am learning Polish. Before, I had three hours of lessons per week,
+      and now I have one hour per week. That is a big difference: with one
+      hour a week I just do not make a lot of progress. So I built a small
+      workflow with AI around the lesson. It does not replace the lesson,
+      the lesson with my teacher is still the core. But it turns that single
+      hour into something that feels like a course of three hours a week
+      again.
     </p>
 
     <h2 id="the-workflow">The workflow</h2>
     <ol>
       <li>
-        <strong>Record the lesson.</strong> I record the whole hour as an
-        audio file.
+        <strong>Record the lesson.</strong> I record the whole hour with{" "}
+        <a href="https://obsproject.com/" target="_blank">
+          OBS
+        </a>
+        , so I have the audio and the video. I do not use the video yet, but
+        I keep it. AI gets better every day, and the more data I have, the
+        more I can do with it later.
       </li>
       <li>
         <strong>Transcribe it locally.</strong> I run a local transcription
@@ -79,6 +85,18 @@ export const content = () => (
       more, I can ask for six extra questions that focus on what I got wrong.
     </p>
 
+    <h2 id="tweaking-the-quiz">Tweaking the quiz</h2>
+    <p>
+      The nice thing is that I can ask Claude how the questions should be
+      formatted. For the vocabulary questions, for instance, I asked it to
+      also show the explanation of the words that are not the right answer.
+      That way I learn the meaning of those words as well, so I memorize even
+      more from a single question. And when I get something wrong and I do
+      not understand why, I can just keep asking about it. Because of that I
+      can tweak the quiz a little bit every day, until it has the perfect
+      form for me.
+    </p>
+
     <h2 id="asking-questions">Asking questions and getting things explained</h2>
     <p>
       The quiz is only one part. I also use Claude to simply ask questions
@@ -100,12 +118,13 @@ export const content = () => (
     <p>
       The recording, the local transcription and the notes from Claude take
       very little effort once they are set up. With the quiz and the
-      questions on top, one hour of lessons a week goes a lot further, and
-      the time is spent on exactly the words and rules that I find hard. The
-      same workflow should work for any language you take lessons in. Do you
-      use AI for learning a language as well? I would love to hear how you
-      do it. Want to read more blogs like this? Subscribe below and you will
-      get a message when a new one comes out.
+      questions on top, one hour of lessons a week gets me much closer to the
+      progress I had with three hours, and the time is spent on exactly the
+      words and rules that I find hard. The same workflow should work for any
+      language you take lessons in. Do you use AI for learning a language as
+      well? I would love to hear how you do it. Want to read more blogs like
+      this? Subscribe below and you will get a message when a new one comes
+      out.
     </p>
   </>
 );
