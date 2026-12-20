@@ -1,10 +1,18 @@
-import { info } from '@/data/info';
 import Logo from '@/components/general/Logo';
 import NavLinks from '@/components/general/NavLinks';
-import IconLink from '@/components/general/IconLink';
+import MoreMenu from '@/components/general/MoreMenu';
 import ThemeToggle from '@/components/general/ThemeToggle';
 import PageNavigation from '@/components/general/PageNavigation';
-import { GitHubSvg, LinkedInSvg } from '@/components/Icons';
+
+const subscribeClass = [
+	'hidden lg:inline-flex ml-2 px-4 py-2 rounded-md text-sm font-semibold cursor-pointer',
+	'text-ink border border-line hover:border-muted transition',
+].join(' ');
+
+// The blog post page and the More menu open the subscribe popup in Layout with the same event
+function openSubscribe() {
+	document.body.dispatchEvent(new Event('open-subscribe'));
+}
 
 export default function Navbar() {
 	return (
@@ -13,13 +21,11 @@ export default function Navbar() {
 
 			<div class="flex items-center">
 				<NavLinks />
-				<IconLink href={info.socialMedia.github} label="GitHub profile" class="md:hidden lg:inline-flex">
-					<GitHubSvg />
-				</IconLink>
-				<IconLink href={info.socialMedia.linkedin} label="LinkedIn profile" class="md:hidden lg:inline-flex">
-					<LinkedInSvg width={18} height={18} />
-				</IconLink>
+				<MoreMenu />
 				<ThemeToggle />
+				<button type="button" aria-label="Subscribe to the blog" class={subscribeClass} onClick={openSubscribe}>
+					Subscribe
+				</button>
 				<a
 					href="/contact"
 					aria-label="Contact"
