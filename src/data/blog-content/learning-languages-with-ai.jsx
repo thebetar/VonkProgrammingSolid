@@ -134,6 +134,21 @@ export const content = () => (
       spend the time on there too.
     </p>
 
+    <h2 id="the-one-gap">The one gap: speaking</h2>
+    <p>
+      The strongest point of this way of learning is that the lesson of one
+      hour a week shows me what to learn. It gives me a good track, and it
+      helps me to focus on the things that I do not understand yet, while
+      the AI helps me to go deeper into them.
+    </p>
+    <p>
+      The one gap I still see is speaking. I do not have anyone to talk to
+      for more than that one hour a week. In the lessons I had before I was
+      forced to speak a lot. That can be uncomfortable, but it is also an
+      important part of learning a language, and it is the part that this
+      workflow does not give me yet.
+    </p>
+
     <h2 id="conclusion">Conclusion</h2>
     <p>
       The recording, the local transcription and the notes from Claude take
