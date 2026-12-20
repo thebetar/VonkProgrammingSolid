@@ -37,11 +37,11 @@ export default function Layout({ slot }) {
 	});
 
 	return (
-		<div class="md:pb-0 pb-16 min-h-screen flex flex-col">
+		<div class="md:pb-0 pb-16">
 			<SkipLink />
 			<Navbar />
 
-			<main id="main-content" tabindex="-1" class="container flex-1 w-full focus:outline-none">
+			<main id="main-content" tabindex="-1" class="container w-full focus:outline-none">
 				{showCookie() && <Cookie handleClose={() => setShowCookie(false)} />}
 				{showSubscribe() && <Subscribe handleClose={() => setShowSubscribe(false)} />}
 
