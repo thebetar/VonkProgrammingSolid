@@ -2,6 +2,17 @@ import { BlogTags } from '@/data/blog-tags';
 
 export const blogs = [
 	{
+		id: 40,
+		title: 'Learning a language with AI: turning my weekly Polish lesson into a quiz 🗣️',
+		description: `
+			I take one hour of Polish lessons per week, which goes by fast. To make it stick I built a small workflow: I record the lesson, transcribe it locally with Whisper, let Claude summarise it and generate a quiz from it, which I keep in a Claude artifact. In this blog I explain the workflow, how the quiz works and why it helps me practise my own mistakes.
+		`,
+		keywords: ['language learning', 'polish', 'ai', 'claude', 'whisper', 'transcription', 'quiz', 'artifacts', 'learning'],
+		tags: [BlogTags.Education, BlogTags.Innovation, BlogTags.Productivity],
+		date: '2026-12-20',
+		link: '/blogs/learning-languages-with-ai',
+	},
+	{
 		id: 39,
 		title: 'Electronics made easy: building a Christmas show with Claude 🎄',
 		description: `
