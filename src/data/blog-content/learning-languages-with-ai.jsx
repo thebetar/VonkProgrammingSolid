@@ -160,5 +160,9 @@ export const content = () => (
       this? Subscribe below and you will get a message when a new one comes
       out.
     </p>
+    <p>
+      Dziękuję za przeczytanie i do zobaczenia! (Thanks for reading and see
+      you soon!)
+    </p>
   </>
 );
