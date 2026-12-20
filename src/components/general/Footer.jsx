@@ -20,7 +20,7 @@ export default function Footer() {
 					type="button"
 					aria-label="Back to the top of the page"
 					onClick={scrollToTop}
-					class="inline-flex items-center gap-1.5 hover:text-ink transition-colors cursor-pointer"
+					class="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap hover:text-ink transition-colors cursor-pointer"
 				>
 					Back to top <ArrowUpSvg width="14" height="14" />
 				</button>

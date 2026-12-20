@@ -18,7 +18,7 @@ export default function Cookie({ handleClose }) {
 			id="cookie-component"
 			role="dialog"
 			aria-label="Cookie statement"
-			class="fixed z-50 bottom-16 left-3 right-3 md:bottom-6 md:left-6 md:right-auto md:max-w-sm bg-paper text-ink border border-line rounded-lg shadow-2xl p-5"
+			class="fixed z-50 bottom-3 left-3 right-3 md:bottom-6 md:left-6 md:right-auto md:max-w-sm bg-paper text-ink border border-line rounded-lg shadow-2xl p-5"
 		>
 			<p class="font-bold tracking-tight text-heading text-xl">Cookie statement</p>
 			<p class="mt-2 text-sm text-muted">
