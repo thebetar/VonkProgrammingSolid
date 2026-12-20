@@ -16,13 +16,12 @@ export const content = () => (
       and now I have one hour per week. That is a big difference: with one
       hour a week I just do not make a lot of progress. So I built a small
       workflow with AI around the lesson. The hour I have now is a private
-      lesson that I book through{" "}
+      lesson that I do on{" "}
       <a href="https://www.italki.com/" target="_blank">
         italki
       </a>
-      , an online platform for language lessons, and I am very happy with
-      their service. The AI does not replace that lesson, the lesson with my
-      teacher is still the core. But it turns that single
+      . The AI does not replace that lesson, the lesson with my teacher is
+      still the core. But it turns that single
       hour into something that feels like a course of three hours a week
       again.
     </p>
@@ -144,7 +143,7 @@ export const content = () => (
     <p>
       The one gap I still see is speaking. I do not have anyone to talk to
       for more than that one hour a week. In the lessons I had before I was
-      forced to speak a lot. That can be uncomfortable, but it is also an
+      forced to speak. That can be uncomfortable, but it is also an
       important part of learning a language, and it is the part that this
       workflow does not give me yet.
     </p>
