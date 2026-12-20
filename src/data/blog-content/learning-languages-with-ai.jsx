@@ -35,13 +35,17 @@ export const content = () => (
       <li>
         <strong>Transcribe it locally.</strong> I run a local transcription
         model on my laptop. I use Whisper, the open source speech recognition
-        model from OpenAI. Because it runs locally, the recording of my
-        teacher and me never has to be uploaded anywhere.
+        model from OpenAI. The big advantage is that it is not another cost.
+        Whisper is already very good when you run it locally, it just takes a
+        while, and that is fine for me.
       </li>
       <li>
         <strong>Let Claude summarise it.</strong> I give the transcript to
         Claude and ask for lesson notes: the grammar rules we went through,
-        the new vocabulary and the mistakes I made during the lesson.
+        the new vocabulary and the mistakes I made during the lesson. Here I
+        do use the Claude models. Local models get better every day, but I
+        prefer that little bit of extra intelligence, because it makes the
+        quality of my lessons higher.
       </li>
       <li>
         <strong>Generate a quiz.</strong> From those notes Claude makes a quiz
