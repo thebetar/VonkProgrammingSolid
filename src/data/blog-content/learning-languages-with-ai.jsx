@@ -110,8 +110,8 @@ export const content = () => (
     <h2 id="asking-questions">Asking questions and getting things explained</h2>
     <p>
       The quiz is only one part. I also use Claude to simply ask questions
-      and to have things explained to me, and I focus on the things I do not
-      get. A good example is words I have a hard time remembering. I can
+      and to have things explained to me, and I focus on the things I
+      struggle with. A good example is words I have a hard time remembering. I can
       keep asking about the same word, let Claude explain it in a different
       way or practise it until it sticks. The same goes for grammar. If a
       rule is not clear after the lesson, I can let it be explained again,
@@ -119,9 +119,10 @@ export const content = () => (
     </p>
     <p>
       This is a big difference with the group lessons I had before. In a
-      group the pace is set for everyone, so there is little time to stay on
-      the thing that you personally do not understand. And it is easy to get
-      away with it: you can miss a certain topic and still understand enough
+      group the pace is set for everyone, so there is little time to spend
+      on the things that you personally struggle with. Everyone has a
+      different native language, so everyone finds different parts of a new
+      language difficult. And it is easy to get away with it: you can miss a certain topic and still understand enough
       to pass the test at the end of the semester. After that you move on
       and never go back to it, so those gaps never get filled in.
     </p>
