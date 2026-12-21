@@ -9,6 +9,15 @@ export const projects = [
 		language: 'typescript',
 	},
 	{
+		title: 'decision-tagger',
+		description: `
+				decision-tagger tags text, such as a note, summary or transcript, with tags from your own list, using a local decision model in Ollama. The model writes no text: it answers one yes or no question per tag with a probability, and the most likely tags that pass a threshold are applied, which makes tagging fast and repeatable. It works as a command line tool and as a TypeScript library, and includes an evaluation script that I used to compare models on my own blog posts.
+			`,
+		thumbnail: '/assets/images/projects/decision-tagger.webp',
+		githubUrl: 'https://github.com/thebetar/decision-tagger',
+		language: 'typescript',
+	},
+	{
 		title: 'Hive MCP Demo',
 		description: `
 				Hive MCP Demo shows how an AI agent can use a federated GraphQL API through the Model Context Protocol (MCP). It is a small web shop with products, reviews and orders subgraphs behind Hive Gateway, where every tool the agent can call is just a GraphQL operation with an @mcpTool directive. The agent logs in as you with OAuth, and the gateway checks the token and only passes your user id on to the subgraphs. I wrote it in TypeScript on Bun, and it runs with Docker Compose.
