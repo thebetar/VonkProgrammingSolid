@@ -46,7 +46,7 @@ export const projects = [
 		description: `
 				decision-tagger tags text, such as a note, summary or transcript, with tags from your own list, using a local decision model in Ollama. The model writes no text: it answers one yes or no question per tag with a probability, and the most likely tags that pass a threshold are applied, which makes tagging fast and repeatable. It works as a command line tool and as a TypeScript library, and includes an evaluation script that I used to compare models on my own blog posts.
 			`,
-		thumbnail: '/assets/images/projects/decision-tagger.webp',
+		thumbnail: '/assets/images/projects/decision-tagger-flow.webp',
 		githubUrl: 'https://github.com/thebetar/decision-tagger',
 		language: 'typescript',
 	},
@@ -55,7 +55,7 @@ export const projects = [
 		description: `
 				Hive MCP Demo shows how an AI agent can use a federated GraphQL API through the Model Context Protocol (MCP). It is a small web shop with products, reviews and orders subgraphs behind Hive Gateway, where every tool the agent can call is just a GraphQL operation with an @mcpTool directive. The agent logs in as you with OAuth, and the gateway checks the token and only passes your user id on to the subgraphs. I wrote it in TypeScript on Bun, and it runs with Docker Compose.
 			`,
-		thumbnail: '/assets/images/projects/hive-mcp-demo.webp',
+		thumbnail: '/assets/images/projects/hive-mcp-demo-flow.webp',
 		githubUrl: 'https://github.com/thebetar/hive-mcp-demo',
 		language: 'typescript',
 	},
@@ -64,7 +64,7 @@ export const projects = [
 		description: `
 				steno-bot is a Telegram bot that transcribes and summarises voice messages. It runs in Docker, so anywhere from a Raspberry Pi to a laptop or server. Send it a voice message, audio file or video note in English, Dutch or Polish, and it transcribes the audio locally with whisper.cpp, writes a summary with Claude and replies with both, and can also email them. Only Telegram users on an allow list can use it, and recordings wait in a queue so it handles one at a time. I wrote it in TypeScript for Node.js.
 			`,
-		thumbnail: '/assets/images/projects/steno-bot.webp',
+		thumbnail: '/assets/images/projects/steno-bot-flow.webp',
 		githubUrl: 'https://github.com/thebetar/steno-bot',
 		language: 'typescript',
 	},
@@ -83,7 +83,7 @@ export const projects = [
 		description: `
 				vonk-utils is a collection of small projects for exploring how specific concepts work, like compression, hashing, messaging and databases. Each project has its own repository and is included as a git submodule, from Turms Word Transcoder and Janus Zip to VonkHash and VonkDB. Most of them are written in Go, C or C++, and I wrote about the idea behind it in my blog Opening the Black Box.
 			`,
-		thumbnail: '/assets/images/projects/vonk-utils.webp',
+		thumbnail: '/assets/images/projects/vonk-utils-flow.webp',
 		githubUrl: 'https://github.com/thebetar/vonk-utils',
 		liveUrl: '/blogs/opening-the-black-box',
 		language: 'go',
@@ -93,7 +93,7 @@ export const projects = [
 		description: `
 				Turms Word Transcoder is a small word encoder and decoder that I wrote in Go to understand how word embeddings like Word2Vec work. A tiny neural network learns to predict the next word, and in doing so learns a set of numbers for every word, so that words used in the same way get similar numbers. It is trained on Homer's Iliad and Odyssey, where Achilles ends up closest to Priam, Agamemnon and Patroclus.
 			`,
-		thumbnail: '/assets/images/projects/turms-word-transcoder.webp',
+		thumbnail: '/assets/images/projects/turms-word-transcoder-flow.webp',
 		githubUrl: 'https://github.com/thebetar/turms-word-transcoder',
 		language: 'go',
 	},
@@ -102,7 +102,7 @@ export const projects = [
 		description: `
 				Nabu is a small CLI for sending messages to other devices on your local network. It scans the networks you choose for other peers every minute and lets you chat with them directly, without a central server or internet connection. It is written in TypeScript and runs on Bun without any runtime dependencies.
 			`,
-		thumbnail: '/assets/images/projects/nabu-local-messaging.webp',
+		thumbnail: '/assets/images/projects/nabu-local-messaging-flow.webp',
 		githubUrl: 'https://github.com/thebetar/nabu-local-messaging',
 		language: 'typescript',
 	},
@@ -111,7 +111,7 @@ export const projects = [
 		description: `
 				Abeona Proxy is a reverse proxy with load balancing that I wrote in TypeScript to understand how tools like Nginx route traffic. Routes are configured in JSON and can spread requests over multiple services using round robin, weighted round robin or IP hash strategies.
 			`,
-		thumbnail: '/assets/images/projects/abeona-proxy.webp',
+		thumbnail: '/assets/images/projects/abeona-proxy-flow.webp',
 		githubUrl: 'https://github.com/thebetar/abeona-proxy',
 		language: 'typescript',
 	},
@@ -129,7 +129,7 @@ export const projects = [
 		description: `
 				Chronos Cron is a simple cron job runner written in TypeScript. Instead of the classic cron syntax, jobs are described in a JSON file and can run every minute, hour, day, week, month or year.
 			`,
-		thumbnail: '/assets/images/projects/chronos-cron.webp',
+		thumbnail: '/assets/images/projects/chronos-cron-flow.webp',
 		githubUrl: 'https://github.com/thebetar/chronos-cron',
 		language: 'typescript',
 	},
@@ -138,7 +138,7 @@ export const projects = [
 		description: `
 				Janus Zip is a compression library I built in Go to explore how compression algorithms work. It uses Huffman coding to shrink the number of bits used for characters that occur more often.
 			`,
-		thumbnail: '/assets/images/projects/janus-zip.webp',
+		thumbnail: '/assets/images/projects/janus-zip-flow.webp',
 		githubUrl: 'https://github.com/thebetar/janus-zip',
 		language: 'go',
 	},
@@ -165,7 +165,7 @@ export const projects = [
 		description: `
 				SparkTracker is a lightweight and anonymous event tracking library for the web. With a single script tag it tracks page loads, button clicks, form submits and scroll depth, using a random anonymous ID instead of personal data. It also powers the analytics of this website.
 			`,
-		thumbnail: '/assets/images/projects/spark-tracker.webp',
+		thumbnail: '/assets/images/projects/spark-tracker-flow.webp',
 		githubUrl: 'https://github.com/thebetar/SparkTracker',
 		language: 'javascript',
 	},
@@ -174,7 +174,7 @@ export const projects = [
 		description: `
 				GitBackup is a minimal Docker Compose setup that mirrors all your GitHub repositories to a self-hosted Gitea instance. I run it on a Raspberry Pi 5 so I always have a copy of my code, even if I lose access to my GitHub account.
 			`,
-		thumbnail: '/assets/images/projects/git-backup.webp',
+		thumbnail: '/assets/images/projects/git-backup-flow.webp',
 		githubUrl: 'https://github.com/thebetar/GitBackup',
 		language: 'docker',
 	},
@@ -193,7 +193,7 @@ export const projects = [
 		description: `
 				Scan each WiFi channel using promiscuous mode to find the channel where the least packets are being sent. This can be used to find the best channel for your WiFi network.
 			`,
-		thumbnail: '/assets/images/projects/vonk-wifi-scan.webp',
+		thumbnail: '/assets/images/projects/vonk-wifi-scan-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkWifiScan',
 		language: 'C++',
 	},
@@ -202,7 +202,7 @@ export const projects = [
 		description: `
 				With the VonkServer project I attempted to write my own simple web server using only C. I succeeded in this fairly quickly so I decided to find a good use case for it which became running it as the central hub for my home automation system. The web server runs on my raspberry pi while the sensors are read by an ESP32 which sends the data every 20 minutes to the web server.
 			`,
-		thumbnail: '/assets/images/projects/vonkserver-home-automation.webp',
+		thumbnail: '/assets/images/projects/vonkserver-home-automation-flow.webp',
 		liveUrl: '/blogs/iot-hobby',
 		language: 'C',
 	},
@@ -265,7 +265,7 @@ export const projects = [
 		description: `
 				VonkHash is a simple hash function I created to practise both my skills in C and cryptography. The hash function is a simple command line tool that can hash it's input and be used for checksums. It does not support a way to decrypt the hash.
 			`,
-		thumbnail: '/assets/images/projects/vonk-hash.webp',
+		thumbnail: '/assets/images/projects/vonk-hash-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkHash',
 		language: 'C',
 	},
@@ -292,7 +292,7 @@ export const projects = [
 		description: `
 				VonkOS is my portfolio website as a terminal in the browser. Instead of clicking through pages, you type commands like blog get latest, experience list or resume to read my blogs, experience, projects, skills and resume, and links like /blogs run the matching command. It also has a small JavaScript scratchpad. I built it with SolidJS, TypeScript and xterm.js.
 			`,
-		thumbnail: '/assets/images/projects/vonk-os.webp',
+		thumbnail: '/assets/images/projects/vonk-os-screenshot.webp',
 		githubUrl: 'https://github.com/thebetar/VonkOSSolid',
 		liveUrl: 'https://os.vonkprogramming.nl',
 		language: 'typescript',
@@ -389,7 +389,7 @@ export const projects = [
 		description: `
 				Webserver Testing compares the same basic web server in Go (Gin), JavaScript (Express) and Python (Flask). Every server reads a JSON file of Pokémon on each request, converts the legendary flag and returns the list as JSON. I made it when I picked up Go, to see how the languages compare under load with the oha load-testing tool.
 			`,
-		thumbnail: '/assets/images/projects/webserver-testing.webp',
+		thumbnail: '/assets/images/projects/webserver-testing-flow.webp',
 		githubUrl: 'https://github.com/thebetar/WebserverTesting',
 		language: 'go',
 	},
