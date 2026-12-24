@@ -17,14 +17,6 @@ export const projects = [
 		language: 'python',
 	},
 	{
-		title: 'De Otters Het Gooi',
-		description: `
-				A new website for De Otters Het Gooi, a swimming and water polo club in Bussum, built with Astro. It is still a work in progress.
-			`,
-		thumbnail: '/assets/images/projects/otters-website.webp',
-		language: 'typescript',
-	},
-	{
 		title: 'Couples app',
 		description: `
 				A small private web app for two, with a list of reasons, shared plans in a calendar and a chat. It is built with Vue and TypeScript and protected with a password.
