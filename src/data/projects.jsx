@@ -120,7 +120,7 @@ export const projects = [
 		description: `
 				Mimir Cache is an in-memory HTTP caching service written in Go. It sits in front of another service and returns cached responses until their time to live expires, only calling the service behind it when needed.
 			`,
-		thumbnail: '/assets/images/projects/mimir-cache.webp',
+		thumbnail: '/assets/images/projects/mimir-cache-flow.webp',
 		githubUrl: 'https://github.com/thebetar/mimir-cache',
 		language: 'go',
 	},
@@ -147,7 +147,7 @@ export const projects = [
 		description: `
 				Pheme Protocol is a TCP-like protocol written in Go on top of UDP. It uses a three-way handshake and ensures delivery by waiting for an acknowledgement for every packet and resending it when none arrives.
 			`,
-		thumbnail: '/assets/images/projects/pheme-protocol.webp',
+		thumbnail: '/assets/images/projects/pheme-protocol-flow.webp',
 		githubUrl: 'https://github.com/thebetar/pheme-protocol',
 		language: 'go',
 	},
@@ -156,7 +156,7 @@ export const projects = [
 		description: `
 				Kwik MQ is a lightweight message queue service written in Go. It aims to be fast and flexible without requiring a lot of system resources, and can run as a single binary or with Docker.
 			`,
-		thumbnail: '/assets/images/projects/kwik-mq.webp',
+		thumbnail: '/assets/images/projects/kwik-mq-flow.webp',
 		githubUrl: 'https://github.com/thebetar/kwik-mq',
 		language: 'go',
 	},
