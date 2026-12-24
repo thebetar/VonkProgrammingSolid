@@ -9,6 +9,46 @@ export const projects = [
 		language: 'typescript',
 	},
 	{
+		title: 'Sentry Triage',
+		description: `
+				Sentry Triage scores Sentry issues as low, medium or high with a small local decision model in Ollama, using the new event and the recent history of the issue. High issues are sent to Slack right away and investigated by Claude Code with read-only access, while medium issues are collected into a daily digest. It is written in Python.
+			`,
+		thumbnail: '/assets/images/projects/sentry-triage.webp',
+		language: 'python',
+	},
+	{
+		title: 'De Otters Het Gooi',
+		description: `
+				A new website for De Otters Het Gooi, a swimming and water polo club in Bussum, built with Astro. It is still a work in progress.
+			`,
+		thumbnail: '/assets/images/projects/otters-website.webp',
+		language: 'typescript',
+	},
+	{
+		title: 'Couples app',
+		description: `
+				A small private web app for two, with a list of reasons, shared plans in a calendar and a chat. It is built with Vue and TypeScript and protected with a password.
+			`,
+		thumbnail: '/assets/images/projects/couples-app.webp',
+		language: 'typescript',
+	},
+	{
+		title: 'OpenTelemetry + Jaeger demo',
+		description: `
+				A small demo to understand how OpenTelemetry works with Jaeger. Two Express services, a shop and a payment service, run with Docker Compose, and Jaeger shows a whole request across both as a single trace.
+			`,
+		thumbnail: '/assets/images/projects/otel-jaeger-demo.webp',
+		language: 'javascript',
+	},
+	{
+		title: 'cve-mcp',
+		description: `
+				cve-mcp is an MCP server that finds recent vulnerabilities for the technologies you use, combining the NVD database and the GitHub Advisory Database. It is deliberately small and simple, as a way to learn how to build an MCP server from scratch.
+			`,
+		thumbnail: '/assets/images/projects/cve-mcp.webp',
+		language: 'typescript',
+	},
+	{
 		title: 'Fyndyr',
 		description: `
 				Fyndyr is an Android app that helps you find your friends in any crowd, even without signal. Hold up a giant flashing sign, chat with your group over Bluetooth without internet or an account, and follow a compass that points straight at your friend. It is built with Ionic, React and Capacitor and is available on the Google Play Store.
