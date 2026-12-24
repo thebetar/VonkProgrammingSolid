@@ -17,14 +17,6 @@ export const projects = [
 		language: 'python',
 	},
 	{
-		title: 'Couples app',
-		description: `
-				A small private web app for two, with a list of reasons, shared plans in a calendar and a chat. It is built with Vue and TypeScript and protected with a password.
-			`,
-		thumbnail: '/assets/images/projects/couples-app.webp',
-		language: 'typescript',
-	},
-	{
 		title: 'OpenTelemetry + Jaeger demo',
 		description: `
 				A small demo to understand how OpenTelemetry works with Jaeger. Two Express services, a shop and a payment service, run with Docker Compose, and Jaeger shows a whole request across both as a single trace.
@@ -81,7 +73,7 @@ export const projects = [
 		description: `
 				Arduino Christmas Show 2026 is a Christmas show on an Arduino Uno. Three beepers play four Christmas songs in three voices, six LEDs blink along with the notes of the tune, and a small OLED screen shows Christmas wishes in English, Polish and Dutch. Pressing the button starts the next song.
 			`,
-		thumbnail: '/assets/images/projects/arduino-christmas-show-2026.webp',
+		thumbnail: '/assets/images/projects/arduino-christmas-gift-box.webp',
 		githubUrl: 'https://github.com/thebetar/ArduinoChristmas2026',
 		liveUrl: '/blogs/christmas-show-2026',
 		language: 'C++',
