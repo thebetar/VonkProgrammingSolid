@@ -13,7 +13,7 @@ export const projects = [
 		description: `
 				Sentry Triage scores Sentry issues as low, medium or high with a small local decision model in Ollama, using the new event and the recent history of the issue. High issues are sent to Slack right away and investigated by Claude Code with read-only access, while medium issues are collected into a daily digest. It is written in Python.
 			`,
-		thumbnail: '/assets/images/projects/sentry-triage.webp',
+		thumbnail: '/assets/images/projects/sentry-triage-flow.webp',
 		language: 'python',
 	},
 	{
@@ -21,7 +21,7 @@ export const projects = [
 		description: `
 				A small demo to understand how OpenTelemetry works with Jaeger. Two Express services, a shop and a payment service, run with Docker Compose, and Jaeger shows a whole request across both as a single trace.
 			`,
-		thumbnail: '/assets/images/projects/otel-jaeger-demo.webp',
+		thumbnail: '/assets/images/projects/otel-jaeger-demo-flow.webp',
 		language: 'javascript',
 	},
 	{
@@ -29,7 +29,7 @@ export const projects = [
 		description: `
 				cve-mcp is an MCP server that finds recent vulnerabilities for the technologies you use, combining the NVD database and the GitHub Advisory Database. It is deliberately small and simple, as a way to learn how to build an MCP server from scratch.
 			`,
-		thumbnail: '/assets/images/projects/cve-mcp.webp',
+		thumbnail: '/assets/images/projects/cve-mcp-flow.webp',
 		language: 'typescript',
 	},
 	{
@@ -211,16 +211,16 @@ export const projects = [
 		description: `
 				ZenuNet is a project I started to create an easy way to create and configure neural networks making it accessible to everyone. It is a web application that was written using React.js and PHP.
 			`,
-		thumbnail: '/assets/images/projects/zenunet.webp',
+		thumbnail: '/assets/images/projects/zenunet-flow.webp',
 		liveUrl: 'https://zenunet.nl/',
 		language: 'javascript',
 	},
 	{
 		title: 'VonkCountGame',
 		description: `
-				VonkCountGame is a simple game I made to practice my C++ skills. The game is a simple counting game where you have to count the number of objects on the screen. It is a simple game but it was a good exercise to practice my C++ skills.
+				VonkCountGame is a small terminal game I made to practise my C++ skills. You get a random number in decimal and type it in binary or hexadecimal. Every correct answer adds one more bit, and a wrong answer ends the game.
 			`,
-		thumbnail: '/assets/images/projects/vonk-count-game.webp',
+		thumbnail: '/assets/images/projects/vonk-count-game-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkCountGame',
 		language: 'C++',
 	},
@@ -229,16 +229,16 @@ export const projects = [
 		description: `
 				VonkMaze is a simple game I made to practice my C++ skills. The game is a simple maze game where you have to find your way through the maze. It is a simple game but it was a good exercise to practice my C++ skills.
 			`,
-		thumbnail: '/assets/images/projects/vonk-maze.webp',
+		thumbnail: '/assets/images/projects/vonk-maze-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkMaze',
 		language: 'C++',
 	},
 	{
-		title: 'VonkEcrypt',
+		title: 'VonkEncrypt',
 		description: `
-				VonkEncrypt is a simple tool I created to practise both my skills in C++ and cryptography. The tool is a simple command line tool that can encrypt and decrypt files using a simple key. It is a simple tool but it was a good exercise to practice my C++ skills and learn more about cryptography.
+				VonkEncrypt is a small command line tool I created to practise both C++ and cryptography. You type a short text and a key, and it encrypts the text by XORing it with digits of pi picked by the key. The same key turns it back.
 			`,
-		thumbnail: '/assets/images/projects/vonk-encrypt.webp',
+		thumbnail: '/assets/images/projects/vonk-encrypt-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkEncrypt',
 		language: 'C++',
 	},
@@ -247,7 +247,7 @@ export const projects = [
 		description: `
 				VonkListTree is a simple tool I created to practise both my skills in C++ and data structures. The tool is a simple command line tool that can create a tree structure from the current directory, it's subdirectories and files. It is a simple tool but it was a good exercise to practice my C++ skills and learn more about data structures.
 			`,
-		thumbnail: '/assets/images/projects/vonk-list-tree.webp',
+		thumbnail: '/assets/images/projects/vonk-list-tree-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkListTree',
 		language: 'C++',
 	},
@@ -256,7 +256,7 @@ export const projects = [
 		description: `
 				VonkDB is a simple database I created to practise both my skills in C++ and databases. The database contains a simple table structure using CSV to store every table.
 			`,
-		thumbnail: '/assets/images/projects/vonk-db.webp',
+		thumbnail: '/assets/images/projects/vonk-db-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkDB',
 		language: 'C++',
 	},
@@ -274,7 +274,7 @@ export const projects = [
 		description: `
 				ArduinoChristmas was a project I created to practise my electrical engineering skills. I ordered a simple christmas tree that I had to solder myself and I added some extra addons like a small speaker and extra lights that would turn on based on a timer or button input.
 			`,
-		thumbnail: '/assets/images/projects/arduino-christmas.webp',
+		thumbnail: '/assets/images/projects/arduino-christmas-flow.webp',
 		githubUrl: 'https://github.com/thebetar/ArduinoChristmas',
 		language: 'C',
 	},
@@ -283,7 +283,7 @@ export const projects = [
 		description: `
 				AssistAI is a tool that I created that uses RAG to take context from the notes that exist in one's application. This will be the base of a note-taking app that I am working on that will integrate AI to quickly search your notes or create new notes based on quick scribbles from the user.
 			`,
-		thumbnail: '/assets/images/projects/assistai.webp',
+		thumbnail: '/assets/images/projects/assistai-flow.webp',
 		githubUrl: 'https://github.com/thebetar/AssistAI',
 		language: 'python',
 	},
@@ -302,7 +302,7 @@ export const projects = [
 		description: `
 				This is my portfolio website that I created using SolidJS. It is a simple website that showcases my skills and projects. It is a simple website but it was a good exercise to practice my SolidJS skills and learn more about web development.
 			`,
-		thumbnail: '/assets/images/projects/vonkprogramming-solid.webp',
+		thumbnail: '/assets/images/projects/vonkprogramming-solid-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkProgrammingSolid',
 		language: 'javascript',
 	},
@@ -311,16 +311,16 @@ export const projects = [
 		description: `
 				This is my previous portfolio website that I created using Astro. It is a simple website that showcases my skills and projects. It is a simple website but it was a good exercise to practice my Astro skills and learn more about web development.
 			`,
-		thumbnail: '/assets/images/projects/vonkprogramming-astro.webp',
+		thumbnail: '/assets/images/projects/vonkprogramming-astro-flow.webp',
 		githubUrl: 'https://github.com/thebetar/VonkProgrammingAstro',
 		language: 'javascript',
 	},
 	{
 		title: 'Encrypted replicated messaging',
 		description: `
-				Encrypted replicated messaging is a project I created to practise my skills in distributed systems and cryptography. The project is a simple command line tool that can send and receive messages between multiple nodes in a distributed system. The messages are encrypted using a simple key and can be decrypted by the recipient.
+				Encrypted replicated messaging is a project I created to practise distributed systems and cryptography. It is a web chat built with Svelte, with nginx spreading requests over two Node and two Python servers that share a Redis store. Messages are RSA encrypted on the way, but this is not end-to-end encryption.
 			`,
-		thumbnail: '/assets/images/projects/encrypted-message-exchange.webp',
+		thumbnail: '/assets/images/projects/encrypted-message-exchange-flow.webp',
 		githubUrl: 'https://github.com/thebetar/EncryptedMessageExchange',
 		language: 'javascript',
 	},
@@ -329,7 +329,7 @@ export const projects = [
 		description: `
 				During my master's studies at Politechnika Warszawska, I had multiple exercises, a project and a test about x86 assembly. For this purpose I have grouped the exercises I made, the project and multiple exercises I made to practise my x86 assembly skills for the final test.
 			`,
-		thumbnail: '/assets/images/projects/x86-assembly.png',
+		thumbnail: '/assets/images/projects/x86-assembly-flow.webp',
 		githubUrl: 'https://github.com/thebetar/x86-assembly',
 		language: 'assembly',
 	},
@@ -338,7 +338,7 @@ export const projects = [
 		description: `
 				During my master's studies at Politechnika Warszawska, I had multiple exercises, a project and a test about Risc-V assembly. For this purpose I have grouped the exercises I made, the project and multiple exercises I made to practise my Risc-V assembly skills for the final test.
 			`,
-		thumbnail: '/assets/images/projects/risc-v-assembly.webp',
+		thumbnail: '/assets/images/projects/risc-v-assembly-flow.webp',
 		githubUrl: 'https://github.com/thebetar/RISC-V-assembly',
 		language: 'assembly',
 	},
@@ -352,35 +352,35 @@ export const projects = [
 		description: `
 				A simple docker compose setup which show cases the methodology to setup docker compose with replication and fail-safes for when a single container crashes.
 			`,
-		thumbnail: '/assets/images/projects/resilienthosting.webp',
+		thumbnail: '/assets/images/projects/resilienthosting-flow.webp',
 		githubUrl: 'https://github.com/thebetar/ResillientHosting',
 		language: 'docker',
 	},
 	{
 		title: 'Advent of code',
 		description: `
-				Advent of code is a yearly coding challenge that I participate in. I have created a repository where I store my solutions to the challenges. The challenges are in Go and Python, but I also have some solutions in JavaScript.
+				Advent of code is a yearly coding challenge that I participate in. This repository holds my solutions: 2015 in JavaScript, 2016 in Go and 2023 in Python.
 			`,
-		thumbnail: '/assets/images/projects/adventofcode.webp',
+		thumbnail: '/assets/images/projects/adventofcode-flow.webp',
 		githubUrl: 'https://github.com/thebetar/AdventOfCode',
 		liveUrl: 'https://adventofcode.com/',
 		language: 'go',
 	},
 	{
 		title: 'Voice calculator',
-		thumbnail: '/assets/images/projects/voicecalculator.webp',
+		thumbnail: '/assets/images/projects/voicecalculator-flow.webp',
 		githubUrl: 'https://github.com/thebetar/IASRProject',
 		language: 'python',
 	},
 	{
 		title: 'ESlint custom rules',
-		thumbnail: '/assets/images/projects/eslint.webp',
+		thumbnail: '/assets/images/projects/eslint-flow.webp',
 		githubUrl: 'https://github.com/thebetar/EslintCustomRules',
 		language: 'javascript',
 	},
 	{
 		title: 'Bun vs Node',
-		thumbnail: '/assets/images/projects/bunvsnode.webp',
+		thumbnail: '/assets/images/projects/bunvsnode-flow.webp',
 		githubUrl: 'https://github.com/thebetar/BunVsNode',
 		language: 'javascript',
 	},
@@ -395,19 +395,19 @@ export const projects = [
 	},
 	{
 		title: 'FietsTracker',
-		thumbnail: '/assets/images/projects/fietstrekker.webp',
+		thumbnail: '/assets/images/projects/fietstrekker-flow.webp',
 		githubUrl: 'https://github.com/thebetar/fietsTracker',
 		language: 'javascript',
 	},
 	{
 		title: 'Klets',
-		thumbnail: '/assets/images/projects/klets.webp',
+		thumbnail: '/assets/images/projects/klets-flow.webp',
 		liveUrl: 'https://vonkprogramming.nl',
 		language: 'javascript',
 	},
 	{
 		title: 'Deet',
-		thumbnail: '/assets/images/projects/deet.webp',
+		thumbnail: '/assets/images/projects/deet-flow.webp',
 		liveUrl: 'https://play.google.com/store/apps/details?id=nl.vonkprogramming.deetcalendar',
 		language: 'javascript',
 	},
