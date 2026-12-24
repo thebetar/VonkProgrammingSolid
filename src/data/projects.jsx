@@ -1,5 +1,14 @@
 export const projects = [
 	{
+		title: 'Square of Iron',
+		description: `
+				Square of Iron is a pixel-art auto-battler that you play in the browser. You set your heroes in formation on a grid, press play and lead the battle by using their skills and giving orders. Heroes never pick a class, but earn one through the stats they train and the equipment they carry, across eleven chapters and 110 levels. It is built with TypeScript, Phaser and Solid.
+			`,
+		thumbnail: '/assets/images/projects/square-of-iron.webp',
+		liveUrl: 'https://squareofiron.vonkprogramming.nl',
+		language: 'typescript',
+	},
+	{
 		title: 'Fyndyr',
 		description: `
 				Fyndyr is an Android app that helps you find your friends in any crowd, even without signal. Hold up a giant flashing sign, chat with your group over Bluetooth without internet or an account, and follow a compass that points straight at your friend. It is built with Ionic, React and Capacitor and is available on the Google Play Store.
