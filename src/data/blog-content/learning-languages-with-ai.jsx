@@ -3,7 +3,7 @@ export const content = () => (
     <p>
       <img
         src="/assets/images/blogs/learning-languages/workflow.webp"
-        alt="My language learning workflow: a one hour lesson, recorded with OBS, transcribed locally with Whisper and summarised by Claude, after which I practise with a quiz in a Claude artifact and ask Claude questions, then repeat with the next lesson"
+        alt="My language learning workflow: a one hour lesson, recorded with OBS, transcribed locally with Whisper and summarised by Claude, after which I play the lesson as a game in a Claude artifact and ask Claude questions, then repeat with the next lesson"
         width="1600"
         height="560"
         fetchpriority="high"
@@ -53,8 +53,9 @@ export const content = () => (
         quality of my lessons higher.
       </li>
       <li>
-        <strong>Generate a quiz.</strong> From those notes Claude makes a quiz
-        with fill-in-the-gap and vocabulary questions.
+        <strong>Turn it into a game.</strong> From those notes Claude makes the
+        next town in my language game, with the grammar, the vocabulary and
+        the mistakes of that lesson.
       </li>
       <li>
         <strong>Ask questions.</strong> Whenever something is unclear I just
@@ -62,53 +63,102 @@ export const content = () => (
       </li>
     </ol>
 
-    <h2 id="the-quiz-as-an-artifact">The quiz as an artifact</h2>
+    <h2 id="from-a-quiz-to-a-game">From a quiz to a game</h2>
     <p>
-      The part I like most is where the quiz ends up: in a Claude artifact.
-      An artifact is a small web page that Claude builds and keeps for you,
-      so the quiz is not just text in a chat but something I can open
-      whenever I want and practise with.
+      I started with a quiz. Claude turned the notes of a lesson into
+      questions and put them in an artifact, a small web page that Claude
+      builds and keeps for you. By now I have pivoted from that quiz to a
+      game, called Polyglot Express. It is still an artifact, so I can open
+      it whenever I want and practise with it.
+    </p>
+    <p>
+      In the game you travel by train, and every town is a lesson. My lesson
+      of 12 December, for instance, is Zakopane, with the Tatra mountains in
+      the background. A town has a number of stations with one topic each,
+      and at the end there is a boss who asks questions about the whole
+      lesson.
     </p>
 
     <p>
       <img
-        src="/assets/images/blogs/learning-languages/quiz-artifact.webp"
-        alt="The quiz artifact for the lesson of 12 December, showing a score of 0 out of 38, the first section on adjectives and adverbs and the first questions with three answer options each"
-        width="940"
-        height="744"
+        src="/assets/images/blogs/learning-languages/game-map.webp"
+        alt="Pixel art map of the town Zakopane in the snow, with a steam train, six numbered stations such as Nice or nicely and Ola breaks her leg, and a snowman as the boss at the end of the line"
+        width="1280"
+        height="760"
         loading="lazy"
         decoding="async"
       />
     </p>
     <blockquote>
-      <p>The quiz artifact for one lesson, with a section per topic</p>
+      <p>The lesson of 12 December as a town, with a station per topic</p>
+    </blockquote>
+
+    <h2 id="what-a-station-looks-like">What a station looks like</h2>
+    <p>
+      Duolingo only teaches me vocabulary, and I want to understand the
+      grammar as well. So every station starts with a card that explains the
+      rule, and only then do the questions come. Right after each answer I
+      see why it is right or wrong, together with the meaning of the words
+      that were not the right answer. That way I learn those words as well,
+      so I memorize even more from a single question.
+    </p>
+
+    <p>
+      <img
+        src="/assets/images/blogs/learning-languages/game-stations.webp"
+        alt="Three phone screens of the game: a card that explains how to compare adverbs in Polish, a wrong answer with the explanation and the meaning of all three options, and a boss fight against a green dragon in Kraków"
+        width="1600"
+        height="1108"
+        loading="lazy"
+        decoding="async"
+      />
+    </p>
+    <blockquote>
+      <p>First the rule, then the questions, and the boss at the end</p>
     </blockquote>
 
     <p>
-      There is one quiz per lesson, split into sections per topic, like
-      &quot;Adjective or adverb?&quot;. You pick an answer and right away get
-      an explanation of why it is right or wrong, and every section keeps its
-      own score. The first quiz I made had 38 questions. Because the notes
-      contain the mistakes I made in the lesson, a number of the questions
-      go straight at those, which is exactly the practice I need. If I want
-      more, I can ask for six extra questions that focus on what I got wrong.
+      Because the notes contain the mistakes I made in the lesson, a number
+      of the questions go straight at those, which is exactly the practice I
+      need. And a question that I get wrong comes back later on. Along the
+      way I get help from Żubrek, a young bison who runs the train and gives
+      a hint when I am stuck. When a station is done, he rides along to the
+      next one.
     </p>
 
-    <h2 id="tweaking-the-quiz">Tweaking the quiz</h2>
     <p>
-      The nice thing is that I can ask Claude how the questions should be
-      formatted. For the vocabulary questions, for instance, I asked it to
-      also show the explanation of the words that are not the right answer.
-      That way I learn the meaning of those words as well, so I memorize even
-      more from a single question. And when I get something wrong and I do
-      not understand why, I can just keep asking about it. Because of that I
-      can tweak the quiz a little bit every day, until it has the perfect
-      form for me.
+      <img
+        src="/assets/images/blogs/learning-languages/game-ride.webp"
+        alt="Żubrek the bison in the open carriage of a steam train, arriving at a small station with a sign that says Ola breaks her leg"
+        width="1280"
+        height="640"
+        loading="lazy"
+        decoding="async"
+      />
+    </p>
+    <blockquote>
+      <p>On the way to the next station</p>
+    </blockquote>
+
+    <h2 id="editing-the-game">Editing the game through Claude</h2>
+    <p>
+      The nice thing is that I can easily edit the game through Claude. I
+      just describe what I want to change, and Claude changes the code, tests
+      it and updates the artifact. That is how the towns started to look like
+      the real places, and why every station now ends with the whistle of a
+      steam train. A new lesson works in the same way: I give Claude the
+      notes, and it makes the next town. And when I get something wrong and I
+      do not understand why, I can just keep asking about it.
+    </p>
+    <p>
+      The game is not tied to Polish either. Every language has its own
+      towns, and there is already a small Dutch version that takes you to the
+      Zaanse Schans and Amsterdam.
     </p>
 
     <h2 id="asking-questions">Asking questions and getting things explained</h2>
     <p>
-      The quiz is only one part. I also use Claude to simply ask questions
+      The game is only one part. I also use Claude to simply ask questions
       and to have things explained to me, and I focus on the things I
       struggle with. A good example is words I have a hard time remembering. I can
       keep asking about the same word, let Claude explain it in a different
@@ -151,7 +201,7 @@ export const content = () => (
     <h2 id="conclusion">Conclusion</h2>
     <p>
       The recording, the local transcription and the notes from Claude take
-      very little effort once they are set up. With the quiz and the
+      very little effort once they are set up. With the game and the
       questions on top, one hour of lessons a week gets me much closer to the
       progress I had with three hours, and the time is spent on exactly the
       words and rules that I find hard. The same workflow should work for any

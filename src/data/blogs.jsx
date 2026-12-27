@@ -5,11 +5,12 @@ export const blogs = [
     id: 40,
     title: "Learning a language with AI: turning one hour of Polish a week into a full course 🗣️",
     description: `
-			I take one hour of Polish lessons per week, where I used to have three, so on its own I do not make a lot of progress. To get more out of it I built a small workflow around the lesson: I record it with OBS, transcribe it locally with Whisper and let Claude summarise it. Then I practise with a quiz in a Claude artifact and ask Claude questions about the words and grammar I find hard. It does not replace the lesson, but it makes that one hour feel like a full course.
+			I take one hour of Polish lessons per week, where I used to have three, so on its own I do not make a lot of progress. To get more out of it I built a small workflow around the lesson: I record it with OBS, transcribe it locally with Whisper and let Claude summarise it. Claude then turns those notes into the next town of a game that I use to practise, and I ask it questions about the words and grammar I find hard. It does not replace the lesson, but it makes that one hour feel like a full course.
 		`,
-    keywords: ["language learning", "polish", "ai", "claude", "whisper", "transcription", "quiz", "artifacts", "learning", "group lessons", "obs"],
+    keywords: ["language learning", "polish", "ai", "claude", "whisper", "transcription", "game", "gamification", "artifacts", "learning", "group lessons", "obs"],
     tags: [BlogTags.Education, BlogTags.Innovation, BlogTags.Productivity],
     date: "2026-12-20",
+    dateModified: "2026-12-27",
     link: "/blogs/learning-languages-with-ai",
     image: "/assets/images/blogs/learning-languages/workflow.webp",
   },
