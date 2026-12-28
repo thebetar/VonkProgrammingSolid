@@ -82,7 +82,7 @@ export const content = () => (
     <p>
       <img
         src="/assets/images/blogs/learning-languages/game-map.webp"
-        alt="Pixel art map of the town Zakopane in the snow, with a steam train, six numbered stations such as Nice or nicely and Ola breaks her leg, and a snowman as the boss at the end of the line"
+        alt="Pixel art map of the town Zakopane in the snow, with six train stops along a winding track, a small steam train waiting at stop four, Ola breaks her leg, and a snowman as the boss at the end of the line"
         width="1280"
         height="760"
         loading="lazy"
@@ -122,14 +122,14 @@ export const content = () => (
       of the questions go straight at those, which is exactly the practice I
       need. And a question that I get wrong comes back later on. Along the
       way I get help from Żubrek, a young bison who runs the train and gives
-      a hint when I am stuck. When a station is done, he rides along to the
-      next one.
+      a hint when I am stuck. When a station is done, he drives to the next
+      stop on the map, and after the boss he takes the train to the next town.
     </p>
 
     <p>
       <img
         src="/assets/images/blogs/learning-languages/game-ride.webp"
-        alt="Żubrek the bison in the open carriage of a steam train, arriving at a small station with a sign that says Ola breaks her leg"
+        alt="Żubrek the bison in the open carriage of a steam train, coming out of a tunnel at the station of Warszawa"
         width="1280"
         height="640"
         loading="lazy"
@@ -137,7 +137,7 @@ export const content = () => (
       />
     </p>
     <blockquote>
-      <p>On the way to the next station</p>
+      <p>Out of the tunnel, into the next town</p>
     </blockquote>
 
     <h2 id="editing-the-game">Editing the game through Claude</h2>
