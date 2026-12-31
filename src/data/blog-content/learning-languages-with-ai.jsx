@@ -74,17 +74,17 @@ export const content = () => (
     <p>
       In the game you travel by train, and every town is a lesson. My lesson
       of 12 December, for instance, is Zakopane, with the Tatra mountains in
-      the background. A town has a number of stations with one topic each,
-      and at the end there is a boss who asks questions about the whole
-      lesson.
+      the background. A town has a number of stations with one topic each.
+      They are named after real stations, stops or streets, and at the last
+      one there is a boss who asks questions about the whole lesson.
     </p>
 
     <p>
       <img
         src="/assets/images/blogs/learning-languages/game-map.webp"
-        alt="Pixel art map of the town Zakopane in the snow, with six train stops along a winding track, a small steam train waiting at stop four, Ola breaks her leg, and a snowman as the boss at the end of the line"
+        alt="Pixel art map of the town Zakopane in the snow, with six train stops along a winding track, from Lasek to Poronin, a small steam train waiting at stop four, Szaflary Wieś, and a snowman as the boss at the last stop, Zakopane"
         width="1280"
-        height="760"
+        height="860"
         loading="lazy"
         decoding="async"
       />
@@ -96,8 +96,11 @@ export const content = () => (
     <h2 id="what-a-station-looks-like">What a station looks like</h2>
     <p>
       Duolingo only teaches me vocabulary, and I want to understand the
-      grammar as well. So every station starts with a card that explains the
-      rule, and only then do the questions come. Right after each answer I
+      grammar as well. So every station starts with a short talk by Żubrek,
+      a young bison who runs the train. He explains the rule step by step,
+      with a table and some examples, and only then do the questions come.
+      The text rolls out with the little speaking sounds that old games
+      used to have. Right after each answer I
       see why it is right or wrong, together with the meaning of the words
       that were not the right answer. That way I learn those words as well,
       so I memorize even more from a single question.
@@ -106,7 +109,7 @@ export const content = () => (
     <p>
       <img
         src="/assets/images/blogs/learning-languages/game-stations.webp"
-        alt="Three phone screens of the game: a card that explains how to compare adverbs in Polish, a wrong answer with the explanation and the meaning of all three options, and a boss fight against a green dragon in Kraków"
+        alt="Three phone screens of the game: Żubrek the bison explaining how to compare adverbs in Polish, a wrong answer with the explanation and the meaning of all three options, and a boss fight against a green dragon in Kraków"
         width="1600"
         height="1108"
         loading="lazy"
@@ -121,9 +124,11 @@ export const content = () => (
       Because the notes contain the mistakes I made in the lesson, a number
       of the questions go straight at those, which is exactly the practice I
       need. And a question that I get wrong comes back later on. Along the
-      way I get help from Żubrek, a young bison who runs the train and gives
-      a hint when I am stuck. When a station is done, he drives to the next
-      stop on the map, and after the boss he takes the train to the next town.
+      way Żubrek gives a hint when I am stuck. When a station is done, he
+      drives to the next stop on the map, and after the boss he takes the
+      train to the next town. There is also a soft song in the background in
+      the style of Polish folk music, which gets more exciting when you
+      fight a boss.
     </p>
 
     <p>
@@ -152,8 +157,9 @@ export const content = () => (
     </p>
     <p>
       The game is not tied to Polish either. Every language has its own
-      towns, and there is already a small Dutch version that takes you to the
-      Zaanse Schans and Amsterdam.
+      towns, its own animal and its own music. There is already a Dutch
+      version for beginners, with seven towns from Delft to Amsterdam and an
+      accordion in the background.
     </p>
 
     <h2 id="asking-questions">Asking questions and getting things explained</h2>
@@ -209,6 +215,12 @@ export const content = () => (
       well? I would love to hear how you do it. Want to read more blogs like
       this? Subscribe below and you will get a message when a new one comes
       out.
+    </p>
+    <p>
+      Are you interested in setting this up yourself? Send me an email at{" "}
+      <a href="mailto:info@vonkprogramming.nl">info@vonkprogramming.nl</a>.
+      I can help you with it, and I can potentially share some code with you
+      as well.
     </p>
     <p>
       Dziękuję za przeczytanie i do zobaczenia! (Thanks for reading and see

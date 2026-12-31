@@ -10,7 +10,7 @@ export const blogs = [
     keywords: ["language learning", "polish", "ai", "claude", "whisper", "transcription", "game", "gamification", "artifacts", "learning", "group lessons", "obs"],
     tags: [BlogTags.Education, BlogTags.Innovation, BlogTags.Productivity],
     date: "2026-12-20",
-    dateModified: "2026-12-27",
+    dateModified: "2026-12-31",
     link: "/blogs/learning-languages-with-ai",
     image: "/assets/images/blogs/learning-languages/workflow.webp",
   },
